@@ -18,3 +18,11 @@ Abre `index.html` en Chrome o Edge, registra a alguien y entra al panel desde el
 - El panel **no tiene contraseña**.
 - Los registros se guardan en el `localStorage` del navegador: cada navegador ve solo sus propios registros. Para producción, conecta las funciones de `datos.js` a un backend o CRM real (por ejemplo, GoHighLevel, que ya usa ruimachalele.com).
 - La fecha, la sede y el precio VIP están por confirmar. Se editan en el objeto `EVENTO` de `index.html`.
+
+## Desplegar en Vercel
+
+1. En Vercel: **Add New → Project → Import** este repositorio.
+2. Framework Preset: **Other**. Sin build command ni output directory (déjalos vacíos).
+3. Deploy.
+
+`vercel.json` deja las rutas limpias (`/` para la landing y `/crm` para el panel), oculta el panel a los buscadores y guarda en caché las imágenes. Cada push a `main` vuelve a desplegar solo.
