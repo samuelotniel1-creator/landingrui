@@ -59,9 +59,15 @@ nav .btn{min-height:44px;padding:0 20px;font-size:15px;box-shadow:none}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#12090bb8 0%,#12090b66 45%,#12090b1a 100%)}
 .hero-txt,.hero .photo,.hero .pass,.hero .wrap{z-index:1}
 .hero-txt,.hero .pass{position:relative}
-.close{position:relative;overflow:hidden}
-.close::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 70% at 50% 50%,#12090bb3,#12090b33)}
-.close .wrap{position:relative;z-index:1}
+.conseda{position:relative;overflow:hidden}
+.conseda::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#12090b8c,#12090b40 40%,#12090b73)}
+.conseda>.wrap{position:relative;z-index:1}
+.close.conseda::after{background:radial-gradient(60% 70% at 50% 50%,#12090bb3,#12090b33)}
+.conseda .letters li{background:color-mix(in srgb,var(--vino2) 80%,transparent)}
+.conseda .letters li:last-child{background:linear-gradient(160deg,#5c1320cc,#2b070ecc)}
+.conseda .tier{background:color-mix(in srgb,#1a0d10 80%,transparent)}
+.conseda .tier.v{background:linear-gradient(170deg,#2a1414cc,#14090bcc)}
+.conseda .num{background:#12090b99}
 .pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#c9a24b26;border:1px solid #c9a24b66;color:var(--oro2);font-size:14px;font-weight:700}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--oro2);display:block}
 .hero h1{font-size:clamp(44px,4.6vw,70px)}
@@ -423,10 +429,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <script src="fondo.js"></script>
 <script>
 {
-/* fondo de seda en movimiento: hero y cierre */
+/* fondo de seda en movimiento: hero y bloques oscuros */
 if(window.HRLSeda){
  HRLSeda(document.getElementById("inicio"),{anillos:true,malla:.1});
- HRLSeda(document.querySelector(".close"),{malla:.08,velocidad:.8});
+ const noche=["#0d0406","#2e0a12","#6a2028","#e8c9a0"];
+ [[".agenda",{malla:.07,velocidad:.7}],[".access",{malla:.05,velocidad:.6,colores:noche}],[".proof",{malla:.05,velocidad:.6,colores:noche}],[".close",{malla:.08,velocidad:.8}]].forEach(([sel,op])=>{
+  const el=document.querySelector(sel);if(el&&HRLSeda(el,op))el.classList.add("conseda");
+ });
 }
 /* Edita aquí los datos del evento cuando estén confirmados */
 const EVENTO={ciudad:"Guadalajara",fecha:"Fecha por anunciar",sede:"Sede por anunciar"};
