@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de registros · HAZ RUI-DO LIVE</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+/* VOICE herramienta de trabajo para el vendedor: ordenada, rápida, sin adornos
+   IDEA la libreta de seguimiento de taquilla: cada boleto apartado es un perfil con su historia
+   PICTURE el embudo de etapas arriba, como barra que se llena, y la lista de registros debajo
+   COLOUR crema de fondo, burdeos para encabezados y la etapa activa, dorado para VIP, magenta solo en acciones
+   TYPE Playfair Display para títulos, DM Sans para todo lo demás
+   LAYOUT barra superior, cifras, embudo, filtros y tabla; el perfil en dos columnas (datos | historial), una en móvil */
+:root{--bg:#f6efe3;--panel:#fffdf8;--linea:#e6d9c4;--vino:#4A0E18;--vino2:#2b070e;--oro:#C9A24B;--oro-s:#f6e8c9;--mag:#C2185B;--tinta:#22100f;--texto:#3a2420;--gris:#6d5a55;--verde:#1f7a4a;--verde-s:#e3f2e9;--azul:#2453a6;--azul-s:#e6edf9;--rojo:#a3124b;--rojo-s:#fbe6ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tinta);font:15px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.top{background:var(--vino2);color:#f3e7d3;padding:10px max(3vw,16px)}
+.top .in{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.logo{font-family:"Caveat Brush",cursive;font-size:26px;text-decoration:none;line-height:1;white-space:nowrap}
+.logo b{color:#e2334a;font-weight:400}
+.logo small{font:700 13px "DM Sans",sans-serif;color:var(--oro);margin-left:6px}
+.top .sp{flex:1}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--linea);background:var(--panel);font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.b:hover{border-color:var(--vino)}
+.b.p{background:var(--mag);border-color:var(--mag);color:#fff}
+.b.p:hover{background:#a3124b}
+.b.d{color:var(--rojo)}
+.b.dark{background:transparent;color:#f3e7d3;border-color:#ffffff33}
+.b.dark:hover{border-color:var(--oro)}
+.b svg{width:16px;height:16px}
+.aviso{max-width:1320px;margin:14px auto 0;padding:0 max(3vw,16px);font-size:13.5px;color:var(--gris)}
+main{max-width:1320px;margin:0 auto;padding:18px max(3vw,16px) 60px}
+.view{display:none}.view.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:14px 16px}
+.kpi span{display:block;font-size:13.5px;color:var(--gris)}
+.kpi b{display:block;font:700 32px/1.1 "Playfair Display",serif;color:var(--vino);font-variant-numeric:tabular-nums}
+.kpi small{font-size:13px;color:var(--gris)}
+.kpi.vip b{color:#8f7030}
+.embudo{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:16px;margin-bottom:16px}
+.embudo h2{font-size:20px;margin-bottom:12px}
+.etapas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.et{border:1px solid var(--linea);border-radius:12px;background:#fff;padding:10px 12px;text-align:left;cursor:pointer;min-height:76px;display:flex;flex-direction:column;gap:6px}
+.et:hover{border-color:var(--vino)}
+.et.on{border-color:var(--vino);box-shadow:inset 0 0 0 1px var(--vino);background:#fff7f0}
+.et span{font-size:13.5px;color:var(--gris);line-height:1.25}
+.et b{font:700 22px/1 "DM Sans",sans-serif;color:var(--vino);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:#efe4d2;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--vino);border-radius:3px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.tools input,.tools select{min-height:44px;border:1px solid var(--linea);border-radius:10px;background:var(--panel);padding:0 12px;font-size:16px}
+.tools input{flex:1 1 260px}
+.tools .cuenta{margin-left:auto;color:var(--gris);font-size:14px}
+.tabla{background:var(--panel);border:1px solid var(--linea);border-radius:14px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;font-weight:700;color:var(--gris);text-align:left;padding:10px 14px;border-bottom:1px solid var(--linea);background:#fbf6ec;white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid #f0e6d6;vertical-align:middle}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#fff7ee}
+tbody tr:last-child td{border-bottom:0}
+.nom b{display:block;font-size:15.5px}
+.nom small,.con small{display:block;color:var(--gris);font-size:13px}
+.nom small{white-space:nowrap}
+.nom .tag.ej{padding:1px 8px;font-size:12px}
+.nowrap{white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;background:#f1e8da;color:var(--texto)}
+.tag.vip_interes{background:var(--oro-s);color:#7a5b16}
+.tag.vip_pagado{background:var(--oro);color:var(--vino2)}
+.tag.nuevo{background:var(--azul-s);color:var(--azul)}
+.tag.contactado{background:#f3e7ff;color:#5b2d91}
+.tag.confirmado,.tag.asistio{background:var(--verde-s);color:var(--verde)}
+.tag.legado{background:var(--vino);color:#f3e7d3}
+.tag.perdido{background:var(--rojo-s);color:var(--rojo)}
+.tag.ej{background:#eee;color:#666;font-weight:500}
+.vacio{padding:48px 20px;text-align:center;color:var(--gris)}
+.vacio h3{font-size:22px;color:var(--vino);margin-bottom:8px}
+.vacio p{margin:0 auto 16px;max-width:46ch}
+.vacio .acc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+.back{margin-bottom:14px}
+.perfil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:18px}
+.card+.card{margin-top:16px}
+.card h2{font-size:22px}
+.card h3{font-size:18px;margin-bottom:12px}
+.ph{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+.ph h2{font-size:28px;margin-right:auto}
+.meta{color:var(--gris);font-size:14px;margin-bottom:14px}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:13.5px;font-weight:700;color:var(--vino);margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;min-height:44px;border:1px solid var(--linea);border-radius:10px;background:#fff;padding:0 12px;font-size:16px}
+.f textarea{min-height:90px;padding:10px 12px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--vino);outline:none;box-shadow:0 0 0 3px #c9a24b55}
+.full{grid-column:1/-1}
+.guardado{font-size:13.5px;color:var(--verde);min-height:20px;margin-top:8px}
+.composer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.composer select{width:auto}
+.composer .acts{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{border:1px dashed var(--linea);background:#fff;border-radius:999px;padding:6px 12px;font-size:13.5px;cursor:pointer;min-height:36px}
+.chip:hover{border-color:var(--vino);color:var(--vino)}
+.tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:15px;top:6px;bottom:6px;width:2px;background:var(--linea)}
+.tl li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding-bottom:16px}
+.dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--linea);position:relative;z-index:1}
+.dot svg{width:15px;height:15px}
+.tl .sistema .dot{color:var(--gris)}
+.tl .nota .dot{color:var(--vino);border-color:var(--vino)}
+.tl .llamada .dot{color:var(--verde);border-color:var(--verde)}
+.tl .whatsapp .dot{color:#128c4b;border-color:#128c4b}
+.tl .email .dot{color:var(--azul);border-color:var(--azul)}
+.tl .reunion .dot{color:#8f7030;border-color:var(--oro)}
+.tl .txt{background:#fff;border:1px solid #f0e6d6;border-radius:12px;padding:10px 12px}
+.tl .sistema .txt{background:transparent;border-color:transparent;padding:6px 0;color:var(--gris)}
+.tl .txt p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tl .txt small{display:block;color:var(--gris);font-size:12.5px;margin-top:4px}
+.zona{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px;color:var(--gris)}
+dialog{border:0;border-radius:16px;padding:0;width:min(520px,calc(100vw - 24px));background:var(--panel);color:var(--tinta);box-shadow:0 30px 80px -20px #00000080}
+dialog::backdrop{background:#12090b99}
+dialog form{padding:20px}
+dialog h2{font-size:24px;margin-bottom:14px}
+dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--vino2);color:#f3e7d3;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;transition:.25s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:1080px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.etapas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.perfil{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.etapas{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid2{grid-template-columns:minmax(0,1fr)}
+ thead{display:none}
+ tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 14px;border-bottom:1px solid #f0e6d6}
+ tbody td{padding:0;border:0}
+ td.c-con,td.c-reg,td.c-ori,td.c-seg{grid-column:1/-1;font-size:13.5px}
+ td.c-ori,td.c-seg{display:none}
+ td.c-acc,td.c-eta{justify-self:start}
+ .top .sp{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="logo" href="#">Haz <b>Rui-do</b><small>LIVE · Panel</small></a>
+    <span class="sp"></span>
+    <a class="b dark" href="index.html">Ver landing</a>
+    <button class="b dark" type="button" id="exportar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Exportar CSV</button>
+    <button class="b p" type="button" id="nuevo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuevo registro</button>
+  </div>
+</header>
+<p class="aviso">Versión de prueba sin contraseña. Los registros se guardan en este navegador; abre la landing y el panel en el mismo navegador para verlos llegar.</p>
+
+<main>
+  <section class="view on" id="vLista" aria-label="Registros">
+    <div class="kpis" id="kpis"></div>
+    <div class="embudo">
+      <h2>Embudo de seguimiento</h2>
+      <div class="etapas" id="etapas"></div>
+    </div>
+    <div class="tools">
+      <input id="buscar" type="search" placeholder="Buscar por nombre, correo, teléfono o folio" aria-label="Buscar registros">
+      <select id="fAcceso" aria-label="Filtrar por acceso"><option value="">Todos los accesos</option></select>
+      <select id="fEtapa" aria-label="Filtrar por etapa"><option value="">Todas las etapas</option></select>
+      <span class="cuenta" id="cuenta"></span>
+    </div>
+    <div class="tabla" id="tabla"></div>
+  </section>
+
+  <section class="view" id="vPerfil" aria-label="Perfil del registro">
+    <a class="b back" href="#">← Volver a registros</a>
+    <div class="perfil">
+      <div>
+        <div class="card">
+          <div class="ph"><h2 id="pNombre"></h2><span id="pTags"></span></div>
+          <p class="meta" id="pMeta"></p>
+          <div class="quick" id="pQuick"></div>
+        </div>
+        <div class="card">
+          <h3>Datos y seguimiento</h3>
+          <form id="pForm" class="grid2 f" novalidate>
+            <div class="full"><label for="pfNombre">Nombre completo</label><input id="pfNombre" name="nombre" required></div>
+            <div><label for="pfEmail">Correo</label><input id="pfEmail" name="email" type="email"></div>
+            <div><label for="pfTel">Teléfono</label><input id="pfTel" name="tel" type="tel"></div>
+            <div><label for="pfEtapa">Etapa</label><select id="pfEtapa" name="etapa"></select></div>
+            <div><label for="pfAcceso">Acceso</label><select id="pfAcceso" name="acceso"></select></div>
+            <div><label for="pfVendedor">Vendedor asignado</label><input id="pfVendedor" name="vendedor" placeholder="Nombre del vendedor"></div>
+            <div><label for="pfProxima">Próximo seguimiento</label><input id="pfProxima" name="proxima" type="date"></div>
+            <div class="full"><button class="b p" type="submit">Guardar cambios</button><div class="guardado" id="pGuardado" role="status"></div></div>
+          </form>
+        </div>
+        <div class="card zona">
+          <span id="pOrigen"></span>
+          <span style="flex:1"></span>
+          <button class="b d" type="button" id="borrar">Eliminar registro</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Historial y notas</h3>
+        <div class="chips" id="chips"></div>
+        <form id="nForm" class="composer f" novalidate>
+          <select id="nTipo" aria-label="Tipo de actividad">
+            <option value="nota">Nota</option><option value="llamada">Llamada</option><option value="whatsapp">WhatsApp</option><option value="email">Correo</option><option value="reunion">Reunión</option>
+          </select>
+          <textarea id="nTexto" placeholder="¿Qué pasó? Ej. Le interesa el VIP, pidió llamar el jueves." aria-label="Detalle de la actividad"></textarea>
+          <div class="acts"><input id="nAutor" placeholder="Tu nombre" aria-label="Quién registra" style="max-width:200px"><button class="b p" type="submit">Agregar al historial</button></div>
+        </form>
+        <ol class="tl" id="timeline"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlgNuevo" aria-labelledby="dlgT">
+  <form method="dialog" id="dForm" class="f">
+    <h2 id="dlgT">Nuevo registro</h2>
+    <div class="grid2">
+      <div class="full"><label for="dNombre">Nombre completo</label><input id="dNombre" required></div>
+      <div><label for="dEmail">Correo</label><input id="dEmail" type="email" required></div>
+      <div><label for="dTel">Teléfono</label><input id="dTel" type="tel" placeholder="+52 3312345678" required></div>
+      <div><label for="dAcceso">Acceso</label><select id="dAcceso"></select></div>
+      <div><label for="dOrigen">Origen</label><select id="dOrigen"><option>WhatsApp</option><option>Instagram DM</option><option>Llamada</option><option>En persona</option><option>Referido</option></select></div>
+    </div>
+    <p class="guardado" id="dErr" style="color:var(--rojo)"></p>
+    <div class="acts"><button class="b" value="cancel" formnovalidate>Cancelar</button><button class="b p" id="dOk" value="ok">Guardar registro</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgBorrar" aria-labelledby="dlgB">
+  <form method="dialog">
+    <h2 id="dlgB">¿Eliminar este registro?</h2>
+    <p>Se borra su perfil y todo su historial. No se puede deshacer.</p>
+    <div class="acts"><button class="b" value="cancel">Cancelar</button><button class="b p" value="ok">Eliminar</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="datos.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fecha=iso=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("es-MX",{day:"numeric",month:"short"})+" · "+d.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"})};
+const hace=iso=>{const m=Math.round((Date.now()-new Date(iso))/60000);if(m<1)return"ahora";if(m<60)return"hace "+m+" min";const h=Math.round(m/60);if(h<24)return"hace "+h+" h";const d=Math.round(h/24);return"hace "+d+(d===1?" día":" días")};
+const hoyLocal=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const toast=t=>{const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(()=>el.classList.remove("on"),2200)};
+const ICON={
+ sistema:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="3"/></svg>',
+ nota:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+ llamada:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+ whatsapp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg>',
+ email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+ reunion:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M15 20a4 4 0 0 1 6-3.5"/></svg>'
+};
+const TIPO={sistema:"Sistema",nota:"Nota",llamada:"Llamada",whatsapp:"WhatsApp",email:"Correo",reunion:"Reunión"};
+
+/* selects */
+const opts=(arr)=>arr.map(o=>`<option value="${o.id}">${esc(o.nombre)}</option>`).join("");
+$("fAcceso").insertAdjacentHTML("beforeend",opts(HRL.ACCESOS));
+$("fEtapa").insertAdjacentHTML("beforeend",opts(HRL.ETAPAS));
+$("pfEtapa").innerHTML=opts(HRL.ETAPAS);
+$("pfAcceso").innerHTML=opts(HRL.ACCESOS);
+$("dAcceso").innerHTML=opts(HRL.ACCESOS);
+try{$("nAutor").value=localStorage.getItem("hrl_autor")||""}catch(e){}
+
+/* lista */
+const filtro={texto:"",acceso:"",etapa:""};
+const ultimo=l=>l.historial.filter(h=>h.tipo!=="sistema").slice(-1)[0];
+
+function pintarLista(){
+ const todos=HRL.todos();
+ const hoy=hoyLocal();
+ const creadosHoy=todos.filter(l=>{const d=new Date(l.creado);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")===hoy}).length;
+ const vi=todos.filter(l=>l.acceso==="vip_interes").length,vp=todos.filter(l=>l.acceso==="vip_pagado").length;
+ const pend=todos.filter(l=>l.proxima&&l.proxima<=hoy&&!["legado","perdido"].includes(l.etapa)).length;
+ const pct=todos.length?Math.round((vi+vp)/todos.length*100):0;
+ $("kpis").innerHTML=[
+  ["Registrados",todos.length,creadosHoy+" hoy",""],
+  ["Sin contactar",todos.filter(l=>l.etapa==="nuevo").length,"en etapa Nuevo",""],
+  ["VIP interesados",vi,"por cerrar","vip"],
+  ["VIP pagados",vp,pct+"% eligió VIP","vip"],
+  ["Seguimientos vencidos",pend,"para hoy o antes",""]
+ ].map(k=>`<div class="kpi ${k[3]}"><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join("");
+
+ const max=Math.max(1,...HRL.ETAPAS.map(e=>todos.filter(l=>l.etapa===e.id).length));
+ $("etapas").innerHTML=HRL.ETAPAS.map(e=>{const n=todos.filter(l=>l.etapa===e.id).length;return`<button type="button" class="et ${filtro.etapa===e.id?"on":""}" data-etapa="${e.id}" aria-pressed="${filtro.etapa===e.id}"><span>${esc(e.nombre)}</span><b>${n}</b><span class="bar"><i style="width:${Math.round(n/max*100)}%"></i></span></button>`}).join("");
+
+ const t=filtro.texto.toLowerCase();
+ const vista=todos.filter(l=>(!filtro.acceso||l.acceso===filtro.acceso)&&(!filtro.etapa||l.etapa===filtro.etapa)&&(!t||[l.nombre,l.email,l.tel,l.folio].join(" ").toLowerCase().includes(t)));
+ $("cuenta").textContent=vista.length+" de "+todos.length;
+
+ if(!todos.length){
+  $("tabla").innerHTML=`<div class="vacio"><h3>Aún no hay registros</h3><p>Abre la landing y aparta un lugar para verlo llegar aquí, o carga registros de ejemplo para probar el panel.</p><div class="acc"><a class="b p" href="index.html">Abrir la landing</a><button class="b" type="button" id="ejemplos">Cargar registros de ejemplo</button></div></div>`;
+  $("ejemplos").addEventListener("click",cargarEjemplos);return;
+ }
+ if(!vista.length){$("tabla").innerHTML=`<div class="vacio"><h3>Nada coincide</h3><p>Prueba con otro nombre o quita los filtros.</p><button class="b" type="button" id="limpiar">Quitar filtros</button></div>`;$("limpiar").addEventListener("click",()=>{filtro.texto=filtro.acceso=filtro.etapa="";$("buscar").value="";$("fAcceso").value="";$("fEtapa").value="";pintarLista()});return}
+
+ $("tabla").innerHTML=`<table><thead><tr><th>Nombre</th><th>Contacto</th><th>Acceso</th><th>Etapa</th><th>Registro</th><th>Origen</th><th>Último seguimiento</th></tr></thead><tbody>${vista.map(l=>{const u=ultimo(l);return`<tr data-id="${esc(l.id)}" tabindex="0"><td class="nom"><b>${esc(l.nombre)}</b><small>${esc(l.folio)}${l.ejemplo?' · <span class="tag ej">ejemplo</span>':""}</small></td><td class="con c-con"><span class="nowrap">${esc(l.tel)}</span><small>${esc(l.email)}</small></td><td class="c-acc"><span class="tag ${esc(l.acceso)}">${esc(HRL.nombreAcceso(l.acceso))}</span></td><td class="c-eta"><span class="tag ${esc(l.etapa)}">${esc(HRL.nombreEtapa(l.etapa))}</span></td><td class="c-reg nowrap">${hace(l.creado)}</td><td class="c-ori">${esc((l.utm&&l.utm.utm_source)||l.origen||"Directo")}</td><td class="c-seg">${u?esc(TIPO[u.tipo]+": "+u.texto.slice(0,48)+(u.texto.length>48?"…":"")):'<span style="color:var(--gris)">Sin seguimiento</span>'}</td></tr>`}).join("")}</tbody></table>`;
+}
+
+$("etapas").addEventListener("click",e=>{const b=e.target.closest(".et");if(!b)return;filtro.etapa=filtro.etapa===b.dataset.etapa?"":b.dataset.etapa;$("fEtapa").value=filtro.etapa;pintarLista()});
+$("buscar").addEventListener("input",e=>{filtro.texto=e.target.value;pintarLista()});
+$("fAcceso").addEventListener("change",e=>{filtro.acceso=e.target.value;pintarLista()});
+$("fEtapa").addEventListener("change",e=>{filtro.etapa=e.target.value;pintarLista()});
+$("tabla").addEventListener("click",e=>{const tr=e.target.closest("tr[data-id]");if(tr)location.hash="lead-"+tr.dataset.id});
+$("tabla").addEventListener("keydown",e=>{const tr=e.target.closest("tr[data-id]");if(tr&&(e.key==="Enter"||e.key===" ")){e.preventDefault();location.hash="lead-"+tr.dataset.id}});
+
+/* perfil */
+let abierto=null;
+const waLink=tel=>"https://wa.me/"+String(tel).replace(/\D/g,"");
+function pintarPerfil(){
+ const l=HRL.obtener(abierto);
+ if(!l){location.hash="";return}
+ document.title=l.nombre+" · Panel HAZ RUI-DO LIVE";
+ $("pNombre").textContent=l.nombre;
+ $("pTags").innerHTML=`<span class="tag ${esc(l.acceso)}">${esc(HRL.nombreAcceso(l.acceso))}</span> <span class="tag ${esc(l.etapa)}">${esc(HRL.nombreEtapa(l.etapa))}</span>`;
+ $("pMeta").textContent=l.folio+" · Registrado "+fecha(l.creado)+(l.vendedor?" · Vendedor: "+l.vendedor:"")+(l.proxima?" · Próximo seguimiento: "+new Date(l.proxima+"T12:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"}):"");
+ $("pQuick").innerHTML=`<a class="b" href="${waLink(l.tel)}" target="_blank" rel="noopener">${ICON.whatsapp}WhatsApp</a><a class="b" href="tel:${esc(l.tel.replace(/\s/g,""))}">${ICON.llamada}${esc(l.tel)}</a><button class="b" type="button" id="copiarEmail">${ICON.email}Copiar correo</button>`;
+ $("copiarEmail").addEventListener("click",()=>{navigator.clipboard?.writeText(l.email).then(()=>toast("Correo copiado"),()=>toast(l.email))});
+ const f=$("pForm");f.nombre.value=l.nombre;f.email.value=l.email;f.tel.value=l.tel;f.etapa.value=l.etapa;f.acceso.value=l.acceso;f.vendedor.value=l.vendedor||"";f.proxima.value=l.proxima||"";
+ $("pGuardado").textContent="";
+ const u=l.utm||{};const partes=Object.entries(u).map(([k,v])=>k.replace("utm_","")+": "+v);
+ $("pOrigen").textContent="Origen: "+(partes.length?partes.join(" · "):(l.origen||"Directo, sin UTM"));
+ $("timeline").innerHTML=l.historial.slice().reverse().map(h=>`<li class="${esc(h.tipo)}"><span class="dot">${ICON[h.tipo]||ICON.sistema}</span><div class="txt"><p>${esc(h.texto)}</p><small>${esc(TIPO[h.tipo]||h.tipo)} · ${fecha(h.t)}${h.autor?" · "+esc(h.autor):""}</small></div></li>`).join("");
+}
+$("chips").innerHTML=["Le escribí por WhatsApp, sin respuesta","Confirmó que asiste","Le interesa el VIP","Pagó el VIP","Pidió que le llamen después"].map(c=>`<button type="button" class="chip">${c}</button>`).join("");
+$("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;const t=$("nTexto");t.value=(t.value?t.value+" ":"")+c.textContent;t.focus()});
+
+$("pForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const f=e.target;if(!f.nombre.value.trim()){f.nombre.focus();return}
+ const antes=HRL.obtener(abierto),autor=$("nAutor").value.trim();
+ HRL.actualizar(abierto,l=>{
+  if(l.etapa!==f.etapa.value)l.historial.push({t:new Date().toISOString(),tipo:"sistema",texto:"Etapa: "+HRL.nombreEtapa(l.etapa)+" → "+HRL.nombreEtapa(f.etapa.value),autor});
+  if(l.acceso!==f.acceso.value)l.historial.push({t:new Date().toISOString(),tipo:"sistema",texto:"Acceso: "+HRL.nombreAcceso(l.acceso)+" → "+HRL.nombreAcceso(f.acceso.value),autor});
+  if((l.vendedor||"")!==f.vendedor.value.trim())l.historial.push({t:new Date().toISOString(),tipo:"sistema",texto:"Asignado a "+(f.vendedor.value.trim()||"nadie"),autor});
+  Object.assign(l,{nombre:f.nombre.value.trim(),email:f.email.value.trim(),tel:f.tel.value.trim(),etapa:f.etapa.value,acceso:f.acceso.value,vendedor:f.vendedor.value.trim(),proxima:f.proxima.value});
+ });
+ pintarPerfil();$("pGuardado").textContent="Cambios guardados.";toast("Cambios guardados");
+});
+$("nForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const txt=$("nTexto").value.trim();if(!txt){$("nTexto").focus();return}
+ const autor=$("nAutor").value.trim();try{localStorage.setItem("hrl_autor",autor)}catch(err){}
+ HRL.registrar(abierto,$("nTipo").value,txt,autor);
+ $("nTexto").value="";pintarPerfil();toast("Agregado al historial");
+});
+$("borrar").addEventListener("click",()=>$("dlgBorrar").showModal());
+$("dlgBorrar").addEventListener("close",()=>{if($("dlgBorrar").returnValue==="ok"){HRL.borrar(abierto);toast("Registro eliminado");location.hash=""}});
+
+/* nuevo registro manual */
+$("nuevo").addEventListener("click",()=>{$("dForm").reset();$("dErr").textContent="";$("dlgNuevo").showModal();$("dNombre").focus()});
+$("dOk").addEventListener("click",e=>{
+ const n=$("dNombre").value.trim(),m=$("dEmail").value.trim().toLowerCase(),t=$("dTel").value.trim();
+ if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)||t.replace(/\D/g,"").length<7){e.preventDefault();$("dErr").textContent="Completa nombre, un correo válido y un teléfono.";return}
+ if(HRL.porEmail(m)){e.preventDefault();$("dErr").textContent="Ese correo ya está registrado.";return}
+ const l=HRL.crear({nombre:n,email:m,tel:t,acceso:$("dAcceso").value},"Registro manual · origen: "+$("dOrigen").value);
+ HRL.actualizar(l.id,x=>{x.origen=$("dOrigen").value});
+ toast("Registro creado");setTimeout(()=>location.hash="lead-"+l.id,50);
+});
+
+/* exportar */
+$("exportar").addEventListener("click",()=>{
+ const todos=HRL.todos();if(!todos.length){toast("No hay registros para exportar");return}
+ const c=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const filas=[["Folio","Nombre","Correo","Teléfono","Acceso","Etapa","Vendedor","Próximo seguimiento","Registrado","utm_source","utm_campaign","Notas"]].concat(todos.map(l=>[l.folio,l.nombre,l.email,l.tel,HRL.nombreAcceso(l.acceso),HRL.nombreEtapa(l.etapa),l.vendedor,l.proxima,new Date(l.creado).toLocaleString("es-MX"),l.utm?.utm_source,l.utm?.utm_campaign,l.historial.filter(h=>h.tipo!=="sistema").map(h=>h.texto).join(" | ")]));
+ const blob=new Blob(["﻿"+filas.map(r=>r.map(c).join(",")).join("\n")],{type:"text/csv;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="registros-haz-ruido-live-"+hoyLocal()+".csv";document.body.appendChild(a);a.click();a.remove();
+ toast("CSV descargado");
+});
+
+/* ejemplos para la demo */
+function cargarEjemplos(){
+ const dia=864e5,now=Date.now();
+ const ej=[
+  ["Mariana Gómez Ruiz","mariana.gomez@ejemplo.com","+52 3312345601","vip_pagado","confirmado","Laura",1.2,"ig_reels",[["whatsapp","Le escribí, confirmó y pagó el VIP por transferencia.","Laura"]]],
+  ["Jorge Ramírez Soto","jorge.rs@ejemplo.com","+52 3319876502","vip_interes","contactado","Laura",0.8,"facebook",[["llamada","Le interesa el VIP, pide que le marquemos el jueves.","Laura"]]],
+  ["Lucía Fernández","lucia.f@ejemplo.com","+52 5512340003","general","nuevo","",0.1,"ig_reels",[]],
+  ["Ricardo Peña Lara","ricardo.pena@ejemplo.com","+52 3318880004","general","contactado","Diego",2.5,"facebook",[["whatsapp","Mandé info del evento, sin respuesta todavía.","Diego"]]],
+  ["Sofía Herrera","sofia.herrera@ejemplo.com","+57 3001234505","vip_interes","nuevo","",0.3,"tiktok",[]],
+  ["Daniel Ortiz Vega","daniel.ov@ejemplo.com","+52 3317770006","general","confirmado","Diego",3.1,"google",[["nota","Emprende en repostería, quiere vender cursos.","Diego"]]],
+  ["Ana Paula Castro","anapaula.c@ejemplo.com","+1 2135550107","general","perdido","Laura",5,"facebook",[["llamada","No podrá viajar a Guadalajara en esas fechas.","Laura"]]],
+  ["Fernando Ibarra","fer.ibarra@ejemplo.com","+52 3315550008","general","nuevo","",0.05,"ig_reels",[]]
+ ];
+ const lista=[];
+ ej.forEach((e,i)=>{
+  const creado=new Date(now-e[6]*dia).toISOString();
+  const hist=[{t:creado,tipo:"sistema",texto:"Se registró desde la landing"}];
+  if(e[3]!=="general")hist.push({t:new Date(now-e[6]*dia+60000).toISOString(),tipo:"sistema",texto:"Pidió mejorar a VIP desde la landing"});
+  e[8].forEach((h,j)=>hist.push({t:new Date(now-e[6]*dia/2+j*60000).toISOString(),tipo:h[0],texto:h[1],autor:h[2]}));
+  lista.push({id:"ej"+i+now.toString(36),folio:"HRL-"+String(i+1).padStart(4,"0"),nombre:e[0],email:e[1],tel:e[2],acceso:e[3],etapa:e[4],vendedor:e[5],proxima:i===1?hoyLocal():"",utm:{utm_source:e[7],utm_campaign:"live_gdl"},ejemplo:true,creado,actualizado:creado,historial:hist});
+ });
+ HRL.reemplazarTodo(lista.sort((a,b)=>b.creado.localeCompare(a.creado)));
+ toast("Registros de ejemplo cargados");pintarLista();
+}
+
+/* rutas */
+function ruta(){
+ const h=location.hash.slice(1);
+ if(h.startsWith("lead-")){abierto=h.slice(5);$("vLista").classList.remove("on");$("vPerfil").classList.add("on");pintarPerfil();scrollTo(0,0)}
+ else{abierto=null;document.title="Panel de registros · HAZ RUI-DO LIVE";$("vPerfil").classList.remove("on");$("vLista").classList.add("on");pintarLista()}
+}
+addEventListener("hashchange",ruta);
+/* registros nuevos desde la landing abierta en otra pestaña */
+addEventListener("storage",e=>{if(e.key===HRL.KEY){abierto?pintarPerfil():pintarLista();if(!abierto)toast("Llegó un registro nuevo")}});
+ruta();
+}
+</script>
+</body>
+</html>
