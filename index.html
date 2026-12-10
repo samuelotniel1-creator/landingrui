@@ -54,6 +54,14 @@ nav .btn{min-height:44px;padding:0 20px;font-size:15px;box-shadow:none}
 .hero-txt{display:flex;flex-direction:column;gap:22px;order:1}
 .hero .pass{order:3}
 .solo-m{display:none}
+/* fondo de seda animado (fondo.js) con un velo para que el texto siempre se lea */
+.seda{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#12090bb8 0%,#12090b66 45%,#12090b1a 100%)}
+.hero-txt,.hero .photo,.hero .pass,.hero .wrap{z-index:1}
+.hero-txt,.hero .pass{position:relative}
+.close{position:relative;overflow:hidden}
+.close::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 70% at 50% 50%,#12090bb3,#12090b33)}
+.close .wrap{position:relative;z-index:1}
 .pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#c9a24b26;border:1px solid #c9a24b66;color:var(--oro2);font-size:14px;font-weight:700}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--oro2);display:block}
 .hero h1{font-size:clamp(44px,4.6vw,70px)}
@@ -98,7 +106,7 @@ input:focus,select:focus{border-color:var(--vino);outline:none;box-shadow:0 0 0 
 .vip .btn{min-height:50px;font-size:16px}
 .center{text-align:center}
 
-.story{background:var(--crema);color:var(--tinta)}
+.story{background:var(--crema);color:var(--tinta);overflow-x:clip}
 .story .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:center}
 .story h2{color:var(--vino);margin-bottom:22px}
 .story p{font-size:18px;color:var(--texto);max-width:60ch}
@@ -162,6 +170,7 @@ input:focus,select:focus{border-color:var(--vino);outline:none;box-shadow:0 0 0 
 .tier ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:16px;color:#f3e7d3e0}
 .tier li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
 .tier li svg{width:20px;height:20px;margin-top:3px}
+.tier>.btn{margin-top:auto}
 .tier .note{margin-top:auto;font-size:14px;color:#f3e7d399}
 
 .proof{background:var(--vino2)}
@@ -292,7 +301,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
           <p class="t">¿Quieres mejorar tu acceso a VIP?</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg><span>Te regalamos el libro <i>Haz que suceda</i> de Rui.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="2"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>30 minutos de preguntas y respuestas con Rui antes del evento.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="2"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Sesión grupal de preguntas y respuestas de 30 minutos con Rui, antes del evento, solo con asistentes VIP.</span></li>
           </ul>
           <button class="btn oro" type="button" id="quieroVip" style="width:100%">Quiero el acceso VIP</button>
         </div>
@@ -411,8 +420,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <div class="sticky" id="sticky"><span>Haz Rui-do Live<br>Acceso general gratis</span><a class="btn" href="#registro">Apartar mi lugar</a></div>
 
 <script src="datos.js"></script>
+<script src="fondo.js"></script>
 <script>
 {
+/* fondo de seda en movimiento: hero y cierre */
+if(window.HRLSeda){
+ HRLSeda(document.getElementById("inicio"),{anillos:true,malla:.1});
+ HRLSeda(document.querySelector(".close"),{malla:.08,velocidad:.8});
+}
 /* Edita aquí los datos del evento cuando estén confirmados */
 const EVENTO={ciudad:"Guadalajara",fecha:"Fecha por anunciar",sede:"Sede por anunciar"};
 
@@ -442,7 +457,7 @@ $("letras").innerHTML=letras.map(l=>`<li><span class="L" aria-hidden="true">${l[
 lista("si",["Tienes una historia que puede ayudar a otros, pero sigue guardada en el cajón.","Emprendes o eres profesional y tu negocio crece lento porque nadie conoce a la persona detrás.","Te da miedo mostrarte, o crees que solo los famosos tienen micrófono."],ic.ok);
 lista("no",["Buscas dinero fácil sin mostrar la cara.","Quieres solo escuchar, sin hacer los ejercicios.","Crees que tu historia tiene que ser perfecta para contarse."],ic.no);
 lista("tGeneral",["El día completo con el método R.U.I.-D.O.","Ejercicios para estructurar tu historia.","Tu Pasaporte Rui-do con los cinco sellos.","Comunidad de personas que decidieron hacer ruido."],ic.oro);
-lista("tVip",["El libro <i>Haz que suceda</i> de regalo.","30 minutos de preguntas y respuestas con Rui antes del evento."],ic.star);
+lista("tVip",["El libro <i>Haz que suceda</i> de regalo.","Sesión grupal de preguntas y respuestas de 30 minutos con Rui, antes del evento.","En la sesión solo participan asistentes VIP: grupo reducido para que puedas preguntar."],ic.star);
 
 $("nums").innerHTML=[
  ["155 mil+","seguidores en Instagram","Dic. 2026"],
@@ -454,7 +469,7 @@ $("nums").innerHTML=[
 $("faqs").innerHTML=[
  ["¿De verdad es gratis?","Sí. El acceso general no tiene costo; solo aparta tu lugar con tus datos. El VIP es una mejora opcional."],
  ["¿Cuándo y dónde es?","En "+EVENTO.ciudad+". Estamos cerrando fecha y sede; quienes se registran aquí se enteran primero por WhatsApp."],
- ["¿Qué incluye el acceso VIP?","El libro Haz que suceda de regalo y una sesión de 30 minutos de preguntas y respuestas con Rui antes del evento. Lo eliges al terminar tu registro."],
+ ["¿Qué incluye el acceso VIP?","El libro Haz que suceda de regalo y una sesión grupal de preguntas y respuestas de 30 minutos con Rui, antes del evento. Es una reunión en grupo con los demás asistentes VIP, no una sesión individual. Lo eliges al terminar tu registro."],
  ["¿Necesito tener un negocio o seguidores?","No. Necesitas una historia y ganas de contarla. También sirve si ya emprendes y quieres que te conozcan más."],
  ["¿Tendré que hablar en público?","No subirás al escenario. Los ejercicios son en tu lugar y en grupos pequeños."],
  ["¿Qué tengo que llevar?","Tu celular, algo para escribir y tu historia, aunque todavía no sepas cómo contarla."]
@@ -498,7 +513,7 @@ form.addEventListener("submit",e=>{
 
 const fin=vip=>{
  $("finTitulo").textContent=vip?"¡Pediste tu acceso VIP!":"¡Nos vemos en el evento!";
- $("finTexto").textContent=vip?"Te escribimos por WhatsApp para completar tu acceso VIP, con tu libro y la sesión de preguntas y respuestas con Rui.":"Tu acceso general está apartado. Te escribimos por WhatsApp con fecha y sede.";
+ $("finTexto").textContent=vip?"Te escribimos por WhatsApp para completar tu acceso VIP: tu libro y tu lugar en la sesión grupal de preguntas y respuestas con Rui, antes del evento.":"Tu acceso general está apartado. Te escribimos por WhatsApp con fecha y sede.";
  $("cupo").textContent=vip?"Acceso VIP solicitado":"Acceso general apartado";
  paso(3);
 };

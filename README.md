@@ -7,6 +7,7 @@ Prototipo de propuesta para el evento presencial **HAZ RUI-DO LIVE** de Rui Mach
 - `index.html`: landing de registro. Pide nombre, correo y teléfono para apartar un lugar gratis y, al terminar, ofrece de forma opcional el acceso VIP (libro *Haz que suceda* + 30 min de preguntas y respuestas con Rui antes del evento).
 - `crm.html`: panel de registros. Muestra cifras, embudo de seguimiento, búsqueda y filtros, y un perfil por persona con datos editables, historial y notas del vendedor. Exporta a CSV. Se entra desde el botón "Panel de registros" al pie de la landing.
 - `datos.js`: almacén compartido entre la landing y el panel.
+- `fondo.js`: fondo de seda animado (WebGL) del hero y del cierre. Adaptado del componente [Silk Shader Hero Background](https://21st.dev/@kedhareswer/components/silk-mesh-shader-hero) de 21st.dev, con los colores de la marca. Se pausa fuera de pantalla y respeta la opción de reducir movimiento.
 - `img/`: fotos de Rui y su firma.
 
 ## Cómo probarlo
