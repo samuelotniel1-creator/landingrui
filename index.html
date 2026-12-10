@@ -110,6 +110,25 @@ input:focus,select:focus{border-color:var(--vino);outline:none;box-shadow:0 0 0 
 .stamp b{display:block;font-family:"Playfair Display",serif;font-size:clamp(16px,1.7vw,21px)}
 .q{margin-top:20px;padding:22px 26px;background:var(--vino);color:var(--crema);border-radius:18px;font-family:"Playfair Display",serif;font-size:clamp(22px,2.4vw,30px);line-height:1.2}
 .q small{display:block;margin-top:8px;font:500 14px "DM Sans",sans-serif;color:var(--oro2)}
+.story .q{color:var(--crema);max-width:none}
+
+/* Animaciones de entrada y de scroll: solo con JS activo y si la persona no pidió menos movimiento */
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .anim .hero-txt>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*90ms)}
+ .anim .hero .photo{animation:zoom 1.2s cubic-bezier(.2,.7,.2,1) .15s both}
+ .anim .hero .pass{animation:up .9s cubic-bezier(.2,.7,.2,1) .35s both}
+ .anim .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+ .anim .rv.in{opacity:1;transform:none}
+ .anim .stamp.rv{transform:scale(1.6) rotate(calc(var(--r) - 18deg))}
+ .anim .stamp.rv.in{transform:rotate(var(--r));transition-timing-function:cubic-bezier(.3,1.5,.5,1),cubic-bezier(.3,1.5,.5,1)}
+ .anim .ph.rv{transform:none}
+ .anim .ph.rv img{transform:scale(1.14);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+ .anim .ph.rv.in img{transform:none}
+ .anim .letters .rv .L{display:inline-block;transform:translateY(40%);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s;transition-delay:calc(var(--d,0s) + .15s)}
+ .anim .letters .rv.in .L{transform:none;opacity:1}
+}
 
 .agenda{background:var(--vino)}
 .agenda .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:40px}
@@ -303,9 +322,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
       <p>Rui creció en Mozambique soñando con México. En el camino le negaron visas, vivió racismo, perdió un contrato por su color de piel y pasó dos años sin trabajo por “sobrecalificado”.</p>
       <p>Todo cambió el día que se animó a contar su historia. Hoy enseña a hacer lo mismo: ordenar lo que viviste para que abra puertas, clientes y oportunidades.</p>
       <ol class="route" aria-label="Su ruta">
-        <li class="stamp" style="--r:-6deg;color:#1f7a4a"><span><b>Mozambique</b>el origen</span></li>
-        <li class="stamp" style="--r:5deg;color:#b23a2a"><span><b>Marruecos</b>la carrera</span></li>
-        <li class="stamp" style="--r:-3deg;color:#a87a12"><span><b>España</b>dos maestrías</span></li>
+        <li class="stamp" style="--r:-6deg;color:#16613a"><span><b>Mozambique</b>el origen</span></li>
+        <li class="stamp" style="--r:5deg;color:#a8301f"><span><b>Marruecos</b>la carrera</span></li>
+        <li class="stamp" style="--r:-3deg;color:#7d5a0c"><span><b>España</b>dos maestrías</span></li>
         <li class="stamp" style="--r:7deg;color:var(--vino)"><span><b>México</b>su casa</span></li>
       </ol>
       <p class="q">“¿Cuántos ‘es que’ has vencido?”<small>Rui Machalele</small></p>
@@ -488,6 +507,21 @@ $("quieroVip").addEventListener("click",()=>{
  fin(true);
 });
 $("sigoGeneral").addEventListener("click",()=>fin(false));
+
+/* animaciones al hacer scroll */
+const quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!quieto&&"IntersectionObserver" in window){
+ document.documentElement.classList.add("anim");
+ [...document.querySelectorAll(".hero-txt>*")].forEach((el,i)=>el.style.setProperty("--i",i));
+ const sueltos=".band h2, .agenda .head p, .story p:not(.q), .q, .ph, .col, .access .head p, .proof .sub, .faq details, .close p";
+ const grupos=[".route .stamp",".letters li",".tiers .tier",".nums .num"];
+ document.querySelectorAll(sueltos).forEach(el=>el.classList.add("rv"));
+ grupos.forEach(g=>document.querySelectorAll(g).forEach((el,i)=>{el.classList.add("rv");el.style.setProperty("--d",(i*.09).toFixed(2)+"s")}));
+ document.querySelectorAll(".faq details").forEach((el,i)=>el.style.setProperty("--d",(i*.06).toFixed(2)+"s"));
+ const contar=b=>{const m=b.textContent.match(/^(\d+)(.*)$/);if(!m)return;const fin=+m[1],resto=m[2],t0=performance.now();const paso=t=>{const k=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-k,3);b.textContent=Math.round(fin*e)+resto;if(k<1)requestAnimationFrame(paso)};b.textContent="0"+resto;requestAnimationFrame(paso)};
+ const revelar=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add("in");if(en.target.classList.contains("num"))contar(en.target.querySelector("b"));revelar.unobserve(en.target)}),{threshold:.15,rootMargin:"0px 0px -8% 0px"});
+ document.querySelectorAll(".rv").forEach(el=>revelar.observe(el));
+}
 
 /* barra fija en móvil */
 const bar=$("sticky"),pase=$("registro");
