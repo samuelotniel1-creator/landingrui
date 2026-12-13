@@ -27,10 +27,39 @@ body{margin:0;background:#e9e1d1;color:var(--tinta);font:15px/1.55 "DM Sans",sys
 .aviso{max-width:820px;margin:18px auto 0;padding:14px 18px;background:#fff6d9;border:1px solid #e2c36a;border-radius:12px;font-size:14px;color:#4b3a10}
 .aviso b{color:#4b3a10}
 .hoja{max-width:820px;margin:22px auto;background:#fff;padding:54px 62px;box-shadow:0 12px 40px -18px #0006;border-radius:4px}
-.enc{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--vino);padding-bottom:12px;margin-bottom:22px}
-.enc .l{font-family:"Playfair Display",serif;font-weight:800;color:var(--vino);font-size:22px;line-height:1.1}
-.enc .l small{display:block;font:500 12px "DM Sans",sans-serif;color:var(--gris);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
-.enc .n{font-size:12px;color:var(--gris);text-align:right}
+.enc{display:flex;justify-content:space-between;align-items:center;gap:14px;background:linear-gradient(135deg,#2b070e,#4A0E18 60%,#5c1320);color:#F3E7D3;border-radius:12px;border-bottom:4px solid var(--oro);padding:16px 22px;margin-bottom:22px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.enc .l{font-family:"Playfair Display",serif;font-weight:800;color:#F3E7D3;font-size:26px;line-height:1.1}
+.enc .l small{display:block;font:700 11.5px "DM Sans",sans-serif;color:var(--oro);letter-spacing:.14em;text-transform:uppercase;margin-top:5px}
+.enc .n{font-size:12px;color:#e8d8bd;text-align:right}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 18px}
+.card{border:1px solid var(--linea);border-top:4px solid var(--oro);border-radius:10px;padding:10px 12px;background:#fffaf0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.card svg{width:22px;height:22px;stroke:var(--vino);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+.card b{display:block;font-family:"Playfair Display",serif;font-size:19px;color:var(--vino);line-height:1.15}
+.card span{display:block;font-size:12px;color:var(--gris);line-height:1.35;margin-top:3px}
+.datos{background:var(--crema);border:1px solid #d9c7a3;border-radius:12px;padding:14px 16px 8px;margin:10px 0 16px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.datos h3{font:700 12px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--vino);margin:0 0 4px}
+.datos .campo{margin:6px 0 8px}
+.datos .c{background:#fff;border:1px solid #d9c7a3;border-bottom:2px solid var(--vino);border-radius:6px;padding:4px 8px;min-height:44px}
+.firmabox{margin-top:26px;border:2px solid var(--vino);border-radius:14px;padding:14px 18px 12px;break-inside:avoid}
+.firmabox h3{font-family:"Playfair Display",serif;color:var(--vino);font-size:17px;margin:0 0 2px}
+.firmabox p{font-size:12.5px;color:var(--gris);margin-bottom:8px;text-align:left}
+.firmabox .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:stretch}
+.firmabox .campo{grid-template-columns:1fr;margin:0}
+.firmabox .c{background:#fff;border:1px solid #d9c7a3;border-bottom:2px solid var(--vino);border-radius:6px;padding:4px 8px;min-height:38px;margin-bottom:7px}
+.rubrica{border:1.6px dashed #9a8580;border-radius:10px;min-height:128px;display:flex;align-items:flex-end;justify-content:center;font-size:12px;color:var(--gris);padding:6px;position:relative}
+.rubrica::before{content:"✍";position:absolute;top:8px;left:12px;font-size:22px;color:#c9bba3}
+.pagos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:10px 0 14px}
+.pago{border:1.6px solid var(--linea);border-radius:12px;padding:12px 14px 10px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;background:#fffaf0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pago i{width:22px;height:22px;border:2px solid var(--vino);border-radius:6px;margin-top:2px;background:#fff}
+.pago b{font-size:15px;color:var(--tinta)}
+.pago .m{font-family:"Playfair Display",serif;font-size:22px;color:var(--vino);grid-column:2;line-height:1.1}
+.pago span{font-size:12.5px;color:var(--gris);grid-column:2;line-height:1.35}
+.vipbox{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 14px}
+.vipbox .pago{grid-template-columns:auto 1fr}
+.paso{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 16px}
+.paso div{background:#fffaf0;border:1px solid var(--linea);border-radius:10px;padding:10px 12px;font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.paso b{display:block;font-family:"Playfair Display",serif;color:var(--vino);font-size:15px;margin-bottom:2px}
+.paso svg{width:22px;height:22px;stroke:var(--vino);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:3px}
 h1{font-family:"Playfair Display",serif;color:var(--vino);font-size:25px;line-height:1.2;margin:0 0 6px}
 h2{font-family:"Playfair Display",serif;color:var(--vino);font-size:16.5px;margin:20px 0 6px}
 p{margin:0 0 9px;text-align:justify}
@@ -53,9 +82,10 @@ ol.cl li::before{content:counter(c) ". ";font-weight:700;color:var(--vino)}
 .firma{border-top:1px solid var(--tinta);padding-top:6px;text-align:center;font-size:13px;color:var(--gris)}
 .pie{margin-top:26px;font-size:11.5px;color:var(--gris);border-top:1px solid var(--linea);padding-top:8px}
 .nota{background:var(--crema);border-radius:8px;padding:10px 14px;font-size:13.5px;margin:10px 0}
-@media(max-width:700px){.hoja{padding:28px 20px;margin:14px 8px}.campo,.campo.tres,.firmas{grid-template-columns:1fr}.enc{flex-direction:column;align-items:flex-start;gap:6px}.enc .n{text-align:left}}
+@media(max-width:700px){.hoja{padding:28px 20px;margin:14px 8px}.campo,.campo.tres,.firmas,.cards,.pagos,.vipbox,.paso,.firmabox .grid{grid-template-columns:1fr}.enc{flex-direction:column;align-items:flex-start;gap:6px}.enc .n{text-align:left}}
 @page{size:Letter;margin:14mm}
 @media print{
+ #h2{zoom:.76}#h4{zoom:.84}
  body{background:#fff;font-size:10pt;line-height:1.42}
  .firmas{margin-top:34px;gap:34px}.c{min-height:28px}h2{margin:14px 0 5px}p,ol.cl li{margin-bottom:6px}.campo{gap:8px 20px;margin:6px 0 10px}table{margin:6px 0 10px}th,td{padding:6px 8px}.enc{margin-bottom:14px}
  .barra,.aviso{display:none}
@@ -84,13 +114,21 @@ ol.cl li::before{content:counter(c) ". ";font-weight:700;color:var(--vino)}
   <h1>Contrato de inscripción a la academia LEGADO</h1>
   <p class="sub">Contrato de prestación de servicios educativos entre quien vende el programa y la persona que se inscribe.</p>
 
+  <div class="cards">
+    <div class="card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.7 2.5-1.7s2.5.7 2.5 1.7-1 1.5-2.5 1.8-2.5.8-2.5 1.8 1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/></svg><b>$8,997</b><span>De contado o por transferencia. IVA incluido.</span></div>
+    <div class="card"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg><b>$10,437</b><span>A 3 o 6 meses sin intereses con tarjeta de crédito.</span></div>
+    <div class="card"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg><b>Academia</b><span>[__ meses] de sesiones, materiales y comunidad.</span></div>
+    <div class="card"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><b>MIL VOCES</b><span>Pase de cortesía al gran evento de [agosto 2027].</span></div>
+  </div>
+
   <h2>Datos de las partes</h2>
   <p><b>La Academia:</b> [nombre completo o razón social de quien vende], RFC [__________], con domicilio en [__________], representada por [nombre y cargo].</p>
-  <p><b>La persona inscrita:</b></p>
-  <div class="campo">
-    <div class="c">Nombre completo</div><div class="c">Correo electrónico</div>
-    <div class="c">Teléfono / WhatsApp</div><div class="c">Domicilio (calle, número, colonia, ciudad)</div>
-    <div class="c">RFC (solo si pide factura)</div><div class="c">Evento donde se inscribe (ciudad y fecha)</div>
+  <div class="datos">
+    <h3>La persona inscrita</h3>
+    <div class="campo uno"><div class="c">Nombre completo</div></div>
+    <div class="campo"><div class="c">Correo electrónico</div><div class="c">Teléfono / WhatsApp</div></div>
+    <div class="campo"><div class="c">Domicilio (calle, número, colonia, ciudad)</div><div class="c">Evento donde se inscribe (ciudad y fecha)</div></div>
+    <div class="campo"><div class="c">RFC (solo si pide factura)</div><div class="c">Folio</div></div>
   </div>
 
   <h2>Cláusulas</h2>
@@ -110,9 +148,21 @@ ol.cl li::before{content:counter(c) ". ";font-weight:700;color:var(--vino)}
     <li><b>Quejas y ley aplicable.</b> Para dudas o quejas, la persona puede escribir a [correo] o llamar al [teléfono]. También puede acudir a la Procuraduría Federal del Consumidor. Para cualquier controversia aplican las leyes mexicanas y los tribunales de [ciudad, estado], salvo que la ley dé a la persona el derecho de elegir otro.</li>
   </ol>
 
-  <div class="firmas">
+  <div class="firmabox">
+    <h3>Firma de aceptación</h3>
+    <p>Con mi firma confirmo que leí este contrato y que mis datos son correctos.</p>
+    <div class="grid">
+      <div class="campo uno">
+        <div class="c">Nombre completo</div>
+        <div class="c">Correo electrónico</div>
+        <div class="c">Teléfono / WhatsApp</div>
+      </div>
+      <div class="rubrica">Firma de la persona inscrita</div>
+    </div>
+  </div>
+  <div class="firmas" style="margin-top:30px">
     <div class="firma">Por la Academia<br>[nombre y cargo]</div>
-    <div class="firma">Persona inscrita<br>Nombre y firma</div>
+    <div class="firma">Sello o firma de quien atendió</div>
   </div>
   <p class="pie">Lugar y fecha de firma: ______________________________ &nbsp; · &nbsp; Se entrega una copia a cada parte.</p>
 </section>
@@ -123,27 +173,26 @@ ol.cl li::before{content:counter(c) ". ";font-weight:700;color:var(--vino)}
   <h1>Hoja de pago y comprobante</h1>
   <p class="sub">Se llena en el evento, junto con el contrato. Una copia se queda con la persona.</p>
 
-  <div class="campo">
-    <div class="c">Nombre de la persona inscrita</div><div class="c">Folio del contrato (hoja 1)</div>
+  <div class="datos">
+    <h3>La persona inscrita</h3>
+    <div class="campo uno"><div class="c">Nombre completo</div></div>
+    <div class="campo"><div class="c">Correo electrónico</div><div class="c">Teléfono / WhatsApp</div></div>
   </div>
 
   <h2>Forma de pago (marca una)</h2>
-  <table>
-    <thead><tr><th></th><th>Opción</th><th class="n">Total a pagar</th><th>Cómo se paga</th></tr></thead>
-    <tbody>
-      <tr><td>☐</td><td>Transferencia</td><td class="n">$8,997.00</td><td>SPEI a la cuenta [CLABE, banco y beneficiario]. Se manda el comprobante por WhatsApp.</td></tr>
-      <tr><td>☐</td><td>Tarjeta de contado o débito</td><td class="n">$8,997.00</td><td>En la terminal, un solo pago.</td></tr>
-      <tr><td>☐</td><td>3 meses sin intereses</td><td class="n">$10,437.00</td><td>Tarjeta de crédito, 3 pagos de $3,479.00 que cobra el banco.</td></tr>
-      <tr><td>☐</td><td>6 meses sin intereses</td><td class="n">$10,437.00</td><td>Tarjeta de crédito, 6 pagos de $1,739.50 que cobra el banco.</td></tr>
-    </tbody>
-  </table>
+  <div class="pagos">
+    <div class="pago"><i></i><b>Transferencia</b><div class="m">$8,997</div><span>SPEI a [CLABE, banco y beneficiario]. Se manda el comprobante por WhatsApp.</span></div>
+    <div class="pago"><i></i><b>Tarjeta, un solo pago</b><div class="m">$8,997</div><span>Contado o débito, en la terminal.</span></div>
+    <div class="pago"><i></i><b>3 meses sin intereses</b><div class="m">$10,437</div><span>Tarjeta de crédito. 3 pagos de $3,479 que cobra el banco.</span></div>
+    <div class="pago"><i></i><b>6 meses sin intereses</b><div class="m">$10,437</div><span>Tarjeta de crédito. 6 pagos de $1,739.50 que cobra el banco.</span></div>
+  </div>
   <div class="nota">Todos los precios incluyen IVA. Los meses sin intereses tienen un precio total más alto porque incluyen el costo del cobro a meses. Quien paga de contado o por transferencia paga menos.</div>
 
   <h2>Pase VIP del evento HAZ RUI-DO LIVE (opcional)</h2>
-  <div class="casillas">
-    <span><i></i> No compró VIP</span>
-    <span><i></i> VIP individual $1,000.00</span>
-    <span><i></i> Pase doble $1,600.00</span>
+  <div class="vipbox">
+    <div class="pago"><i></i><b>Sin VIP</b><span>Acceso general gratis.</span></div>
+    <div class="pago"><i></i><b>VIP individual</b><div class="m">$1,000</div></div>
+    <div class="pago"><i></i><b>Pase doble</b><div class="m">$1,600</div><span>2 personas.</span></div>
   </div>
 
   <h2>Resumen del pago</h2>
@@ -154,9 +203,7 @@ ol.cl li::before{content:counter(c) ". ";font-weight:700;color:var(--vino)}
       <tr><th>Total cobrado</th><th class="n">$ ____________</th></tr>
     </tbody>
   </table>
-  <div class="campo tres">
-    <div class="c">Fecha</div><div class="c">Referencia o últimos 4 dígitos de la tarjeta</div><div class="c">Atendió (nombre del equipo)</div>
-  </div>
+  <div class="campo uno"><div class="c">Referencia de la transferencia o últimos 4 dígitos de la tarjeta</div></div>
 
   <h2>Datos para factura (si la pide)</h2>
   <div class="campo">
@@ -164,9 +211,11 @@ ol.cl li::before{content:counter(c) ". ";font-weight:700;color:var(--vino)}
     <div class="c">Código postal fiscal</div><div class="c">Régimen fiscal y uso del CFDI</div>
   </div>
 
-  <div class="firmas">
-    <div class="firma">Recibió el pago<br>Nombre y firma</div>
-    <div class="firma">Persona inscrita<br>Nombre y firma</div>
+  <div class="firmabox" style="margin-top:18px">
+    <div class="grid">
+      <div class="campo uno"><div class="c">Recibió el pago (nombre del equipo)</div><div class="c">Fecha</div></div>
+      <div class="rubrica" style="min-height:92px">Firma de la persona inscrita</div>
+    </div>
   </div>
 </section>
 
@@ -184,13 +233,13 @@ ol.cl li::before{content:counter(c) ". ";font-weight:700;color:var(--vino)}
   <p><b>Tus derechos.</b> Puedes acceder, corregir o borrar tus datos, oponerte a su uso o retirar tu consentimiento escribiendo a [correo de privacidad]. Respondemos en un máximo de 20 días hábiles.</p>
   <p><b>Cambios.</b> Si cambia este aviso, te lo diremos por correo o en [página web].</p>
 
-  <div class="campo uno" style="margin-top:22px">
-    <div class="c">Nombre completo</div>
-  </div>
-  <p>Declaro que leí este aviso y acepto que mis datos se traten como dice.</p>
-  <div class="firmas">
-    <div class="firma">Fecha: ____ / ____ / ________</div>
-    <div class="firma">Firma</div>
+  <div class="firmabox">
+    <h3>Acepto el aviso de privacidad</h3>
+    <p>Declaro que leí este aviso y acepto que mis datos se traten como dice.</p>
+    <div class="grid">
+      <div class="campo uno"><div class="c">Nombre completo</div><div class="c">Correo electrónico</div><div class="c">Teléfono / WhatsApp</div></div>
+      <div class="rubrica">Firma</div>
+    </div>
   </div>
 </section>
 
@@ -199,6 +248,12 @@ ol.cl li::before{content:counter(c) ". ";font-weight:700;color:var(--vino)}
   <div class="enc"><div class="l">HAZ RUI-DO LIVE<small>Acceso VIP</small></div><div class="n">Hoja 4 de 4</div></div>
   <h1>Términos del acceso VIP</h1>
   <p class="sub">Se entrega a quien compra el pase VIP. Cada persona con VIP debe tener su propia hoja.</p>
+
+  <div class="paso">
+    <div><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg><b>El libro</b>Haz que suceda, de regalo.</div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><b>30 min con Rui</b>Preguntas y respuestas en grupo, antes del evento.</div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Foto con Rui</b>Al final del evento, con tu teléfono.</div>
+  </div>
 
   <h2>Qué incluye</h2>
   <ol class="cl">
@@ -225,13 +280,12 @@ ol.cl li::before{content:counter(c) ". ";font-weight:700;color:var(--vino)}
     <li>La Academia puede mover el horario de la sesión de preguntas por causas del evento, avisando con anticipación.</li>
   </ol>
 
-  <div class="campo" style="margin-top:20px">
-    <div class="c">Nombre de la persona VIP</div><div class="c">Correo y WhatsApp</div>
-    <div class="c">Nombre de la persona acompañante (si es pase doble)</div><div class="c">Folio</div>
-  </div>
-  <div class="firmas">
-    <div class="firma">Por la Academia</div>
-    <div class="firma">Persona VIP<br>Nombre y firma</div>
+  <div class="firmabox">
+    <h3>Persona con acceso VIP</h3>
+    <div class="grid">
+      <div class="campo uno"><div class="c">Nombre completo</div><div class="c">Correo electrónico</div><div class="c">Teléfono / WhatsApp</div><div class="c">Acompañante (solo pase doble): nombre y teléfono</div></div>
+      <div class="rubrica">Firma de la persona VIP</div>
+    </div>
   </div>
 </section>
 
