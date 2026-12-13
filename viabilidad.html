@@ -289,11 +289,11 @@ const pc=n=>(Math.round(n*10)/10).toLocaleString("es-MX")+"%";
 const gn=n=>`<span class="${n>=0?"pos":"neg"}">${n>=0?"Ganas ":"Pierdes "}${m$(Math.abs(n))}</span>`;
 
 /* Supuestos base. Todo se puede cambiar desde "Ajustar números". */
-const DEF={precio:8997,vip:497,vipCosto:300,show:45,cpl:80,org:1.5,close:12,msi:65,vipPct:12,comiV:400,rec:16,pase:600,cafe:250,av:38000,foto:12000,staff:8000,escen:10000,personas:8,dia:1500,dias:2,imprev:8,meta:100000,
+const DEF={precio:8997,vip:897,vipCosto:300,show:45,cpl:80,org:1.5,close:12,msi:65,vipPct:5,comiV:400,rec:16,pase:600,cafe:250,av:38000,foto:12000,staff:8000,escen:10000,personas:8,dia:1500,dias:2,imprev:8,meta:100000,
  mix:[.4,.35,.25],
  gdl:{aud:17000,cap:300,salon:45000,viat:8000,ads:30000},
  qro:{aud:5600,cap:250,salon:38000,viat:30000,ads:30000}};
-const ESC={conservador:{show:35,cpl:110,org:.8,close:6,msi:75,vipPct:8},base:{show:45,cpl:80,org:1.5,close:12,msi:65,vipPct:12},optimista:{show:55,cpl:55,org:2.5,close:18,msi:50,vipPct:18}};
+const ESC={conservador:{show:35,cpl:110,org:.8,close:6,msi:75,vipPct:3},base:{show:45,cpl:80,org:1.5,close:12,msi:65,vipPct:5},optimista:{show:55,cpl:55,org:2.5,close:18,msi:50,vipPct:8}};
 const CIUDAD={gdl:"Guadalajara",qro:"Querétaro"};
 const copia=o=>JSON.parse(JSON.stringify(o));
 let s=copia(DEF),esc="base";
@@ -365,13 +365,13 @@ function vip(R){
  $("incl").innerHTML=["Todo lo del acceso general, que es gratis.","El libro <i>Haz que suceda</i> de regalo.","Sesión grupal de preguntas y respuestas de 30 minutos con Rui, antes del evento, con los demás VIP.","No incluye subir al escenario."].map(t=>`<li>${ic}<span>${t}</span></li>`).join("");
  const f=(a,v,t)=>`<div class="ag ${t||""}"><span>${a}</span><div class="t"><i style="width:${Math.max(1.5,Math.abs(v)/s.vip*100)}%"></i></div><b>${t==="sale"?"−":""}${m$(Math.abs(v))}</b></div>`;
  $("aguaVip").innerHTML=f("Precio del VIP",s.vip)+f("IVA",s.vip-base,"sale")+f("Mercado Pago",fee,"sale")+f("Libro y extras",s.vipCosto,"sale")+f("Queda por VIP",r.vipN,"final");
- const TOMA={297:1.5,397:1.25,497:1,697:.67,997:.42};/* supuesto: a mayor precio, menos gente lo toma (497 = tu porcentaje) */
- const ps=[297,397,497,697,997];if(!ps.includes(s.vip))ps.push(s.vip);ps.sort((a,b)=>a-b);
+ const TOMA={397:1.25,497:1,697:.67,897:.44,997:.42};/* supuesto: a mayor precio, menos gente lo toma (la fila del precio actual usa tu porcentaje) */
+ const ps=[397,497,697,897,997];if(!ps.includes(s.vip))ps.push(s.vip);ps.sort((a,b)=>a-b);
  const tom=p=>TOMA[p]!==undefined?TOMA[p]:Math.max(.2,Math.min(2,Math.pow(497/p,1.4)));
  const fil=ps.map(p=>{const n=p/1.16-p*tasaContado()-s.vipCosto,q=Math.min(r.asis,r.asis*s.vipPct/100*tom(p)/tom(s.vip));return{p,n,q,t:n*q}});
  const mejor=Math.max(...fil.map(x=>x.t));
  $("tVip").innerHTML=`<thead><tr><th>Precio</th><th class="n">Queda por VIP</th><th class="n">Lo tomarían</th><th class="n">Total</th></tr></thead><tbody>${fil.map(x=>`<tr><td>${m$(x.p)}${x.p===s.vip?" (actual)":""}</td><td class="n">${m$(x.n)}</td><td class="n">${nn(x.q)}</td><td class="n">${m$(x.t)}${x.t===mejor&&mejor>0?" ★":""}</td></tr>`).join("")}</tbody>`;
- $("vipNota").innerHTML=`Cuánta gente lo toma a cada precio es un <b>supuesto</b>: a mayor precio, menos personas. Con el libro y extras en ${m$(s.vipCosto)}, abajo de ${m$(Math.ceil((s.vipCosto)/(1/1.16-tasaContado())))} el VIP pierde dinero. Un precio bajo llena el grupo de preguntas y muestra más compradores potenciales; uno alto deja más dinero por pase pero lo toma menos gente. Conviene probar $497 los primeros días y subir o bajar según cómo responda la gente.`
+ $("vipNota").innerHTML=`Cuánta gente lo toma a cada precio es un <b>supuesto</b>: a mayor precio, menos personas. Con el libro y extras en ${m$(s.vipCosto)}, abajo de ${m$(Math.ceil((s.vipCosto)/(1/1.16-tasaContado())))} el VIP pierde dinero. Un precio bajo llena el grupo de preguntas y muestra más compradores potenciales; uno alto deja más dinero por pase pero lo toma menos gente. Conviene mirar los primeros días cuántos lo toman y ajustar el precio según cómo responda la gente.`
 }
 function equilibrio(R){
  const g=R.gdl,q=R.qro,per=g.neto;
