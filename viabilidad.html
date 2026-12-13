@@ -299,7 +299,7 @@ const gn=n=>`<span class="${n>=0?"pos":"neg"}">${n>=0?"Ganas ":"Pierdes "}${m$(M
 
 /* Supuestos base. Todo se puede cambiar desde "Ajustar números". */
 const DEF={precio:8997,vip:1000,vip2:1600,pk:30,vipCosto:300,show:45,cpl:80,org:1.5,close:12,msi:65,vipPct:4,comiV:400,rec:16,pase:600,cafe:250,av:38000,foto:0,staff:8000,escen:10000,personas:8,dia:250,hab:1500,dias:2,imprev:8,meta:100000,
- mix:[.4,.35,.25],
+ mix:[.55,.45],
  gdl:{aud:17000,cap:300,salon:45000,viat:8000,noches:0,ads:30000},
  qro:{aud:5600,cap:250,salon:38000,viat:18000,noches:2,ads:30000}};
 const ESC={conservador:{show:35,cpl:110,org:.8,close:6,msi:75,vipPct:2.5},base:{show:45,cpl:80,org:1.5,close:12,msi:65,vipPct:4},optimista:{show:55,cpl:55,org:2.5,close:18,msi:50,vipPct:7}};
@@ -310,7 +310,7 @@ try{const g=JSON.parse(localStorage.getItem("hrl_via_v1"));if(g&&g.s){s=Object.a
 const guardar=()=>{try{localStorage.setItem("hrl_via_v1",JSON.stringify({s,esc}))}catch(e){}};
 
 /* Mercado Pago Point: 3.5% + IVA al instante; recargos por meses sin intereses (+IVA) */
-const MP={base:.035,iva:1.16,planes:[[3,.0469],[6,.0769],[12,.1289]]};
+const MP={base:.035,iva:1.16,planes:[[3,.0469],[6,.0769]]};
 const tasaContado=()=>MP.base*MP.iva;
 const tasaPlan=i=>(MP.base+MP.planes[i][1])*MP.iva;
 const netoPlan=(x,t,conRec)=>{const p=conRec?x.precio*(1+x.rec/100):x.precio;return p/1.16-p*t-x.comiV-x.pase};
@@ -355,7 +355,7 @@ function miembro(R){
  $("subMiembro").textContent=`Quien paga de contado da ${m$(s.precio)}. Quien paga a meses da ${m$(pl)}: le sumamos ${pc(s.rec)} para cubrir lo que cobra Mercado Pago por los meses. Ambos precios incluyen IVA (se asume 16%). Al final, cada miembro deja en promedio ${m$(neto)}.`;
  const fila=(a,v,tipo,mx)=>`<div class="ag ${tipo||""}"><span>${a}</span><div class="t"><i style="width:${Math.max(1.5,Math.abs(v)/mx*100)}%"></i></div><b>${tipo==="sale"?"−":""}${m$(Math.abs(v))}</b></div>`;
  $("agua").innerHTML=fila("Lo que paga la persona (promedio)",pago,"",pago)+fila("IVA que va al SAT",pago-pago/1.16,"sale",pago)+fila("Mercado Pago (con IVA)",pr.fee,"sale",pago)+fila("Comisión del equipo de ventas",comi,"sale",pago)+fila("Reserva del pase gratis a MIL VOCES",s.pase,"sale",pago)+fila("Nos queda por miembro",neto,"final",pago);
- const nm=["De contado o débito","A 3 meses","A 6 meses","A 12 meses"],tt=[tasaContado(),tasaPlan(0),tasaPlan(1),tasaPlan(2)];
+ const nm=["De contado o débito","A 3 meses","A 6 meses"],tt=[tasaContado(),tasaPlan(0),tasaPlan(1)];
  $("planes").innerHTML=`<thead><tr><th>Cómo paga</th><th class="n">La persona paga</th><th class="n">Mercado Pago cobra</th><th class="n">Nos queda</th><th class="n">Contra pagar de contado</th></tr></thead><tbody>${tt.map((r,i)=>{const n=netoPlan(s,r,i>0),p=i?pl:s.precio;return`<tr><td data-l="Cómo paga">${nm[i]}</td><td class="n" data-l="La persona paga">${m$(p)}</td><td class="n" data-l="Mercado Pago cobra">${m$(p*r)} (${pc(r*100)})</td><td class="n" data-l="Nos queda">${m$(n)}</td><td class="n" data-l="Contra pagar de contado">${i?m$(n-netoPlan(s,tt[0],false)):"—"}</td></tr>`}).join("")}</tbody>`;
  $("comiBox").innerHTML=`<h3>¿Cómo funciona la comisión del equipo de ventas?</h3><p>Es una cantidad fija: <b>${m$(comi)}</b> por cada persona que compra LEGADO, sin importar si paga de contado o a meses. Equivale a ${pc(comi/baseV*100)} del precio sin IVA. Se paga solo cuando la venta se cobra, nunca por registro.</p><p>Con ${nn(R.gdl.miem)} miembros en Guadalajara serían ${m$(R.gdl.miem*comi)}; con ${nn(R.qro.miem)} en Querétaro, ${m$(R.qro.miem*comi)}. Como se paga por venta, si el evento no vende, esta partida no cuesta. Un monto fijo es fácil de explicar al equipo, y cada venta pesa lo mismo.</p><p class="nota">Falta definir cómo se reparte entre quien cierra y quien da seguimiento. Se toma como un costo más, sin IVA adicional; el contador debe confirmar cómo se factura o se paga.</p>`;
 }
@@ -418,7 +418,7 @@ function escenarios(){
 function palancas(R){
  const b=R.gdl.gan,L=[
   ["Hotel con consumo mínimo, sin renta de salón","Muchos hoteles perdonan la renta si se consume cierta cantidad en comida. Hay que negociarlo.",x=>x.gdl.salon=0],
-  ["Ofrecer solo contado y 3 meses sin intereses","Los pagos a 6 y 12 meses cuestan hasta 19% de comisión; el recargo de 16% cubre solo una parte.",x=>x.mix=[1,0,0]],
+  ["Ofrecer solo contado y 3 meses sin intereses","Los pagos a 6 meses cuestan 13% de comisión; con el recargo de 16% todavía dejan casi lo mismo que de contado.",x=>x.mix=[1,0]],
   ["Subir el cierre 3 puntos con seguimiento a 14 días","Llamada o WhatsApp a quien dijo \"lo pienso\".",x=>x.close+=3],
   ["Bajar el café a $180 por persona","Café, agua y un snack en lugar de un coffee break completo.",x=>x.cafe=180],
   ["Subir el VIP a $997","Si bajan quienes lo toman, el efecto es menor.",x=>{x.vip=997;x.vipPct=4}]
@@ -427,7 +427,7 @@ function palancas(R){
  $("pal").innerHTML=L.map(l=>`<li><span>${l[0]}</span><b>${l[2]>=0?"+":"−"}${m$(Math.abs(l[2]))}</b><small>${l[1]}</small></li>`).join("");
 }
 const FUENTES=[
- ["Mercado Pago Point: 3.5% + IVA, y recargo por meses (3: 4.69%, 6: 7.69%, 12: 12.89%)","<a href=\"https://www.mercadopago.com.mx/ayuda/cuanto-cuesta-recibir-pagos-con-point_2609\" target=\"_blank\" rel=\"noopener\">Ayuda de Mercado Pago</a> y <a href=\"https://recursospracticos.org/herramientas/calculadora-comisiones-mercado-pago/\" target=\"_blank\" rel=\"noopener\">calculadora de comisiones</a>. La página oficial no se pudo abrir de forma automática: confirmar en la cuenta Point.",2],
+ ["Mercado Pago Point: 3.5% + IVA, y recargo por meses (3: 4.69%, 6: 7.69%; el plan a 12 meses no se ofrece)","<a href=\"https://www.mercadopago.com.mx/ayuda/cuanto-cuesta-recibir-pagos-con-point_2609\" target=\"_blank\" rel=\"noopener\">Ayuda de Mercado Pago</a> y <a href=\"https://recursospracticos.org/herramientas/calculadora-comisiones-mercado-pago/\" target=\"_blank\" rel=\"noopener\">calculadora de comisiones</a>. La página oficial no se pudo abrir de forma automática: confirmar en la cuenta Point.",2],
  ["Seguidores de Rui: Instagram 155,284 · Facebook 400 mil+ · TikTok ~120 mil","ADN de marca, verificado el 4 dic 2026. No hay datos públicos de ciudades.",1],
  ["Población: zona metropolitana de Guadalajara 5.1 a 5.3 millones; Querétaro 1.59 millones","<a href=\"https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2021/EstSociodemo/ResultCenso2020_Jal.pdf\" target=\"_blank\" rel=\"noopener\">INEGI, Censo 2020</a>",1],
  ["Audiencia local: 17,000 en Guadalajara y 5,600 en Querétaro","Supuesto: unos 690 mil seguidores sumados, 45% de personas distintas, 90% en México, 6% en Guadalajara y 2% en Querétaro. Medir con las analíticas de Instagram y Facebook.",3],
