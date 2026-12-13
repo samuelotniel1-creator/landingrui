@@ -265,7 +265,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
     <p class="sub" id="subComo"></p>
     <ul class="pal" id="pal"></ul>
     <div class="extra">
-      <div><b>Cobrar un boleto de compromiso</b>Eventbrite reporta que los eventos gratis llegan a tener hasta 50% de ausencias y que los de pago bajan a cerca de 10%. Un boleto de $97 a $197 puede llenar mejor la sala y cubrir parte del café.</div>
+      <div><b>Cobrar un boleto de compromiso</b>Eventbrite reporta que los eventos gratis llegan a tener hasta 50% de ausencias y que los de pago bajan a cerca de 10%. Un boleto de $97 a $197 puede llenar mejor la sala y cubrir parte del salón.</div>
       <div><b>Abonar el VIP a LEGADO</b>"Tu VIP se descuenta si entras hoy." Sube el cierre entre quienes ya pagaron algo, a cambio de ceder una parte del precio.</div>
       <div><b>Seguimiento a 14 días</b>Un blog de marketing atribuye 40% a 60% de las ventas al seguimiento posterior. Cada persona queda en el CRM con su etapa, su historial y su próximo contacto.</div>
       <div><b>Medir el primer evento</b>La conversión real es el dato más incierto. El primer evento sirve para medirla, y el CRM ya tiene la etapa "Inscrito en LEGADO".</div>
@@ -424,7 +424,7 @@ function palancas(R){
   ["Negociar el salón: $30,000 en Guadalajara y $25,000 en Querétaro","Pedir tres cotizaciones, ofrecer fecha entre semana o llevar más de un evento al mismo hotel.",x=>{x.gdl.salon=30000;x.qro.salon=25000}],
   ["Ofrecer solo contado y 3 meses sin intereses","Los pagos a 6 meses cuestan 13% de comisión; con el recargo de 16% todavía dejan casi lo mismo que de contado.",x=>x.mix=[1,0]],
   ["Subir el cierre 3 puntos con seguimiento a 14 días","Llamada o WhatsApp a quien dijo \"lo pienso\".",x=>x.close+=3],
-  ["Subir el VIP a $997","Si bajan quienes lo toman, el efecto es menor.",x=>{x.vip=997;x.vipPct=4}]
+  ["Subir el VIP a $1,200","Supone que lo toma menos gente (de 4% a 3.1% de los asistentes).",x=>{x.vip=1200;x.vipPct=3.1}]
  ].map(([t,d,f])=>{const x=copia(s);f(x);return[t,d,calc("gdl",x).gan-b]}).sort((a,b)=>b[2]-a[2]);
  $("subComo").textContent=`Con tus números, Guadalajara ${R.gdl.gan>=0?"ya gana":"pierde"} ${m$(Math.abs(R.gdl.gan))}. Esto es lo que más mueve el resultado de un evento, ordenado por impacto.`;
  $("pal").innerHTML=L.map(l=>`<li><span>${l[0]}</span><b>${l[2]>=0?"+":"−"}${m$(Math.abs(l[2]))}</b><small>${l[1]}</small></li>`).join("");
