@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viabilidad del evento · HAZ RUI-DO LIVE</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2b070e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+/* VOICE estudio financiero explicado en voz de Rui: claro, cálido, sin tecnicismos
+   IDEA el libro de cuentas de la taquilla: cada número tiene su renglón y se puede cambiar con lápiz
+   PICTURE la respuesta grande arriba (cuántos miembros hacen falta) y la gráfica de punto de equilibrio
+   COLOUR burdeos dominante, crema para leer, dorado para dinero que queda, rojo solo para pérdida
+   TYPE Playfair Display para cifras y títulos, DM Sans para el texto
+   LAYOUT hero oscuro con seda animada y dos respuestas; bandas crema y burdeos con una sola idea cada una; panel lateral de supuestos */
+:root{--vino:#4A0E18;--vino2:#2b070e;--vino3:#5c1320;--negro:#12090B;--oro:#C9A24B;--oro2:#e8c97f;--oro3:#7d5a0c;--crema:#F3E7D3;--crema2:#fbf3e6;--mag:#C2185B;--mag2:#9e1249;--tinta:#22100f;--texto:#3a2420;--gris:#6d5a55;--rojo:#e2334a;--si:#1f7a4a;--no:#a3124b;--linea:#e6d9c4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--crema2);color:var(--texto);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(52px,6vw,92px) max(5vw,16px)}
+.oscuro{background:var(--vino);color:var(--crema)}
+.claro{background:var(--crema);color:var(--tinta)}
+.claro h2,.claro h3{color:var(--vino)}
+.sub{max-width:62ch;margin-top:14px;font-size:18px}
+.oscuro .sub{color:#f3e7d3d9}
+.brush{font-family:"Caveat Brush",cursive;font-weight:400;letter-spacing:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--mag);color:#fff;font:700 15px/1.1 "DM Sans",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:inherit;border:1px solid #c9a24b80}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--oro2);outline-offset:3px}
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--negro) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14;color:var(--crema)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+.logo{font-family:"Caveat Brush",cursive;font-size:26px;text-decoration:none;line-height:1;white-space:nowrap}
+.logo b{color:var(--rojo);font-weight:400}
+.logo small{font:700 13px "DM Sans",sans-serif;color:var(--oro);margin-left:6px}
+nav ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;font-size:14.5px}
+nav ul a{text-decoration:none;opacity:.85}
+nav ul a:hover{opacity:1;color:var(--oro2)}
+nav .btn{min-height:42px;padding:0 16px;font-size:14px}
+
+.hero{position:relative;overflow:hidden;background:radial-gradient(110% 90% at 80% 0%,var(--vino),var(--vino2) 55%,var(--negro));color:var(--crema)}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#12090bb0,#12090b66 50%,#12090b99)}
+.hero .wrap{position:relative;z-index:1}
+.seda{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero h1{font-size:clamp(34px,5vw,62px);max-width:20ch}
+.hero .lede{max-width:56ch;margin-top:16px;font-size:clamp(17px,1.5vw,20px);color:#f3e7d3e6}
+.esc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:26px 0 22px}
+.esc span{font-size:14px;color:var(--oro2);margin-right:4px}
+.esc button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #c9a24b66;background:#12090b80;color:var(--crema);font:700 14.5px "DM Sans",sans-serif;cursor:pointer}
+.esc button[aria-pressed=true]{background:var(--oro);color:var(--negro);border-color:var(--oro)}
+.resp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rc{background:#12090bcc;border:1px solid #c9a24b59;border-radius:22px;padding:24px 26px}
+.rc h3{color:var(--oro2);font-size:21px}
+.rc .big{font:800 clamp(52px,7vw,84px)/1 "Playfair Display",serif;color:var(--crema);margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.rc .big small{font:500 18px "DM Sans",sans-serif;color:#f3e7d3cc;margin-left:8px}
+.rc p{font-size:15.5px;color:#f3e7d3e0}
+.rc .est{margin-top:14px;padding-top:14px;border-top:1px dashed #c9a24b59;display:grid;gap:6px}
+.pos{color:#8fe3b2;font-weight:700}.neg{color:#ff93a8;font-weight:700}
+.claro .pos{color:var(--si)}.claro .neg{color:var(--no)}
+
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:34px 0 30px;padding:0;list-style:none;counter-reset:p}
+.pasos li{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:18px}
+.pasos b{display:block;font-family:"Playfair Display",serif;font-size:19px;color:var(--vino);margin-bottom:6px}
+.pasos span{font-size:15px}
+.embudos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--linea);border-radius:20px;padding:22px}
+.card h3{margin-bottom:14px}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;margin-bottom:14px}
+.fila b{font:700 24px/1 "Playfair Display",serif;color:var(--vino);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fila span{font-size:15px}
+.fila .bar{grid-column:1/-1;height:12px;border-radius:6px;background:#efe4d2;overflow:hidden}
+.fila .bar i{display:block;height:100%;border-radius:6px;background:var(--vino);transition:width .5s}
+.fila.oro .bar i{background:var(--oro)}
+.nota{font-size:14.5px;color:var(--gris);margin-top:6px}
+.oscuro .nota{color:#f3e7d3b3}
+
+.agua{max-width:860px;margin-top:30px;display:grid;gap:10px}
+.ag{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr) 96px;gap:12px;align-items:center}
+.ag span{font-size:15.5px}
+.ag .t{height:30px;border-radius:8px;background:#ffffff14;position:relative;overflow:hidden}
+.ag .t i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:#c9a24b59;transition:width .5s}
+.ag.sale .t i{background:#e2334a99}
+.ag.final .t i{background:var(--oro)}
+.ag b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ag.final span,.ag.final b{color:var(--oro2);font-weight:700}
+.tabla{width:100%;border-collapse:collapse;font-size:15.5px}
+.tabla th{font-size:13.5px;text-align:left;color:var(--gris);padding:10px 12px;border-bottom:2px solid var(--linea);white-space:nowrap}
+.tabla td{padding:11px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+.tabla td.n,.tabla th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabla tr.tot td{font-weight:700;border-top:2px solid var(--vino);border-bottom:0;color:var(--vino)}
+.oscuro .tabla th{color:#f3e7d3b3;border-color:#c9a24b40}
+.oscuro .tabla td{border-color:#c9a24b26}
+.scroll{overflow-x:auto}
+.dos{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,44px);margin-top:30px;align-items:start}
+.apilada{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:8px 0 6px;background:#efe4d2}
+.apilada i{display:block;height:100%}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--gris);margin-bottom:16px}
+.leyenda span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+.incl{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.incl li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.incl svg{width:20px;height:20px;margin-top:3px}
+.fig{position:relative;height:380px;margin-top:26px;background:#fff;border:1px solid var(--linea);border-radius:20px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:"DM Sans",sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.cif{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:16px 18px}
+.cif b{display:block;font:700 28px/1.1 "Playfair Display",serif;color:var(--vino);font-variant-numeric:tabular-nums}
+.cif span{font-size:14.5px}
+.escs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.ec{background:#fff;border:1px solid var(--linea);border-radius:20px;padding:22px;display:grid;gap:8px;align-content:start}
+.ec.on{border-color:var(--vino);box-shadow:inset 0 0 0 1px var(--vino)}
+.ec h3{margin-bottom:4px}
+.ec .l{display:flex;justify-content:space-between;gap:10px;font-size:15px;border-bottom:1px dashed var(--linea);padding-bottom:6px}
+.ec .l b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ec .tot{font:700 26px/1.1 "Playfair Display",serif;margin-top:6px}
+.pal{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:12px}
+.pal li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center;background:#ffffff0f;border:1px solid #c9a24b40;border-radius:16px;padding:16px 20px}
+.pal b{font:700 22px "Playfair Display",serif;color:var(--oro2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pal small{grid-column:1/-1;font-size:14.5px;color:#f3e7d3b3}
+.extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.extra div{border:1px solid #c9a24b40;border-radius:16px;padding:16px 20px;font-size:15.5px;color:#f3e7d3e0}
+.extra b{display:block;color:var(--oro2);margin-bottom:4px}
+.firme{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.f1{background:#e3f2e9;color:var(--si)}.f2{background:#fbf0cf;color:var(--oro3)}.f3{background:#fbe6ee;color:var(--no)}
+.tabla a{color:var(--mag2)}
+footer{background:var(--negro);color:#f3e7d399;padding:30px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+
+#ajustes{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(420px,100vw);background:var(--crema2);color:var(--tinta);box-shadow:-20px 0 60px #00000066;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column}
+#ajustes.open{transform:none}
+#ajustes header{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--vino2);color:var(--crema)}
+#ajustes header h2{font-size:21px;margin-right:auto;color:var(--crema)}
+#ajustes .cuerpo{overflow-y:auto;padding:6px 18px 24px;flex:1}
+#ajustes h3{font-size:18px;margin:20px 0 8px;color:var(--vino)}
+.cp{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:4px 10px;align-items:center;margin-bottom:10px}
+.cp label{font-size:14.5px;line-height:1.3}
+.cp input[type=number]{width:100%;min-height:42px;border:1px solid var(--linea);border-radius:10px;padding:0 10px;font:16px "DM Sans",sans-serif;background:#fff;text-align:right}
+.cp input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--vino);min-height:28px}
+.cerrar{background:transparent;border:1px solid #ffffff40;color:var(--crema);border-radius:10px;min-height:40px;padding:0 14px;font:700 14px "DM Sans",sans-serif;cursor:pointer}
+.velo{position:fixed;inset:0;background:#12090b80;z-index:35;display:none}
+.velo.on{display:block}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#ajustes,.fila .bar i,.ag .t i{transition:none}}
+@media(max-width:980px){.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}.dos{grid-template-columns:minmax(0,1fr)}.escs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){nav ul{display:none}nav .btn{margin-left:auto}.resp,.embudos,.extra{grid-template-columns:minmax(0,1fr)}.cifras{grid-template-columns:minmax(0,1fr)}.ag{grid-template-columns:minmax(0,1fr) auto}.ag .t{grid-column:1/-1;order:3;height:20px}.fig{height:340px}}
+@media(max-width:600px){.pasos{grid-template-columns:minmax(0,1fr)}.tabla.stack thead{display:none}.tabla.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--linea)}.tabla.stack td{border:0;padding:3px 0;display:flow-root;text-align:left}.tabla.stack td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:var(--gris)}.tabla.stack td.n{text-align:left}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal">
+  <div class="wrap">
+    <a class="logo" href="#resumen">Haz <b>Rui-do</b><small>Viabilidad</small></a>
+    <ul>
+      <li><a href="#cuenta">La cuenta</a></li><li><a href="#miembro">Por miembro</a></li><li><a href="#costos">Costos</a></li><li><a href="#vip">VIP</a></li><li><a href="#equilibrio">Equilibrio</a></li><li><a href="#como">Cómo lograrlo</a></li><li><a href="#fuentes">Fuentes</a></li>
+    </ul>
+    <button class="btn" type="button" id="abrir" aria-expanded="false" aria-controls="ajustes">Ajustar números</button>
+  </div>
+</nav>
+
+<header class="hero" id="resumen">
+  <div class="band wrap">
+    <h1>¿Cuántas personas tienen que entrar a <span class="brush" style="color:var(--oro2);font-size:1.1em">LEGADO</span> para que cada evento deje ganancia?</h1>
+    <p class="lede">Dos eventos de un día, cuatro horas, con un equipo de 8 personas en un salón de hotel: uno en Guadalajara y otro en Querétaro. LEGADO cuesta $8,997 y se cobra con la terminal de Mercado Pago. Todo lo de abajo se recalcula si cambias un número.</p>
+    <div class="esc" role="group" aria-label="Escenario"><span>Escenario:</span>
+      <button type="button" data-esc="conservador" aria-pressed="false">Conservador</button>
+      <button type="button" data-esc="base" aria-pressed="true">Base</button>
+      <button type="button" data-esc="optimista" aria-pressed="false">Optimista</button>
+    </div>
+    <div class="resp" id="resp"></div>
+    <p class="nota" style="margin-top:18px">Son estimaciones con datos públicos y supuestos propios, no promesas. No incluyen ISR, el pago a Rui ni ventas futuras (boletos de MIL VOCES para quien no entre a LEGADO, patrocinios, otros cursos). Al final está qué es dato y qué es estimación.</p>
+  </div>
+</header>
+
+<section class="band claro" id="cuenta">
+  <div class="wrap">
+    <h2>La cuenta, en cuatro pasos</h2>
+    <p class="sub">Un evento gratis funciona como un embudo: mucha gente se anota, menos llega y solo una parte decide entrar a la academia.</p>
+    <ol class="pasos" id="pasos"></ol>
+    <div class="embudos" id="embudos"></div>
+  </div>
+</section>
+
+<section class="band oscuro" id="miembro">
+  <div class="wrap">
+    <h2>De cada $8,997, ¿cuánto nos queda?</h2>
+    <p class="sub" id="subMiembro"></p>
+    <div class="agua" id="agua"></div>
+    <div class="scroll" style="margin-top:34px"><table class="tabla stack" id="planes"></table></div>
+  </div>
+</section>
+
+<section class="band claro" id="costos">
+  <div class="wrap">
+    <h2>¿Cuánto cuesta hacer cada evento?</h2>
+    <p class="sub">Salón de hotel, audio y pantalla, comida para quienes llegan, el equipo, traslados y los anuncios para llenar la sala. Son costos con IVA incluido, y no se cuenta el pago a Rui.</p>
+    <div class="dos">
+      <div class="card scroll"><table class="tabla" id="tCostos"></table></div>
+      <div class="card" id="apiladas"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band oscuro" id="vip">
+  <div class="wrap">
+    <h2>Pases VIP: <span id="vipTit"></span></h2>
+    <p class="sub">Se ofrece después de que la persona aparta su lugar gratis. El VIP no es la ganancia: se paga a sí mismo, y sobre todo señala quién va en serio.</p>
+    <div class="dos">
+      <div>
+        <h3 style="color:var(--oro2)">Qué incluye</h3>
+        <ul class="incl" id="incl"></ul>
+        <h3 style="color:var(--oro2);margin-top:26px">Lo que deja cada VIP</h3>
+        <div class="agua" id="aguaVip" style="margin-top:12px"></div>
+      </div>
+      <div class="scroll"><h3 style="color:var(--oro2);margin-bottom:10px">¿Y si cobramos otro precio?</h3><table class="tabla" id="tVip"></table><p class="nota" style="margin-top:10px">Un precio más alto deja más por pase, pero suele bajar cuántos lo toman. Conviene probar con los primeros registros.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band claro" id="equilibrio">
+  <div class="wrap">
+    <h2>Punto de equilibrio: ¿cuántos miembros hacen falta?</h2>
+    <p class="sub" id="subEq"></p>
+    <div class="fig" id="fig"><svg id="grafica" role="img" aria-label="Ganancia según los miembros que entran a LEGADO, en Guadalajara y Querétaro"></svg></div>
+    <div class="cifras" id="cifras"></div>
+  </div>
+</section>
+
+<section class="band" id="escenarios" style="background:var(--crema2)">
+  <div class="wrap">
+    <h2 style="color:var(--vino)">Tres escenarios, mismos costos</h2>
+    <p class="sub">Cambian la asistencia, el costo de cada registro, el cierre de ventas y cuánta gente paga a meses. Los costos son los que tienes ajustados.</p>
+    <div class="escs" id="escs"></div>
+  </div>
+</section>
+
+<section class="band oscuro" id="como">
+  <div class="wrap">
+    <h2>Cómo hacer que sí salga</h2>
+    <p class="sub" id="subComo"></p>
+    <ul class="pal" id="pal"></ul>
+    <div class="extra">
+      <div><b>Cobrar un boleto de compromiso</b>Eventbrite reporta que los eventos gratis llegan a tener hasta 50% de ausencias y que los de pago bajan a cerca de 10%. Un boleto de $97 a $197 puede llenar mejor la sala y cubrir parte del café.</div>
+      <div><b>Abonar el VIP a LEGADO</b>"Tu VIP se descuenta si entras hoy." Sube el cierre entre quienes ya pagaron algo, a cambio de ceder una parte del precio.</div>
+      <div><b>Seguimiento a 14 días</b>Un blog de marketing atribuye 40% a 60% de las ventas al seguimiento posterior. Cada persona queda en el CRM con su etapa, su historial y su próximo contacto.</div>
+      <div><b>Medir el primer evento</b>La conversión real es el dato más incierto. El primer evento sirve para medirla, y el CRM ya tiene la etapa "Inscrito en LEGADO".</div>
+    </div>
+  </div>
+</section>
+
+<section class="band claro" id="fuentes">
+  <div class="wrap">
+    <h2>Qué es dato y qué es estimación</h2>
+    <p class="sub">Verde: dato publicado. Amarillo: referencia general o de una sola fuente. Rojo: supuesto nuestro que hay que confirmar con cotizaciones o con el primer evento.</p>
+    <div class="scroll" style="margin-top:26px"><table class="tabla stack" id="tFuentes"></table></div>
+    <h3 style="margin-top:34px">Lo que sigue</h3>
+    <ul class="incl" id="sigue"></ul>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>HAZ RUI-DO LIVE · Estudio de viabilidad de prueba. Antes de impuestos sobre la renta.</span><span><a href="index.html">Landing</a> · <a href="crm.html">Panel de registros</a></span></div></footer>
+
+<div class="velo" id="velo"></div>
+<aside id="ajustes" aria-label="Ajustar supuestos" aria-hidden="true">
+  <header><h2>Ajustar números</h2><button class="cerrar" type="button" id="reset">Restablecer</button><button class="cerrar" type="button" id="cerrar">Cerrar</button></header>
+  <div class="cuerpo" id="campos"></div>
+</aside>
+
+<script src="fondo.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const m$=n=>(n<0?"−":"")+"$"+Math.round(Math.abs(n)).toLocaleString("es-MX");
+const nn=n=>Math.round(n).toLocaleString("es-MX");
+const pc=n=>(Math.round(n*10)/10).toLocaleString("es-MX")+"%";
+const gn=n=>`<span class="${n>=0?"pos":"neg"}">${n>=0?"Ganas ":"Pierdes "}${m$(Math.abs(n))}</span>`;
+
+/* Supuestos base. Todo se puede cambiar desde "Ajustar números". */
+const DEF={precio:8997,vip:497,vipCosto:300,show:45,cpl:80,org:1.5,close:12,msi:65,vipPct:12,comi:8,pase:600,cafe:250,av:38000,foto:12000,staff:8000,escen:10000,personas:8,dia:1500,dias:2,imprev:8,meta:100000,
+ mix:[.4,.35,.25],
+ gdl:{aud:17000,cap:300,salon:45000,viat:8000,ads:30000},
+ qro:{aud:5600,cap:250,salon:38000,viat:30000,ads:30000}};
+const ESC={conservador:{show:35,cpl:110,org:.8,close:6,msi:75,vipPct:8},base:{show:45,cpl:80,org:1.5,close:12,msi:65,vipPct:12},optimista:{show:55,cpl:55,org:2.5,close:18,msi:50,vipPct:18}};
+const CIUDAD={gdl:"Guadalajara",qro:"Querétaro"};
+const copia=o=>JSON.parse(JSON.stringify(o));
+let s=copia(DEF),esc="base";
+try{const g=JSON.parse(localStorage.getItem("hrl_via_v1"));if(g&&g.s){s=Object.assign(copia(DEF),g.s);esc=g.esc||"base"}}catch(e){}
+const guardar=()=>{try{localStorage.setItem("hrl_via_v1",JSON.stringify({s,esc}))}catch(e){}};
+
+/* Mercado Pago Point: 3.5% + IVA al instante; recargos por meses sin intereses (+IVA) */
+const MP={base:.035,iva:1.16,planes:[[3,.0469],[6,.0769],[12,.1289]]};
+const tasaContado=()=>MP.base*MP.iva;
+const tasaPlan=i=>(MP.base+MP.planes[i][1])*MP.iva;
+const tasa=x=>{const m=x.msi/100;let r=0;x.mix.forEach((w,i)=>r+=w*tasaPlan(i));return(1-m)*tasaContado()+m*r};
+const netoPlan=(x,t)=>x.precio/1.16-x.precio*t-x.precio/1.16*x.comi/100-x.pase;
+
+function calc(k,x){
+ const c=x[k],org=c.aud*x.org/100,pag=c.ads/x.cpl,reg=org+pag,lleg=reg*x.show/100,asis=Math.min(c.cap,lleg);
+ const vip=asis*x.vipPct/100,miem=asis*x.close/100,fee=x.precio*tasa(x),neto=netoPlan(x,tasa(x));
+ const vipN=x.vip/1.16-x.vip*tasaContado()-x.vipCosto;
+ const L={salon:c.salon,cafe:asis*1.1*x.cafe,av:x.av,foto:x.foto,staff:x.staff,escen:x.escen,equipo:x.personas*x.dia*x.dias,viat:c.viat,ads:c.ads};
+ const sub=Object.values(L).reduce((a,b)=>a+b,0),imp=sub*x.imprev/100,costo=sub+imp,ingVip=vip*vipN;
+ return{k,org,pag,reg,lleg,asis,vip,miem,neto,fee,vipN,L,imp,costo,ingVip,tope:lleg>c.cap,
+  gan:miem*neto+ingVip-costo,be:neto>0?(costo-ingVip)/neto:Infinity,meta:neto>0?(costo-ingVip+x.meta)/neto:Infinity};
+}
+const dos=x=>({gdl:calc("gdl",x),qro:calc("qro",x)});
+const conEsc=(n)=>Object.assign(copia(s),ESC[n]);
+
+/* ---------- pintar ---------- */
+function resp(R){
+ $("resp").innerHTML=["gdl","qro"].map(k=>{const r=R[k];
+  return`<article class="rc"><h3>${CIUDAD[k]}</h3><div class="big">${isFinite(r.be)?nn(Math.ceil(r.be)):"—"}<small>miembros para no perder</small></div>
+  <p>Es el ${isFinite(r.be)?pc(Math.ceil(r.be)/r.asis*100):"—"} de los <b>${nn(r.asis)}</b> asistentes que esperamos${r.tope?" (el salón se llena)":""}.</p>
+  <div class="est"><p>Con el cierre que tienes puesto (${pc(s.close)}): <b>${nn(r.miem)} miembros</b>. ${gn(r.gan)}.</p><p>Para ganar ${m$(s.meta)} harían falta <b>${isFinite(r.meta)?nn(Math.ceil(r.meta)):"—"}</b> miembros.</p></div></article>`}).join("");
+}
+function cuenta(R){
+
+ $("pasos").innerHTML=[
+  ["1. La audiencia",`Rui suma unos 690 mil seguidores en redes. Calculamos ${nn(s.gdl.aud)} en Guadalajara y ${nn(s.qro.aud)} en Querétaro.`],
+  ["2. Se registran",`Una parte llega sola (${pc(s.org)} de la audiencia local) y el resto, con anuncios a ${m$(s.cpl)} por registro.`],
+  ["3. Llegan",`En eventos gratis no llega todo el que se anota. Contamos ${pc(s.show)}; la referencia va de 50% a 75%.`],
+  ["4. Entran a LEGADO",`De quienes llegan, ${pc(s.close)} entra a LEGADO en los 14 días siguientes al evento.`]
+ ].map(p=>`<li><b>${p[0]}</b><span>${p[1]}</span></li>`).join("");
+ $("embudos").innerHTML=["gdl","qro"].map(k=>{const r=R[k],mx=Math.max(r.reg,1);
+  const f=(a,v,c)=>`<div class="fila ${c||""}"><span>${a}</span><b>${nn(v)}</b><div class="bar"><i style="width:${Math.min(100,v/mx*100)}%"></i></div></div>`;
+  return`<div class="card"><h3>${CIUDAD[k]}</h3>${f("Se registran ("+nn(r.org)+" solos + "+nn(r.pag)+" por anuncios)",r.reg)}${f("Llegan al evento",r.asis)}${f("Piden el pase VIP",r.vip)}${f("Entran a LEGADO",r.miem,"oro")}
+  <p class="nota">${r.tope?`Llegarían ${nn(r.lleg)}, pero el salón recibe ${nn(s[k].cap)}: conviene un salón más grande o lista de espera.`:`Cupo del salón: ${nn(s[k].cap)} personas.`}</p></div>`}).join("");
+}
+function miembro(R){
+ const t=tasa(s),neto=R.gdl.neto,base=s.precio/1.16;
+ $("subMiembro").textContent=`El precio incluye IVA (se asume 16%). Mercado Pago cobra más cuando se paga a meses sin intereses, y esa diferencia la absorbemos. Al final, cada miembro deja en promedio ${m$(neto)}.`;
+ const fila=(a,v,tipo,mx)=>`<div class="ag ${tipo||""}"><span>${a}</span><div class="t"><i style="width:${Math.max(1.5,Math.abs(v)/mx*100)}%"></i></div><b>${tipo==="sale"?"−":""}${m$(Math.abs(v))}</b></div>`;
+ $("agua").innerHTML=fila("Lo que paga la persona",s.precio,"",s.precio)+fila("IVA que va al SAT",s.precio-base,"sale",s.precio)+fila("Mercado Pago (con IVA)",s.precio*t,"sale",s.precio)+fila("Comisión del equipo de ventas",base*s.comi/100,"sale",s.precio)+fila("Reserva del pase gratis a MIL VOCES",s.pase,"sale",s.precio)+fila("Nos queda por miembro",neto,"final",s.precio);
+ const nm=["De contado o débito","A 3 meses","A 6 meses","A 12 meses"],tt=[tasaContado(),tasaPlan(0),tasaPlan(1),tasaPlan(2)];
+ $("planes").innerHTML=`<thead><tr><th>Cómo paga</th><th class="n">Mercado Pago cobra</th><th class="n">Nos queda</th><th class="n">Contra pagar de contado</th></tr></thead><tbody>${tt.map((r,i)=>{const n=netoPlan(s,r);return`<tr><td data-l="Cómo paga">${nm[i]}</td><td class="n" data-l="Mercado Pago cobra">${m$(s.precio*r)} (${pc(r*100)})</td><td class="n" data-l="Nos queda">${m$(n)}</td><td class="n" data-l="Contra pagar de contado">${i?m$(n-netoPlan(s,tt[0])):"—"}</td></tr>`}).join("")}</tbody>`;
+}
+function costos(R){
+ const nom={salon:"Salón del hotel",cafe:"Café y snack",av:"Audio, pantalla y luz",foto:"Foto y video",staff:"Registro y seguridad",escen:"Escenografía e impresos",equipo:`Equipo (${s.personas} personas, ${s.dias} días)`,viat:"Traslados y hospedaje",ads:"Anuncios"};
+ const col={salon:"#4A0E18",cafe:"#8a2a3a",av:"#C2185B",foto:"#e2334a",staff:"#e08a5c",escen:"#C9A24B",equipo:"#7d5a0c",viat:"#9a8580",ads:"#3a2420",imp:"#d8c9b0"};
+ const keys=Object.keys(nom).concat("imp");nom.imp=`Imprevistos (${pc(s.imprev)})`;
+ const v=(r,k)=>k==="imp"?r.imp:r.L[k],g=R.gdl,q=R.qro;
+ $("tCostos").innerHTML=`<thead><tr><th>Concepto</th><th class="n">Guadalajara</th><th class="n">Querétaro</th></tr></thead><tbody>${keys.map(k=>`<tr><td>${nom[k]}</td><td class="n">${m$(v(g,k))}</td><td class="n">${m$(v(q,k))}</td></tr>`).join("")}<tr class="tot"><td>Total del evento</td><td class="n">${m$(g.costo)}</td><td class="n">${m$(q.costo)}</td></tr><tr><td>Costo por asistente</td><td class="n">${m$(g.costo/Math.max(g.asis,1))}</td><td class="n">${m$(q.costo/Math.max(q.asis,1))}</td></tr></tbody>`;
+ $("apiladas").innerHTML=`<h3>¿En qué se va el dinero?</h3>`+["gdl","qro"].map(k=>{const r=R[k];return`<p><b>${CIUDAD[k]}</b> · ${m$(r.costo)}</p><div class="apilada" role="img" aria-label="Reparto de costos en ${CIUDAD[k]}">${keys.map(c=>`<i style="width:${v(r,c)/r.costo*100}%;background:${col[c]}" title="${nom[c]}"></i>`).join("")}</div>`}).join("")+`<div class="leyenda">${keys.map(c=>`<span style="--c:${col[c]}">${nom[c]}</span>`).join("")}</div><p class="nota">Querétaro cuesta más en traslados y hospedaje porque el equipo viaja. Si el equipo vive en Guadalajara, así debe quedar el supuesto.</p>`;
+}
+function vip(R){
+ const r=R.gdl,base=s.vip/1.16,fee=s.vip*tasaContado();
+ $("vipTit").textContent=m$(s.vip)+" y se paga solo";
+ const ic='<svg viewBox="0 0 24 24" fill="none" stroke="#e8c97f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+ $("incl").innerHTML=["Todo lo del acceso general, que es gratis.","El libro <i>Haz que suceda</i> de regalo.","Sesión grupal de preguntas y respuestas de 30 minutos con Rui, antes del evento, con los demás VIP.","No incluye subir al escenario."].map(t=>`<li>${ic}<span>${t}</span></li>`).join("");
+ const f=(a,v,t)=>`<div class="ag ${t||""}"><span>${a}</span><div class="t"><i style="width:${Math.max(1.5,Math.abs(v)/s.vip*100)}%"></i></div><b>${t==="sale"?"−":""}${m$(Math.abs(v))}</b></div>`;
+ $("aguaVip").innerHTML=f("Precio del VIP",s.vip)+f("IVA",s.vip-base,"sale")+f("Mercado Pago",fee,"sale")+f("Libro y extras",s.vipCosto,"sale")+f("Queda por VIP",r.vipN,"final");
+ const ps=[397,497,697];if(!ps.includes(s.vip))ps.push(s.vip);ps.sort((a,b)=>a-b);
+ $("tVip").innerHTML=`<thead><tr><th>Precio</th><th class="n">Queda por VIP</th><th class="n">Con ${nn(r.vip)} VIP</th></tr></thead><tbody>${ps.map(p=>{const n=p/1.16-p*tasaContado()-s.vipCosto;return`<tr><td>${m$(p)}${p===s.vip?" (actual)":""}</td><td class="n">${m$(n)}</td><td class="n">${m$(n*r.vip)}</td></tr>`}).join("")}</tbody>`;
+}
+function equilibrio(R){
+ const g=R.gdl,q=R.qro,per=g.neto;
+ $("subEq").innerHTML=`Cada miembro de LEGADO deja ${m$(per)}. Mientras no se cubran los costos del evento, se pierde dinero; la línea cruza el cero cuando ya se cubrieron. Cada punto extra de cierre equivale a unos <b>${m$(g.asis*per/100)}</b> en Guadalajara.`;
+ $("cifras").innerHTML=[[nn(Math.ceil(g.be))+" y "+nn(Math.ceil(q.be)),"miembros para no perder (Guadalajara y Querétaro)"],[isFinite(g.be)?pc(Math.ceil(g.be)/g.asis*100)+" y "+pc(Math.ceil(q.be)/q.asis*100):"—","de los asistentes que tendrían que entrar"],[m$(g.gan+q.gan),"resultado de los dos eventos con tus supuestos"]].map(c=>`<div class="cif"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("");
+ dibujar(R);
+}
+function dibujar(R){
+ const sv=$("grafica"),W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
+ const g=R.gdl,q=R.qro,mx=Math.max(20,Math.ceil(Math.max(isFinite(g.be)?g.be:0,isFinite(q.be)?q.be:0,g.miem,q.miem)*1.5/10)*10);
+ const mL=W<520?56:72,mR=W<520?16:26,mT=26,mB=40,pw=W-mL-mR,ph=H-mT-mB;
+ const yf=(r,n)=>n*r.neto+r.ingVip-r.costo;
+ const lo=Math.min(yf(g,0),yf(q,0)),hi=Math.max(yf(g,mx),yf(q,mx),0),paso=(()=>{const raw=(hi-lo)/4,p=10**Math.floor(Math.log10(raw));return[1,2,2.5,5,10].map(f=>f*p).find(v=>v>=raw)})();
+ const y0=Math.floor(lo/paso)*paso,y1=Math.ceil(hi/paso)*paso,X=n=>mL+n/mx*pw,Y=v=>mT+(1-(v-y0)/(y1-y0))*ph;
+ let o="";
+ for(let v=y0;v<=y1+1;v+=paso)o+=`<line x1="${mL}" x2="${W-mR}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===0?"#4A0E18":"#e6d9c4"}" stroke-width="${v===0?1.6:1}"/><text x="${mL-8}" y="${Y(v)+4}" text-anchor="end" font-size="12.5" fill="#6d5a55">${W<520?(v/1000)+"k":m$(v)}</text>`;
+ const tk=W<520?5:10;for(let n=0;n<=mx;n+=Math.max(tk,Math.round(mx/8/tk)*tk))o+=`<text x="${X(n)}" y="${H-18}" text-anchor="middle" font-size="12.5" fill="#6d5a55">${n}</text>`;
+ o+=`<text x="${mL+pw/2}" y="${H-3}" text-anchor="middle" font-size="12.5" fill="#6d5a55">Miembros que entran a LEGADO</text>`;
+ [[g,"#4A0E18","Guadalajara"],[q,"#a87a12","Querétaro"]].forEach(([r,c,nm],i)=>{
+  o+=`<line x1="${X(0)}" y1="${Y(yf(r,0))}" x2="${X(mx)}" y2="${Y(yf(r,mx))}" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`;
+  if(isFinite(r.be)&&r.be<=mx)o+=`<circle cx="${X(r.be)}" cy="${Y(0)}" r="6" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${X(r.be)}" y="${Y(0)+(i?-14:24)}" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">${nm}: ${Math.ceil(r.be)}</text>`;
+  const mxn=Math.min(r.miem,mx);o+=`<circle cx="${X(mxn)}" cy="${Y(yf(r,mxn))}" r="5" fill="#fff" stroke="${c}" stroke-width="2.6"/>`;
+ });
+ o+=`<text x="${W-mR}" y="${mT-8}" text-anchor="end" font-size="12.5" fill="#6d5a55">Círculo blanco: miembros que esperamos con tus supuestos</text>`;
+ sv.innerHTML=o;
+}
+function escenarios(){
+ const nm={conservador:"Conservador",base:"Base",optimista:"Optimista"};
+ $("escs").innerHTML=Object.keys(ESC).map(n=>{const R=dos(conEsc(n)),t=R.gdl.gan+R.qro.gan,p=ESC[n];
+  const l=(a,b)=>`<div class="l"><span>${a}</span><b>${b}</b></div>`;
+  return`<article class="ec ${n===esc?"on":""}"><h3>${nm[n]}</h3><p class="nota">Llega ${p.show}% · ${m$(p.cpl)} por registro · cierre ${p.close}%</p>
+  ${l("Guadalajara · asistentes",nn(R.gdl.asis))}${l("Guadalajara · miembros",nn(R.gdl.miem))}${l("Guadalajara · resultado",m$(R.gdl.gan))}${l("Querétaro · asistentes",nn(R.qro.asis))}${l("Querétaro · miembros",nn(R.qro.miem))}${l("Querétaro · resultado",m$(R.qro.gan))}
+  <div class="tot ${t>=0?"pos":"neg"}">${t>=0?"Ganan ":"Pierden "}${m$(Math.abs(t))}</div></article>`}).join("");
+}
+function palancas(R){
+ const b=R.gdl.gan,L=[
+  ["Hotel con consumo mínimo, sin renta de salón","Muchos hoteles perdonan la renta si se consume cierta cantidad en comida. Hay que negociarlo.",x=>x.gdl.salon=0],
+  ["Ofrecer solo contado y 3 meses sin intereses","Los pagos a 6 y 12 meses cuestan hasta 19% de comisión.",x=>x.mix=[1,0,0]],
+  ["Subir el cierre 3 puntos con seguimiento a 14 días","Llamada o WhatsApp a quien dijo \"lo pienso\".",x=>x.close+=3],
+  ["Bajar el café a $180 por persona","Café, agua y un snack en lugar de un coffee break completo.",x=>x.cafe=180],
+  ["Reducir el equipo en sitio a 6 personas","Dos personas menos el día del evento.",x=>x.personas=6],
+  ["Subir el VIP a $697","Si bajan quienes lo toman, el efecto es menor.",x=>x.vip=697]
+ ].map(([t,d,f])=>{const x=copia(s);f(x);return[t,d,calc("gdl",x).gan-b]}).sort((a,b)=>b[2]-a[2]);
+ $("subComo").textContent=`Con tus números, Guadalajara ${R.gdl.gan>=0?"ya gana":"pierde"} ${m$(Math.abs(R.gdl.gan))}. Esto es lo que más mueve el resultado de un evento, ordenado por impacto.`;
+ $("pal").innerHTML=L.map(l=>`<li><span>${l[0]}</span><b>${l[2]>=0?"+":"−"}${m$(Math.abs(l[2]))}</b><small>${l[1]}</small></li>`).join("");
+}
+const FUENTES=[
+ ["Mercado Pago Point: 3.5% + IVA, y recargo por meses (3: 4.69%, 6: 7.69%, 12: 12.89%)","<a href=\"https://www.mercadopago.com.mx/ayuda/cuanto-cuesta-recibir-pagos-con-point_2609\" target=\"_blank\" rel=\"noopener\">Ayuda de Mercado Pago</a> y <a href=\"https://recursospracticos.org/herramientas/calculadora-comisiones-mercado-pago/\" target=\"_blank\" rel=\"noopener\">calculadora de comisiones</a>. La página oficial no se pudo abrir de forma automática: confirmar en la cuenta Point.",2],
+ ["Seguidores de Rui: Instagram 155,284 · Facebook 400 mil+ · TikTok ~120 mil","ADN de marca, verificado el 4 dic 2026. No hay datos públicos de ciudades.",1],
+ ["Población: zona metropolitana de Guadalajara 5.1 a 5.3 millones; Querétaro 1.59 millones","<a href=\"https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2021/EstSociodemo/ResultCenso2020_Jal.pdf\" target=\"_blank\" rel=\"noopener\">INEGI, Censo 2020</a>",1],
+ ["Audiencia local: 17,000 en Guadalajara y 5,600 en Querétaro","Supuesto: unos 690 mil seguidores sumados, 45% de personas distintas, 90% en México, 6% en Guadalajara y 2% en Querétaro. Medir con las analíticas de Instagram y Facebook.",3],
+ ["Renta de salón para 150 a 300 personas: $20,000 a $60,000 (solo salón)","<a href=\"https://www.salonify.mx/planea-tu-evento/cuanto-cuesta-rentar-un-salon-de-fiestas\" target=\"_blank\" rel=\"noopener\">Guía de precios 2026</a>. No es de hoteles.",2],
+ ["Cupos de hoteles: Presidente InterContinental Guadalajara, 300 · HS Hotsson Querétaro, 250 en auditorio · Hyatt Centric Querétaro, 255","<a href=\"https://presidenteicguadalajara.com/en/groups-and-meetings/\" target=\"_blank\" rel=\"noopener\">Presidente</a> · <a href=\"https://www.hotsson.com/en/hotels/queretaro-centro/events&meetings\" target=\"_blank\" rel=\"noopener\">Hotsson</a>. Ninguno publica tarifa de salón.",1],
+ ["Salón $45,000 (GDL) y $38,000 (QRO); café $250 por persona","Estimación. La guía de salones dice que Guadalajara está en la parte alta del rango. Los hoteles listan el café por persona con IVA y 15% de servicio, sin cifras claras. Pedir tres cotizaciones.",3],
+ ["Audio, pantalla y luz: $38,000","Solo el sonido va de $6,450 a $10,751 por día y un equipo profesional puede pasar de $22,000 (<a href=\"https://www.cronoshare.com.mx/cuanto-cuesta/rentar-equipo-sonido\" target=\"_blank\" rel=\"noopener\">Cronoshare</a>). El total es estimación.",3],
+ ["Anuncios: $80 por registro","Costo por mil impresiones en México de 2 a 3.5 dólares (<a href=\"https://adligator.com/es/blog/cpm-facebook-por-pais-2026\" target=\"_blank\" rel=\"noopener\">Adligator</a>). No hay cifra pública de costo por registro de eventos en México: estimación.",3],
+ ["Asistencia: 45% de los registrados","Eventbrite: hasta 50% de ausencias en eventos gratis, cerca de 10% en eventos de pago (<a href=\"https://www.eventbrite.com/e/tom-matzen-how-to-triple-your-show-up-rates-double-your-conversions-tickets-1977459188665\" target=\"_blank\" rel=\"noopener\">fuente</a>); <a href=\"https://www.tickpick.com/blog/organizer/reduce-no-shows-free-events\" target=\"_blank\" rel=\"noopener\">TickPick</a> recomienda contar 25% a 40% de ausencias.",2],
+ ["Cierre de ventas: 12% de los asistentes","Un blog de marketing da 3% a 8% para programas de $2,000 en webinars y atribuye 40% a 60% de las ventas al seguimiento (<a href=\"https://andresospina.co/webinar-funnel-como-construir-embudo-ventas-webinars-v2\" target=\"_blank\" rel=\"noopener\">fuente</a>). Un evento presencial suele cerrar más, pero no hay cifra verificada. Es el dato más incierto.",3],
+ ["IVA de 16% incluido en $8,997; equipo a $1,500 por persona por día; comisión de ventas 8%; pase a MIL VOCES $600; libro y extras del VIP $300","Supuestos propios. Confirmar con el contador y con el equipo. No incluye ISR ni el pago a Rui.",3]
+];
+$("tFuentes").innerHTML=`<thead><tr><th>Dato que usamos</th><th>De dónde sale</th><th>Qué tan firme</th></tr></thead><tbody>${FUENTES.map(f=>`<tr><td data-l="Dato">${f[0]}</td><td data-l="Fuente">${f[1]}</td><td data-l="Firmeza"><span class="firme f${f[2]}">${["","Dato publicado","Referencia","Supuesto nuestro"][f[2]]}</span></td></tr>`).join("")}</tbody>`;
+const ic2='<svg viewBox="0 0 24 24" fill="none" stroke="#C2185B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+$("sigue").innerHTML=["Pedir cotización por escrito a tres hoteles en cada ciudad: salón, café por persona, audio básico, IVA y servicio.","Cotizar audio, pantalla y luz con dos proveedores locales, con y sin personal técnico.","Confirmar en la cuenta de Mercado Pago las comisiones vigentes de la terminal y si hay una opción más barata con liberación diferida.","Revisar con el contador el IVA de los cursos y el régimen fiscal antes de fijar el precio.","Sacar de las analíticas de Instagram y Facebook cuánta de la audiencia está en Guadalajara y Querétaro, y reemplazar el supuesto.","Medir el primer evento: registros, asistencia y cierre, para sustituir los supuestos por datos."].map(t=>`<li>${ic2}<span>${t}</span></li>`).join("");
+
+/* ---------- panel de supuestos ---------- */
+const GR=[["Gente",[["show","Asistencia de los registrados","%",20,80,1,1],["cpl","Costo por registro con anuncios","$",30,200,5,1],["org","Registro solo por la audiencia local","%",.3,4,.1,1],["gdl.aud","Audiencia local en Guadalajara","",0,40000,500],["qro.aud","Audiencia local en Querétaro","",0,15000,250],["gdl.ads","Anuncios en Guadalajara","$",0,100000,2500],["qro.ads","Anuncios en Querétaro","$",0,100000,2500],["gdl.cap","Cupo del salón en Guadalajara","",100,600,10],["qro.cap","Cupo del salón en Querétaro","",100,600,10]]],
+ ["Ventas",[["close","Entran a LEGADO, de los asistentes","%",2,30,.5,1],["msi","Pagan a meses sin intereses","%",0,100,5,1],["precio","Precio de LEGADO (con IVA)","$",3000,20000,100],["vip","Precio del pase VIP","$",0,2000,50],["vipPct","Asistentes que toman el VIP","%",0,40,1,1],["comi","Comisión del equipo de ventas","%",0,20,.5],["pase","Reserva del pase a MIL VOCES","$",0,3000,50]]],
+ ["Costos",[["gdl.salon","Salón en Guadalajara","$",0,150000,1000],["qro.salon","Salón en Querétaro","$",0,150000,1000],["gdl.viat","Traslados en Guadalajara","$",0,100000,1000],["qro.viat","Traslados en Querétaro","$",0,100000,1000],["av","Audio, pantalla y luz","$",0,150000,1000],["foto","Foto y video","$",0,60000,1000],["staff","Registro y seguridad","$",0,40000,500],["escen","Escenografía e impresos","$",0,60000,500],["personas","Personas del equipo","",1,20,1],["dia","Costo por persona por día","$",0,6000,100],["dias","Días de trabajo","",1,4,1],["cafe","Café por persona","$",0,800,10],["vipCosto","Libro y extras por VIP","$",0,1000,10],["imprev","Imprevistos","%",0,25,1],["meta","Ganancia que quieres por evento","$",0,500000,5000]]]];
+const lee=(o,p)=>p.split(".").reduce((a,k)=>a[k],o),pon=(o,p,v)=>{const a=p.split("."),l=a.pop();a.reduce((x,k)=>x[k],o)[l]=v};
+$("campos").innerHTML=GR.map(([t,c])=>`<h3>${t}</h3>`+c.map(([k,n,u,mn,mx,st,r])=>`<div class="cp"><label for="n_${k}">${n}${u?" ("+u+")":""}</label><input type="number" id="n_${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" inputmode="decimal">${r?`<input type="range" id="r_${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" aria-label="${n}">`:""}</div>`).join("")).join("");
+const campos=()=>document.querySelectorAll("#campos input").forEach(i=>{i.value=lee(s,i.dataset.k)});
+$("campos").addEventListener("input",e=>{const i=e.target,k=i.dataset.k;if(!k)return;const v=parseFloat(i.value);if(isNaN(v))return;pon(s,k,v);document.querySelectorAll(`#campos [data-k="${k}"]`).forEach(o=>{if(o!==i)o.value=v});esc="";document.querySelectorAll("[data-esc]").forEach(b=>b.setAttribute("aria-pressed","false"));guardar();pintar()});
+const abre=v=>{$("ajustes").classList.toggle("open",v);$("velo").classList.toggle("on",v);$("ajustes").setAttribute("aria-hidden",String(!v));$("abrir").setAttribute("aria-expanded",String(v));if(v)$("cerrar").focus();else $("abrir").focus()};
+$("abrir").addEventListener("click",()=>abre(true));$("cerrar").addEventListener("click",()=>abre(false));$("velo").addEventListener("click",()=>abre(false));
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("ajustes").classList.contains("open"))abre(false)});
+$("reset").addEventListener("click",()=>{s=Object.assign(copia(DEF),ESC.base);esc="base";campos();marcar();guardar();pintar()});
+const marcar=()=>document.querySelectorAll("[data-esc]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.esc===esc)));
+document.querySelectorAll("[data-esc]").forEach(b=>b.addEventListener("click",()=>{esc=b.dataset.esc;Object.assign(s,ESC[esc]);campos();marcar();guardar();pintar()}));
+
+function pintar(){const R=dos(s);resp(R);cuenta(R);miembro(R);costos(R);vip(R);equilibrio(R);escenarios();palancas(R)}
+campos();marcar();pintar();
+new ResizeObserver(()=>dibujar(dos(s))).observe($("fig"));
+if(window.HRLSeda)HRLSeda($("resumen"),{malla:.08,velocidad:.7});
+}
+</script>
+</body>
+</html>
