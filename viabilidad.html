@@ -298,11 +298,11 @@ const pc=n=>(Math.round(n*10)/10).toLocaleString("es-MX")+"%";
 const gn=n=>`<span class="${n>=0?"pos":"neg"}">${n>=0?"Ganas ":"Pierdes "}${m$(Math.abs(n))}</span>`;
 
 /* Supuestos base. Todo se puede cambiar desde "Ajustar números". */
-const DEF={precio:8997,vip:1000,vip2:1600,pk:30,vipCosto:300,show:45,cpl:80,org:1.5,close:12,msi:65,vipPct:4,comiV:400,rec:16,pase:600,cafe:250,av:38000,foto:0,staff:8000,escen:10000,personas:8,dia:250,hab:1500,dias:2,imprev:8,meta:100000,
+const DEF={precio:8997,vip:1000,vip2:1600,pk:30,vipCosto:300,show:45,cpl:80,org:1.5,close:12,msi:65,trf:20,vipPct:4,comiV:400,rec:16,pase:600,cafe:250,av:38000,foto:0,staff:8000,escen:10000,personas:8,dia:250,hab:1500,dias:2,imprev:8,meta:100000,
  mix:[.55,.45],
  gdl:{aud:17000,cap:300,salon:45000,viat:8000,noches:0,ads:30000},
  qro:{aud:5600,cap:250,salon:38000,viat:18000,noches:2,ads:30000}};
-const ESC={conservador:{show:35,cpl:110,org:.8,close:6,msi:75,vipPct:2.5},base:{show:45,cpl:80,org:1.5,close:12,msi:65,vipPct:4},optimista:{show:55,cpl:55,org:2.5,close:18,msi:50,vipPct:7}};
+const ESC={conservador:{show:35,cpl:110,org:.8,close:6,msi:75,trf:15,vipPct:2.5},base:{show:45,cpl:80,org:1.5,close:12,msi:65,trf:20,vipPct:4},optimista:{show:55,cpl:55,org:2.5,close:18,msi:50,trf:25,vipPct:7}};
 const CIUDAD={gdl:"Guadalajara",qro:"Querétaro"};
 const copia=o=>JSON.parse(JSON.stringify(o));
 let s=copia(DEF),esc="base";
@@ -314,8 +314,9 @@ const MP={base:.035,iva:1.16,planes:[[3,.0469],[6,.0769]]};
 const tasaContado=()=>MP.base*MP.iva;
 const tasaPlan=i=>(MP.base+MP.planes[i][1])*MP.iva;
 const netoPlan=(x,t,conRec)=>{const p=conRec?x.precio*(1+x.rec/100):x.precio;return p/1.16-p*t-x.comiV-x.pase};
-/* promedio por miembro: (1-msi) paga de contado al precio de lista; msi paga a meses con el recargo */
-const prom=x=>{const m=x.msi/100;let pago=(1-m)*x.precio,fee=(1-m)*x.precio*tasaContado(),neto=(1-m)*netoPlan(x,tasaContado(),false);
+/* promedio por miembro: transferencia y tarjeta de contado al precio de lista (transferencia sin comisión); msi paga a meses con el recargo */
+const prom=x=>{const m=x.msi/100,t=Math.min(x.trf/100,1-m),c=Math.max(0,1-m-t);
+ let pago=(c+t)*x.precio,fee=c*x.precio*tasaContado(),neto=c*netoPlan(x,tasaContado(),false)+t*netoPlan(x,0,false);
  x.mix.forEach((w,i)=>{const p=x.precio*(1+x.rec/100);pago+=m*w*p;fee+=m*w*p*tasaPlan(i);neto+=m*w*netoPlan(x,tasaPlan(i),true)});return{pago,fee,neto}};
 
 function calc(k,x){
@@ -355,8 +356,8 @@ function miembro(R){
  $("subMiembro").textContent=`Quien paga de contado da ${m$(s.precio)}. Quien paga a meses da ${m$(pl)}: le sumamos ${pc(s.rec)} para cubrir lo que cobra Mercado Pago por los meses. Ambos precios incluyen IVA (se asume 16%). Al final, cada miembro deja en promedio ${m$(neto)}.`;
  const fila=(a,v,tipo,mx)=>`<div class="ag ${tipo||""}"><span>${a}</span><div class="t"><i style="width:${Math.max(1.5,Math.abs(v)/mx*100)}%"></i></div><b>${tipo==="sale"?"−":""}${m$(Math.abs(v))}</b></div>`;
  $("agua").innerHTML=fila("Lo que paga la persona (promedio)",pago,"",pago)+fila("IVA que va al SAT",pago-pago/1.16,"sale",pago)+fila("Mercado Pago (con IVA)",pr.fee,"sale",pago)+fila("Comisión del equipo de ventas",comi,"sale",pago)+fila("Reserva del pase gratis a MIL VOCES",s.pase,"sale",pago)+fila("Nos queda por miembro",neto,"final",pago);
- const nm=["De contado o débito","A 3 meses","A 6 meses"],tt=[tasaContado(),tasaPlan(0),tasaPlan(1)];
- $("planes").innerHTML=`<thead><tr><th>Cómo paga</th><th class="n">La persona paga</th><th class="n">Mercado Pago cobra</th><th class="n">Nos queda</th><th class="n">Contra pagar de contado</th></tr></thead><tbody>${tt.map((r,i)=>{const n=netoPlan(s,r,i>0),p=i?pl:s.precio;return`<tr><td data-l="Cómo paga">${nm[i]}</td><td class="n" data-l="La persona paga">${m$(p)}</td><td class="n" data-l="Mercado Pago cobra">${m$(p*r)} (${pc(r*100)})</td><td class="n" data-l="Nos queda">${m$(n)}</td><td class="n" data-l="Contra pagar de contado">${i?m$(n-netoPlan(s,tt[0],false)):"—"}</td></tr>`}).join("")}</tbody>`;
+ const nm=["Transferencia","Tarjeta de contado o débito","A 3 meses","A 6 meses"],tt=[0,tasaContado(),tasaPlan(0),tasaPlan(1)];
+ $("planes").innerHTML=`<thead><tr><th>Cómo paga</th><th class="n">La persona paga</th><th class="n">Mercado Pago cobra</th><th class="n">Nos queda</th><th class="n">Contra transferencia</th></tr></thead><tbody>${tt.map((r,i)=>{const n=netoPlan(s,r,i>1),p=i>1?pl:s.precio;return`<tr><td data-l="Cómo paga">${nm[i]}</td><td class="n" data-l="La persona paga">${m$(p)}</td><td class="n" data-l="Mercado Pago cobra">${m$(p*r)} (${pc(r*100)})</td><td class="n" data-l="Nos queda">${m$(n)}</td><td class="n" data-l="Contra transferencia">${i?m$(n-netoPlan(s,0,false)):"—"}</td></tr>`}).join("")}</tbody>`;
  $("comiBox").innerHTML=`<h3>¿Cómo funciona la comisión del equipo de ventas?</h3><p>Es una cantidad fija: <b>${m$(comi)}</b> por cada persona que compra LEGADO, sin importar si paga de contado o a meses. Equivale a ${pc(comi/baseV*100)} del precio sin IVA. Se paga solo cuando la venta se cobra, nunca por registro.</p><p>Con ${nn(R.gdl.miem)} miembros en Guadalajara serían ${m$(R.gdl.miem*comi)}; con ${nn(R.qro.miem)} en Querétaro, ${m$(R.qro.miem*comi)}. Como se paga por venta, si el evento no vende, esta partida no cuesta. Un monto fijo es fácil de explicar al equipo, y cada venta pesa lo mismo.</p><p class="nota">Falta definir cómo se reparte entre quien cierra y quien da seguimiento. Se toma como un costo más, sin IVA adicional; el contador debe confirmar cómo se factura o se paga.</p>`;
 }
 function costos(R){
@@ -446,7 +447,7 @@ $("sigue").innerHTML=["Pedir cotización por escrito a tres hoteles en cada ciud
 
 /* ---------- panel de supuestos ---------- */
 const GR=[["Gente",[["show","Asistencia de los registrados","%",20,80,1,1],["cpl","Costo por registro con anuncios","$",30,200,5,1],["org","Registro solo por la audiencia local","%",.3,4,.1,1],["gdl.aud","Audiencia local en Guadalajara","",0,40000,500],["qro.aud","Audiencia local en Querétaro","",0,15000,250],["gdl.ads","Anuncios en Guadalajara","$",0,100000,2500],["qro.ads","Anuncios en Querétaro","$",0,100000,2500],["gdl.cap","Cupo del salón en Guadalajara","",100,600,10],["qro.cap","Cupo del salón en Querétaro","",100,600,10]]],
- ["Ventas",[["close","Entran a LEGADO, de los asistentes","%",2,30,.5,1],["msi","Pagan a meses sin intereses","%",0,100,5,1],["precio","Precio de LEGADO (con IVA)","$",3000,20000,100],["vip","Precio del pase VIP","$",0,2000,50],["vipPct","Asistentes que toman el VIP","%",0,40,1,1],["vip2","Pase doble VIP (2 personas)","$",0,4000,50],["pk","De los VIP, quienes toman el pase doble","%",0,100,5,1],["comiV","Comisión por cada venta","$",0,1500,50],["rec","Recargo si paga a meses","%",0,30,1],["pase","Reserva del pase a MIL VOCES","$",0,3000,50]]],
+ ["Ventas",[["close","Entran a LEGADO, de los asistentes","%",2,30,.5,1],["trf","Pagan por transferencia","%",0,100,5,1],["msi","Pagan a 3 o 6 meses con tarjeta","%",0,100,5,1],["precio","Precio de LEGADO (con IVA)","$",3000,20000,100],["vip","Precio del pase VIP","$",0,2000,50],["vipPct","Asistentes que toman el VIP","%",0,40,1,1],["vip2","Pase doble VIP (2 personas)","$",0,4000,50],["pk","De los VIP, quienes toman el pase doble","%",0,100,5,1],["comiV","Comisión por cada venta","$",0,1500,50],["rec","Recargo si paga a meses","%",0,30,1],["pase","Reserva del pase a MIL VOCES","$",0,3000,50]]],
  ["Costos",[["gdl.salon","Salón en Guadalajara","$",0,150000,1000],["qro.salon","Salón en Querétaro","$",0,150000,1000],["gdl.viat","Traslados en Guadalajara","$",0,100000,1000],["gdl.noches","Noches de hotel en Guadalajara","",0,4,1],["qro.viat","Traslados en Querétaro","$",0,100000,1000],["qro.noches","Noches de hotel en Querétaro","",0,4,1],["hab","Habitación por noche","$",500,5000,100],["av","Audio, pantalla y luz","$",0,150000,1000],["foto","Foto y video","$",0,60000,1000],["staff","Registro y seguridad","$",0,40000,500],["escen","Escenografía e impresos","$",0,60000,500],["personas","Personas del equipo","",1,20,1],["dia","Comida del equipo, por persona por día","$",0,6000,100],["dias","Días de trabajo","",1,4,1],["cafe","Café por persona","$",0,800,10],["vipCosto","Libro y extras por VIP","$",0,1000,10],["imprev","Imprevistos","%",0,25,1],["meta","Ganancia que quieres por evento","$",0,500000,5000]]]];
 const lee=(o,p)=>p.split(".").reduce((a,k)=>a[k],o),pon=(o,p,v)=>{const a=p.split("."),l=a.pop();a.reduce((x,k)=>x[k],o)[l]=v};
 $("campos").innerHTML=GR.map(([t,c])=>`<h3>${t}</h3>`+c.map(([k,n,u,mn,mx,st,r])=>`<div class="cp"><label for="n_${k}">${n}${u?" ("+u+")":""}</label><input type="number" id="n_${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" inputmode="decimal">${r?`<input type="range" id="r_${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" aria-label="${n}">`:""}</div>`).join("")).join("");
