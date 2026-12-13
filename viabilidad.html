@@ -209,7 +209,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
 <section class="band claro" id="costos">
   <div class="wrap">
     <h2>¿Cuánto cuesta hacer cada evento?</h2>
-    <p class="sub">Salón de hotel, audio y pantalla, comida para quienes llegan, las comidas del equipo, traslados y los anuncios para llenar la sala. Son costos con IVA incluido, y no se cuenta el pago a Rui ni sueldos del equipo, que ya trabaja su jornada normal.</p>
+    <p class="sub">Salón de hotel, audio y pantalla, las comidas del equipo, traslados y los anuncios para llenar la sala. Son costos con IVA incluido, y no se cuenta el pago a Rui ni sueldos del equipo, que ya trabaja su jornada normal.</p>
     <div class="dos">
       <div class="card scroll"><table class="tabla" id="tCostos"></table></div>
       <div class="card" id="apiladas"></div>
@@ -301,7 +301,7 @@ const pc=n=>(Math.round(n*10)/10).toLocaleString("es-MX")+"%";
 const gn=n=>`<span class="${n>=0?"pos":"neg"}">${n>=0?"Ganas ":"Pierdes "}${m$(Math.abs(n))}</span>`;
 
 /* Supuestos base. Todo se puede cambiar desde "Ajustar números". */
-const DEF={precio:8997,vip:1000,vip2:1600,pk:30,vipCosto:300,show:45,cpl:80,org:1.5,close:12,msi:65,trf:20,vipPct:4,comiV:400,comi1:100,comi2:150,rec:16,pase:600,cafe:250,av:38000,foto:0,staff:8000,escen:10000,personas:8,dia:250,hab:1500,dias:2,imprev:8,meta:100000,
+const DEF={precio:8997,vip:1000,vip2:1600,pk:30,vipCosto:300,show:45,cpl:80,org:1.5,close:12,msi:65,trf:20,vipPct:4,comiV:400,comi1:100,comi2:150,rec:16,pase:600,cafe:0,av:38000,foto:0,staff:8000,escen:10000,personas:8,dia:250,hab:1500,dias:2,imprev:8,meta:100000,
  mix:[.55,.45],
  gdl:{aud:17000,cap:300,salon:45000,viat:8000,noches:0,ads:30000},
  qro:{aud:5600,cap:250,salon:38000,viat:18000,noches:2,ads:30000}};
@@ -364,7 +364,7 @@ function miembro(R){
  $("comiBox").innerHTML=`<h3>¿Cómo funciona la comisión del equipo de ventas?</h3><p>Es una cantidad fija: <b>${m$(comi)}</b> por cada persona que compra LEGADO, sin importar si paga de contado o a meses. Equivale a ${pc(comi/baseV*100)} del precio sin IVA. Se paga solo cuando la venta se cobra, nunca por registro.</p><p>Por vender un VIP individual la comisión es de <b>${m$(s.comi1)}</b> y por un pase doble, <b>${m$(s.comi2)}</b>. Si la misma persona compra VIP y LEGADO, se suman las dos.</p><p>Con ${nn(R.gdl.miem)} miembros en Guadalajara serían ${m$(R.gdl.miem*comi)}; con ${nn(R.qro.miem)} en Querétaro, ${m$(R.qro.miem*comi)}. Como se paga por venta, si el evento no vende, esta partida no cuesta. Un monto fijo es fácil de explicar al equipo, y cada venta pesa lo mismo.</p><p class="nota">Falta definir cómo se reparte entre quien cierra y quien da seguimiento. Se toma como un costo más, sin IVA adicional; el contador debe confirmar cómo se factura o se paga.</p>`;
 }
 function costos(R){
- const nom={salon:"Salón del hotel",cafe:"Café y snack",av:"Audio, pantalla y luz",foto:"Foto y video (lo hace el equipo)",staff:"Registro y seguridad",escen:"Escenografía e impresos",equipo:`Comidas del equipo (${s.personas} personas, ${s.dias} días)`,viat:"Traslados y viáticos",hosp:`Hospedaje (${Math.ceil(s.personas/2)} habitaciones dobles, 2 personas por cuarto)`,ads:"Anuncios"};
+ const nom={salon:"Salón del hotel",cafe:"Café y snack (no se ofrece)",av:"Audio, pantalla y luz",foto:"Foto y video (lo hace el equipo)",staff:"Registro y seguridad",escen:"Escenografía e impresos",equipo:`Comidas del equipo (${s.personas} personas, ${s.dias} días)`,viat:"Traslados y viáticos",hosp:`Hospedaje (${Math.ceil(s.personas/2)} habitaciones dobles, 2 personas por cuarto)`,ads:"Anuncios"};
  const col={salon:"#4A0E18",cafe:"#8a2a3a",av:"#C2185B",foto:"#e2334a",staff:"#e08a5c",escen:"#C9A24B",equipo:"#7d5a0c",viat:"#9a8580",hosp:"#b9a79d",ads:"#3a2420",imp:"#d8c9b0"};
  const keys=Object.keys(nom).concat("imp");nom.imp=`Imprevistos (${pc(s.imprev)})`;
  const v=(r,k)=>k==="imp"?r.imp:r.L[k],g=R.gdl,q=R.qro;
@@ -421,10 +421,9 @@ function escenarios(){
 }
 function palancas(R){
  const b=R.gdl.gan,L=[
-  ["Hotel con consumo mínimo, sin renta de salón","Muchos hoteles perdonan la renta si se consume cierta cantidad en comida. Hay que negociarlo.",x=>x.gdl.salon=0],
+  ["Negociar el salón: $30,000 en Guadalajara y $25,000 en Querétaro","Pedir tres cotizaciones, ofrecer fecha entre semana o llevar más de un evento al mismo hotel.",x=>{x.gdl.salon=30000;x.qro.salon=25000}],
   ["Ofrecer solo contado y 3 meses sin intereses","Los pagos a 6 meses cuestan 13% de comisión; con el recargo de 16% todavía dejan casi lo mismo que de contado.",x=>x.mix=[1,0]],
   ["Subir el cierre 3 puntos con seguimiento a 14 días","Llamada o WhatsApp a quien dijo \"lo pienso\".",x=>x.close+=3],
-  ["Bajar el café a $180 por persona","Café, agua y un snack en lugar de un coffee break completo.",x=>x.cafe=180],
   ["Subir el VIP a $997","Si bajan quienes lo toman, el efecto es menor.",x=>{x.vip=997;x.vipPct=4}]
  ].map(([t,d,f])=>{const x=copia(s);f(x);return[t,d,calc("gdl",x).gan-b]}).sort((a,b)=>b[2]-a[2]);
  $("subComo").textContent=`Con tus números, Guadalajara ${R.gdl.gan>=0?"ya gana":"pierde"} ${m$(Math.abs(R.gdl.gan))}. Esto es lo que más mueve el resultado de un evento, ordenado por impacto.`;
@@ -437,7 +436,7 @@ const FUENTES=[
  ["Audiencia local: 17,000 en Guadalajara y 5,600 en Querétaro","Supuesto: unos 690 mil seguidores sumados, 45% de personas distintas, 90% en México, 6% en Guadalajara y 2% en Querétaro. Medir con las analíticas de Instagram y Facebook.",3],
  ["Renta de salón para 150 a 300 personas: $20,000 a $60,000 (solo salón)","<a href=\"https://www.salonify.mx/planea-tu-evento/cuanto-cuesta-rentar-un-salon-de-fiestas\" target=\"_blank\" rel=\"noopener\">Guía de precios 2026</a>. No es de hoteles.",2],
  ["Cupos de hoteles: Presidente InterContinental Guadalajara, 300 · HS Hotsson Querétaro, 250 en auditorio · Hyatt Centric Querétaro, 255","<a href=\"https://presidenteicguadalajara.com/en/groups-and-meetings/\" target=\"_blank\" rel=\"noopener\">Presidente</a> · <a href=\"https://www.hotsson.com/en/hotels/queretaro-centro/events&meetings\" target=\"_blank\" rel=\"noopener\">Hotsson</a>. Ninguno publica tarifa de salón.",1],
- ["Salón $45,000 (GDL) y $38,000 (QRO); café $250 por persona","Estimación. La guía de salones dice que Guadalajara está en la parte alta del rango. Los hoteles listan el café por persona con IVA y 15% de servicio, sin cifras claras. Pedir tres cotizaciones.",3],
+ ["Salón $45,000 (GDL) y $38,000 (QRO); sin café ni comida para asistentes","Estimación. La guía de salones dice que Guadalajara está en la parte alta del rango. Sin consumo de comida, el hotel puede cobrar la renta completa. Pedir tres cotizaciones.",3],
  ["Audio, pantalla y luz: $38,000","Solo el sonido va de $6,450 a $10,751 por día y un equipo profesional puede pasar de $22,000 (<a href=\"https://www.cronoshare.com.mx/cuanto-cuesta/rentar-equipo-sonido\" target=\"_blank\" rel=\"noopener\">Cronoshare</a>). El total es estimación.",3],
  ["Anuncios: $80 por registro","Costo por mil impresiones en México de 2 a 3.5 dólares (<a href=\"https://adligator.com/es/blog/cpm-facebook-por-pais-2026\" target=\"_blank\" rel=\"noopener\">Adligator</a>). No hay cifra pública de costo por registro de eventos en México: estimación.",3],
  ["Asistencia: 45% de los registrados","Eventbrite: hasta 50% de ausencias en eventos gratis, cerca de 10% en eventos de pago (<a href=\"https://www.eventbrite.com/e/tom-matzen-how-to-triple-your-show-up-rates-double-your-conversions-tickets-1977459188665\" target=\"_blank\" rel=\"noopener\">fuente</a>); <a href=\"https://www.tickpick.com/blog/organizer/reduce-no-shows-free-events\" target=\"_blank\" rel=\"noopener\">TickPick</a> recomienda contar 25% a 40% de ausencias.",2],
@@ -446,7 +445,7 @@ const FUENTES=[
 ];
 $("tFuentes").innerHTML=`<thead><tr><th>Dato que usamos</th><th>De dónde sale</th><th>Qué tan firme</th></tr></thead><tbody>${FUENTES.map(f=>`<tr><td data-l="Dato">${f[0]}</td><td data-l="Fuente">${f[1]}</td><td data-l="Firmeza"><span class="firme f${f[2]}">${["","Dato publicado","Referencia","Supuesto nuestro"][f[2]]}</span></td></tr>`).join("")}</tbody>`;
 const ic2='<svg viewBox="0 0 24 24" fill="none" stroke="#C2185B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
-$("sigue").innerHTML=["Pedir cotización por escrito a tres hoteles en cada ciudad: salón, café por persona, audio básico, IVA y servicio.","Cotizar audio, pantalla y luz con dos proveedores locales, con y sin personal técnico.","Confirmar en la cuenta de Mercado Pago las comisiones vigentes de la terminal y si hay una opción más barata con liberación diferida.","Revisar con el contador el IVA de los cursos y el régimen fiscal antes de fijar el precio.","Sacar de las analíticas de Instagram y Facebook cuánta de la audiencia está en Guadalajara y Querétaro, y reemplazar el supuesto.","Medir el primer evento: registros, asistencia y cierre, para sustituir los supuestos por datos."].map(t=>`<li>${ic2}<span>${t}</span></li>`).join("");
+$("sigue").innerHTML=["Pedir cotización por escrito a tres hoteles en cada ciudad: salón, audio básico, IVA y servicio.","Cotizar audio, pantalla y luz con dos proveedores locales, con y sin personal técnico.","Confirmar en la cuenta de Mercado Pago las comisiones vigentes de la terminal y si hay una opción más barata con liberación diferida.","Revisar con el contador el IVA de los cursos y el régimen fiscal antes de fijar el precio.","Sacar de las analíticas de Instagram y Facebook cuánta de la audiencia está en Guadalajara y Querétaro, y reemplazar el supuesto.","Medir el primer evento: registros, asistencia y cierre, para sustituir los supuestos por datos."].map(t=>`<li>${ic2}<span>${t}</span></li>`).join("");
 
 /* ---------- panel de supuestos ---------- */
 const GR=[["Gente",[["show","Asistencia de los registrados","%",20,80,1,1],["cpl","Costo por registro con anuncios","$",30,200,5,1],["org","Registro solo por la audiencia local","%",.3,4,.1,1],["gdl.aud","Audiencia local en Guadalajara","",0,40000,500],["qro.aud","Audiencia local en Querétaro","",0,15000,250],["gdl.ads","Anuncios en Guadalajara","$",0,100000,2500],["qro.ads","Anuncios en Querétaro","$",0,100000,2500],["gdl.cap","Cupo del salón en Guadalajara","",100,600,10],["qro.cap","Cupo del salón en Querétaro","",100,600,10]]],
