@@ -301,7 +301,7 @@ const pc=n=>(Math.round(n*10)/10).toLocaleString("es-MX")+"%";
 const gn=n=>`<span class="${n>=0?"pos":"neg"}">${n>=0?"Ganas ":"Pierdes "}${m$(Math.abs(n))}</span>`;
 
 /* Supuestos base. Todo se puede cambiar desde "Ajustar números". */
-const DEF={precio:8997,vip:1000,vip2:1600,pk:30,vipCosto:300,show:45,cpl:80,org:1.5,close:12,msi:65,trf:20,vipPct:4,comiV:400,comi1:100,comi2:150,rec:16,pase:600,cafe:0,av:38000,foto:0,staff:8000,escen:10000,personas:8,dia:250,hab:1500,dias:2,imprev:8,meta:100000,
+const DEF={precio:8997,vip:1000,vip2:1600,pk:30,vipCosto:300,show:45,cpl:80,org:1.5,close:12,msi:65,trf:20,vipPct:4,comiV:400,comi1:100,comi2:150,rec:16,pase:600,cafe:0,av:38000,foto:0,staff:0,escen:10000,personas:8,dia:250,hab:1500,dias:2,imprev:8,meta:100000,
  mix:[.55,.45],
  gdl:{aud:17000,cap:300,salon:45000,viat:8000,noches:0,ads:30000},
  qro:{aud:5600,cap:250,salon:38000,viat:18000,noches:2,ads:30000}};
@@ -364,7 +364,7 @@ function miembro(R){
  $("comiBox").innerHTML=`<h3>¿Cómo funciona la comisión del equipo de ventas?</h3><p>Es una cantidad fija: <b>${m$(comi)}</b> por cada persona que compra LEGADO, sin importar si paga de contado o a meses. Equivale a ${pc(comi/baseV*100)} del precio sin IVA. Se paga solo cuando la venta se cobra, nunca por registro.</p><p>Por vender un VIP individual la comisión es de <b>${m$(s.comi1)}</b> y por un pase doble, <b>${m$(s.comi2)}</b>. Si la misma persona compra VIP y LEGADO, se suman las dos.</p><p>Con ${nn(R.gdl.miem)} miembros en Guadalajara serían ${m$(R.gdl.miem*comi)}; con ${nn(R.qro.miem)} en Querétaro, ${m$(R.qro.miem*comi)}. Como se paga por venta, si el evento no vende, esta partida no cuesta. Un monto fijo es fácil de explicar al equipo, y cada venta pesa lo mismo.</p><p class="nota">Falta definir cómo se reparte entre quien cierra y quien da seguimiento. Se toma como un costo más, sin IVA adicional; el contador debe confirmar cómo se factura o se paga.</p>`;
 }
 function costos(R){
- const nom={salon:"Salón del hotel",cafe:"Café y snack (no se ofrece)",av:"Audio, pantalla y luz",foto:"Foto y video (lo hace el equipo)",staff:"Registro y seguridad",escen:"Escenografía e impresos",equipo:`Comidas del equipo (${s.personas} personas, ${s.dias} días)`,viat:"Traslados y viáticos",hosp:`Hospedaje (${Math.ceil(s.personas/2)} habitaciones dobles, 2 personas por cuarto)`,ads:"Anuncios"};
+ const nom={salon:"Salón del hotel",cafe:"Café y snack (no se ofrece)",av:"Audio, pantalla y luz",foto:"Foto y video (lo hace el equipo)",staff:"Registro y seguridad (lo hace el equipo)",escen:"Escenografía e impresos",equipo:`Comidas del equipo (${s.personas} personas, ${s.dias} días)`,viat:"Traslados y viáticos",hosp:`Hospedaje (${Math.ceil(s.personas/2)} habitaciones dobles, 2 personas por cuarto)`,ads:"Anuncios"};
  const col={salon:"#4A0E18",cafe:"#8a2a3a",av:"#C2185B",foto:"#e2334a",staff:"#e08a5c",escen:"#C9A24B",equipo:"#7d5a0c",viat:"#9a8580",hosp:"#b9a79d",ads:"#3a2420",imp:"#d8c9b0"};
  const keys=Object.keys(nom).concat("imp");nom.imp=`Imprevistos (${pc(s.imprev)})`;
  const v=(r,k)=>k==="imp"?r.imp:r.L[k],g=R.gdl,q=R.qro;
