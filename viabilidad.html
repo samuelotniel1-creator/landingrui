@@ -362,7 +362,7 @@ function vip(R){
  const r=R.gdl,base=s.vip/1.16,fee=s.vip*tasaContado();
  $("vipTit").textContent=m$(s.vip)+" y se paga solo";
  const ic='<svg viewBox="0 0 24 24" fill="none" stroke="#e8c97f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
- $("incl").innerHTML=["Todo lo del acceso general, que es gratis.","El libro <i>Haz que suceda</i> de regalo.","Sesión grupal de preguntas y respuestas de 30 minutos con Rui, antes del evento, con los demás VIP.","No incluye subir al escenario."].map(t=>`<li>${ic}<span>${t}</span></li>`).join("");
+ $("incl").innerHTML=["Todo lo del acceso general, que es gratis.","El libro <i>Haz que suceda</i> de regalo.","Sesión grupal de preguntas y respuestas de 30 minutos con Rui, antes del evento, con los demás VIP.","Foto con Rui al final del evento, solo para los VIP.","No incluye subir al escenario."].map(t=>`<li>${ic}<span>${t}</span></li>`).join("");
  const f=(a,v,t)=>`<div class="ag ${t||""}"><span>${a}</span><div class="t"><i style="width:${Math.max(1.5,Math.abs(v)/s.vip*100)}%"></i></div><b>${t==="sale"?"−":""}${m$(Math.abs(v))}</b></div>`;
  $("aguaVip").innerHTML=f("Precio del VIP",s.vip)+f("IVA",s.vip-base,"sale")+f("Mercado Pago",fee,"sale")+f("Libro y extras",s.vipCosto,"sale")+f("Queda por VIP",r.vipN,"final");
  const TOMA={397:1.25,497:1,697:.67,897:.44,997:.42};/* supuesto: a mayor precio, menos gente lo toma (la fila del precio actual usa tu porcentaje) */
