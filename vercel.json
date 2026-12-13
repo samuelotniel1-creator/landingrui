@@ -11,6 +11,12 @@
       ]
     },
     {
+      "source": "/contrato",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
       "source": "/viabilidad",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
