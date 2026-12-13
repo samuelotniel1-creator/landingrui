@@ -46,7 +46,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
 .logo b{color:var(--rojo);font-weight:400}
 .logo small{font:700 13px "DM Sans",sans-serif;color:var(--oro);margin-left:6px}
 nav ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;font-size:14.5px}
-nav ul a{text-decoration:none;opacity:.85}
+nav ul a{text-decoration:none;opacity:.85;white-space:nowrap}
 nav ul a:hover{opacity:1;color:var(--oro2)}
 nav .btn{min-height:42px;padding:0 16px;font-size:14px}
 
@@ -156,7 +156,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
 @media(max-width:820px){nav ul{display:none}nav .btn{margin-left:auto}.resp,.embudos,.extra{grid-template-columns:minmax(0,1fr)}.cifras{grid-template-columns:minmax(0,1fr)}.ag{grid-template-columns:minmax(0,1fr) auto}.ag .t{grid-column:1/-1;order:3;height:20px}.fig{height:340px}}
 @media(max-width:600px){.pasos{grid-template-columns:minmax(0,1fr)}.tabla.stack thead{display:none}.tabla.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--linea)}.tabla.stack td{border:0;padding:3px 0;display:flow-root;text-align:left}.tabla.stack td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:var(--gris)}.tabla.stack td.n{text-align:left}}
 .comi{margin-top:30px;background:#ffffff10;border:1px solid #c9a24b55;border-radius:14px;padding:20px 22px;max-width:860px}.comi h3{color:var(--oro2);margin-bottom:10px}.comi p{margin:0 0 10px;line-height:1.55}.comi .nota{color:#e9d9bd;margin:0}
-@media(max-width:820px){nav .vc{display:none}}
+@media(max-width:1180px){nav .vc{display:none}}
 </style>
 </head>
 <body>
@@ -309,8 +309,8 @@ const ESC={conservador:{show:35,cpl:110,org:.8,close:6,msi:75,trf:15,vipPct:2.5}
 const CIUDAD={gdl:"Guadalajara",qro:"Querétaro"};
 const copia=o=>JSON.parse(JSON.stringify(o));
 let s=copia(DEF),esc="base";
-try{const g=JSON.parse(localStorage.getItem("hrl_via_v1"));if(g&&g.s){s=Object.assign(copia(DEF),g.s);esc=g.esc||"base"}}catch(e){}
-const guardar=()=>{try{localStorage.setItem("hrl_via_v1",JSON.stringify({s,esc}))}catch(e){}};
+try{const g=JSON.parse(localStorage.getItem("hrl_via_v2"));if(g&&g.s){s=Object.assign(copia(DEF),g.s);esc=g.esc||"base";if(!Array.isArray(s.mix)||s.mix.length!==2){s.mix=copia(DEF).mix}}}catch(e){}
+const guardar=()=>{try{localStorage.setItem("hrl_via_v2",JSON.stringify({s,esc}))}catch(e){}};
 
 /* Mercado Pago Point: 3.5% + IVA al instante; recargos por meses sin intereses (+IVA) */
 const MP={base:.035,iva:1.16,planes:[[3,.0469],[6,.0769]]};
