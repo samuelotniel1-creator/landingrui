@@ -289,7 +289,7 @@ const pc=n=>(Math.round(n*10)/10).toLocaleString("es-MX")+"%";
 const gn=n=>`<span class="${n>=0?"pos":"neg"}">${n>=0?"Ganas ":"Pierdes "}${m$(Math.abs(n))}</span>`;
 
 /* Supuestos base. Todo se puede cambiar desde "Ajustar números". */
-const DEF={precio:8997,vip:897,vipCosto:300,show:45,cpl:80,org:1.5,close:12,msi:65,vipPct:5,comiV:400,rec:16,pase:600,cafe:250,av:38000,foto:12000,staff:8000,escen:10000,personas:8,dia:1500,dias:2,imprev:8,meta:100000,
+const DEF={precio:8997,vip:897,vipCosto:300,show:45,cpl:80,org:1.5,close:12,msi:65,vipPct:5,comiV:400,rec:16,pase:600,cafe:250,av:38000,foto:0,staff:8000,escen:10000,personas:8,dia:1500,dias:2,imprev:8,meta:100000,
  mix:[.4,.35,.25],
  gdl:{aud:17000,cap:300,salon:45000,viat:8000,ads:30000},
  qro:{aud:5600,cap:250,salon:38000,viat:30000,ads:30000}};
@@ -351,7 +351,7 @@ function miembro(R){
  $("comiBox").innerHTML=`<h3>¿Cómo funciona la comisión del equipo de ventas?</h3><p>Es una cantidad fija: <b>${m$(comi)}</b> por cada persona que compra LEGADO, sin importar si paga de contado o a meses. Equivale a ${pc(comi/baseV*100)} del precio sin IVA. Se paga solo cuando la venta se cobra, nunca por registro.</p><p>Con ${nn(R.gdl.miem)} miembros en Guadalajara serían ${m$(R.gdl.miem*comi)}; con ${nn(R.qro.miem)} en Querétaro, ${m$(R.qro.miem*comi)}. Como se paga por venta, si el evento no vende, esta partida no cuesta. Un monto fijo es fácil de explicar al equipo, y cada venta pesa lo mismo.</p><p class="nota">Falta definir cómo se reparte entre quien cierra y quien da seguimiento. Se toma como un costo más, sin IVA adicional; el contador debe confirmar cómo se factura o se paga.</p>`;
 }
 function costos(R){
- const nom={salon:"Salón del hotel",cafe:"Café y snack",av:"Audio, pantalla y luz",foto:"Foto y video",staff:"Registro y seguridad",escen:"Escenografía e impresos",equipo:`Equipo (${s.personas} personas, ${s.dias} días)`,viat:"Traslados y hospedaje",ads:"Anuncios"};
+ const nom={salon:"Salón del hotel",cafe:"Café y snack",av:"Audio, pantalla y luz",foto:"Foto y video (lo hace el equipo)",staff:"Registro y seguridad",escen:"Escenografía e impresos",equipo:`Equipo (${s.personas} personas, ${s.dias} días)`,viat:"Traslados y hospedaje",ads:"Anuncios"};
  const col={salon:"#4A0E18",cafe:"#8a2a3a",av:"#C2185B",foto:"#e2334a",staff:"#e08a5c",escen:"#C9A24B",equipo:"#7d5a0c",viat:"#9a8580",ads:"#3a2420",imp:"#d8c9b0"};
  const keys=Object.keys(nom).concat("imp");nom.imp=`Imprevistos (${pc(s.imprev)})`;
  const v=(r,k)=>k==="imp"?r.imp:r.L[k],g=R.gdl,q=R.qro;
@@ -362,7 +362,7 @@ function vip(R){
  const r=R.gdl,base=s.vip/1.16,fee=s.vip*tasaContado();
  $("vipTit").textContent=m$(s.vip)+" y se paga solo";
  const ic='<svg viewBox="0 0 24 24" fill="none" stroke="#e8c97f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
- $("incl").innerHTML=["Todo lo del acceso general, que es gratis.","El libro <i>Haz que suceda</i> de regalo.","Sesión grupal de preguntas y respuestas de 30 minutos con Rui, antes del evento, con los demás VIP.","Foto con Rui al final del evento, solo para los VIP.","No incluye subir al escenario."].map(t=>`<li>${ic}<span>${t}</span></li>`).join("");
+ $("incl").innerHTML=["Todo lo del acceso general, que es gratis.","El libro <i>Haz que suceda</i> de regalo.","Sesión grupal de preguntas y respuestas de 30 minutos con Rui, antes del evento, con los demás VIP.","Foto con Rui al final del evento, solo para los VIP. Se la toman ellos mismos.","No incluye subir al escenario."].map(t=>`<li>${ic}<span>${t}</span></li>`).join("");
  const f=(a,v,t)=>`<div class="ag ${t||""}"><span>${a}</span><div class="t"><i style="width:${Math.max(1.5,Math.abs(v)/s.vip*100)}%"></i></div><b>${t==="sale"?"−":""}${m$(Math.abs(v))}</b></div>`;
  $("aguaVip").innerHTML=f("Precio del VIP",s.vip)+f("IVA",s.vip-base,"sale")+f("Mercado Pago",fee,"sale")+f("Libro y extras",s.vipCosto,"sale")+f("Queda por VIP",r.vipN,"final");
  const TOMA={397:1.25,497:1,697:.67,897:.44,997:.42};/* supuesto: a mayor precio, menos gente lo toma (la fila del precio actual usa tu porcentaje) */
