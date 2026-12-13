@@ -239,6 +239,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
   </div>
 </section>
 
+<section class="band oscuro" id="meta">
+  <div class="wrap">
+    <h2 id="metaTit"></h2>
+    <p class="sub" id="metaSub"></p>
+    <div class="dos" id="metaDos"></div>
+    <p class="nota" id="metaNota" style="margin-top:18px"></p>
+  </div>
+</section>
+
 <section class="band" id="escenarios" style="background:var(--crema2)">
   <div class="wrap">
     <h2 style="color:var(--vino)">Tres escenarios, mismos costos</h2>
@@ -450,7 +459,16 @@ $("reset").addEventListener("click",()=>{s=Object.assign(copia(DEF),ESC.base);es
 const marcar=()=>document.querySelectorAll("[data-esc]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.esc===esc)));
 document.querySelectorAll("[data-esc]").forEach(b=>b.addEventListener("click",()=>{esc=b.dataset.esc;Object.assign(s,ESC[esc]);campos();marcar();guardar();pintar()}));
 
-function pintar(){const R=dos(s);resp(R);cuenta(R);miembro(R);costos(R);vip(R);equilibrio(R);escenarios();palancas(R)}
+function metaSec(R){
+ const M=s.meta;$("metaTit").textContent="Para ganar "+m$(M)+" libres por evento";
+ $("metaSub").innerHTML=`“Libres” es lo que sobra después de pagar todo el evento, el IVA, Mercado Pago, las comisiones y el pase a MIL VOCES. Cada VIP deja <b>${m$(R.gdl.vipN)}</b> y cada miembro de LEGADO deja <b>${m$(R.gdl.neto)}</b>. Entre más VIP se vendan, menos miembros hacen falta.`;
+ $("metaDos").innerHTML=["gdl","qro"].map(k=>{const r=R[k],lista=[0,10,20,30];const e=Math.round(r.vip);if(!lista.includes(e))lista.push(e);lista.sort((a,b)=>a-b);
+  const filas=lista.filter(v=>v<=r.asis).map(v=>{const ing=v*r.vipN,mi=r.neto>0?Math.max(0,Math.ceil((r.costo-ing+M)/r.neto)):Infinity;const ok=mi<=r.asis;
+   return`<tr><td>${nn(v)} VIP${v===e?" (esperados)":""}</td><td class="n">${m$(ing)}</td><td class="n"><b>${nn(mi)}</b></td><td class="n">${ok?pc(mi/r.asis*100):"No caben"}</td></tr>`}).join("");
+  return`<div class="scroll"><h3 style="color:var(--oro2);margin-bottom:10px">${CIUDAD[k]} · ${nn(r.asis)} asistentes esperados</h3><table class="tabla"><thead><tr><th>VIP vendidos</th><th class="n">Dejan</th><th class="n">Miembros</th><th class="n">% de asistentes</th></tr></thead><tbody>${filas}</tbody></table></div>`}).join("");
+ $("metaNota").innerHTML=`Con el cierre que tienes puesto (${pc(s.close)}) entrarían ${nn(R.gdl.miem)} miembros en Guadalajara y ${nn(R.qro.miem)} en Querétaro. Lo que sale de las ventas de los VIP se suma una sola vez: quien compra VIP y luego entra a LEGADO paga las dos cosas. No incluye ISR, el pago a Rui ni ventas futuras.`;
+}
+function pintar(){const R=dos(s);resp(R);cuenta(R);miembro(R);costos(R);vip(R);equilibrio(R);metaSec(R);escenarios();palancas(R)}
 campos();marcar();pintar();
 new ResizeObserver(()=>dibujar(dos(s))).observe($("fig"));
 if(window.HRLSeda)HRLSeda($("resumen"),{malla:.08,velocidad:.7});
