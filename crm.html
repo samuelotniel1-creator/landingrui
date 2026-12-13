@@ -43,12 +43,21 @@ button,input,select,textarea{font:inherit;color:inherit}
 .aviso{max-width:1320px;margin:14px auto 0;padding:0 max(3vw,16px);font-size:13.5px;color:var(--gris)}
 main{max-width:1320px;margin:0 auto;padding:18px max(3vw,16px) 60px}
 .view{display:none}.view.on{display:block}
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .kpi{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:14px 16px}
 .kpi span{display:block;font-size:13.5px;color:var(--gris)}
 .kpi b{display:block;font:700 32px/1.1 "Playfair Display",serif;color:var(--vino);font-variant-numeric:tabular-nums}
 .kpi small{font-size:13px;color:var(--gris)}
 .kpi.vip b{color:#8f7030}
+.kpi.din b{font-size:26px}
+.sec{grid-column:1/-1;margin:10px 0 0;padding-top:12px;border-top:1px dashed var(--linea);font:700 16px "Playfair Display",serif;color:var(--vino);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.sec small{font:500 13px "DM Sans",sans-serif;color:var(--gris)}
+.inline{display:flex;gap:8px}.inline input{flex:1}
+.resumen{grid-column:1/-1;background:#fbf6ec;border:1px solid var(--linea);border-radius:12px;padding:12px 14px;font-size:14px;display:grid;gap:4px}
+.resumen b{color:var(--vino)}
+.resumen .t{font:700 20px "Playfair Display",serif;color:var(--vino)}
+.tag.leg{background:var(--vino);color:#f3e7d3}
+.tag.vd{background:var(--oro);color:var(--vino2)}
 .embudo{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:16px;margin-bottom:16px}
 .embudo h2{font-size:20px;margin-bottom:12px}
 .etapas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
@@ -63,7 +72,8 @@ main{max-width:1320px;margin:0 auto;padding:18px max(3vw,16px) 60px}
 .tools input,.tools select{min-height:44px;border:1px solid var(--linea);border-radius:10px;background:var(--panel);padding:0 12px;font-size:16px}
 .tools input{flex:1 1 260px}
 .tools .cuenta{margin-left:auto;color:var(--gris);font-size:14px}
-.tabla{background:var(--panel);border:1px solid var(--linea);border-radius:14px;overflow:hidden}
+.tabla{background:var(--panel);border:1px solid var(--linea);border-radius:14px;overflow-x:auto}
+@media(max-width:1500px) and (min-width:641px){th:nth-child(8),td.c-ori{display:none}}
 table{width:100%;border-collapse:collapse}
 th{font-size:13px;font-weight:700;color:var(--gris);text-align:left;padding:10px 14px;border-bottom:1px solid var(--linea);background:#fbf6ec;white-space:nowrap}
 td{padding:12px 14px;border-bottom:1px solid #f0e6d6;vertical-align:middle}
@@ -136,7 +146,8 @@ dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:var(--vino2);color:#f3e7d3;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;transition:.25s;pointer-events:none;z-index:50}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
-@media(max-width:1080px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.etapas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1180px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1080px){.etapas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.perfil{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.etapas{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -144,7 +155,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
  thead{display:none}
  tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 14px;border-bottom:1px solid #f0e6d6}
  tbody td{padding:0;border:0}
- td.c-con,td.c-reg,td.c-ori,td.c-seg{grid-column:1/-1;font-size:13.5px}
+ td.c-con,td.c-reg,td.c-ori,td.c-seg,td.c-com{grid-column:1/-1;font-size:13.5px}
  td.c-ori,td.c-seg{display:none}
  td.c-acc,td.c-eta{justify-self:start}
  .top .sp{display:none}
@@ -175,6 +186,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
     </div>
     <div class="tools">
       <input id="buscar" type="search" placeholder="Buscar por nombre, correo, teléfono o folio" aria-label="Buscar registros">
+      <select id="fCiudad" aria-label="Filtrar por ciudad"><option value="">Todas las ciudades</option></select>
       <select id="fAcceso" aria-label="Filtrar por acceso"><option value="">Todos los accesos</option></select>
       <select id="fEtapa" aria-label="Filtrar por etapa"><option value="">Todas las etapas</option></select>
       <span class="cuenta" id="cuenta"></span>
@@ -197,11 +209,29 @@ dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
             <div class="full"><label for="pfNombre">Nombre completo</label><input id="pfNombre" name="nombre" required></div>
             <div><label for="pfEmail">Correo</label><input id="pfEmail" name="email" type="email"></div>
             <div><label for="pfTel">Teléfono</label><input id="pfTel" name="tel" type="tel"></div>
+            <div><label for="pfCiudad">Evento (ciudad)</label><select id="pfCiudad" name="ciudad"></select></div>
             <div><label for="pfEtapa">Etapa</label><select id="pfEtapa" name="etapa"></select></div>
-            <div><label for="pfAcceso">Acceso</label><select id="pfAcceso" name="acceso"></select></div>
             <div><label for="pfVendedor">Vendedor asignado</label><input id="pfVendedor" name="vendedor" placeholder="Nombre del vendedor"></div>
             <div><label for="pfProxima">Próximo seguimiento</label><input id="pfProxima" name="proxima" type="date"></div>
-            <div class="full"><button class="b p" type="submit">Guardar cambios</button><div class="guardado" id="pGuardado" role="status"></div></div>
+
+            <p class="sec">Pase VIP <small>$1,000 individual · $1,600 doble</small></p>
+            <div><label for="pfAcceso">Acceso</label><select id="pfAcceso" name="acceso"></select></div>
+            <div><label for="pfVipTipo">Tipo de VIP</label><select id="pfVipTipo" name="vipTipo"></select></div>
+            <div><label for="pfVipForma">Cómo pagó el VIP</label><select id="pfVipForma" name="vipForma"></select></div>
+            <div><label for="pfVipFecha">Fecha de pago del VIP</label><input id="pfVipFecha" name="vipFecha" type="date"></div>
+            <div class="full"><label for="pfVipRef">Referencia o últimos 4 dígitos (VIP)</label><input id="pfVipRef" name="vipRef"></div>
+            <div><label for="pfAcomp">Acompañante (pase doble)</label><input id="pfAcomp" name="acomp" placeholder="Nombre completo"></div>
+            <div><label for="pfAcompTel">Teléfono del acompañante</label><input id="pfAcompTel" name="acompTel" type="tel"></div>
+
+            <p class="sec">Inscripción a LEGADO <small>$8,997 contado o transferencia · $10,437 a 3 o 6 meses</small></p>
+            <div><label for="pfLegForma">Forma de pago</label><select id="pfLegForma" name="legForma"></select></div>
+            <div><label for="pfLegFolio">Folio del contrato</label><div class="inline"><input id="pfLegFolio" name="legFolio" placeholder="LEG-0001"><button class="b" type="button" id="genFolio">Generar</button></div></div>
+            <div><label for="pfLegFecha">Fecha de pago</label><input id="pfLegFecha" name="legFecha" type="date"></div>
+            <div><label for="pfLegRef">Referencia o últimos 4 dígitos</label><input id="pfLegRef" name="legRef"></div>
+            <div class="full"><label for="pfLegRfc">RFC (solo si pide factura)</label><input id="pfLegRfc" name="legRfc" style="text-transform:uppercase"></div>
+
+            <div class="resumen" id="pResumen"></div>
+            <div class="full" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="b p" type="submit">Guardar cambios</button><a class="b" id="pContrato" href="contrato" target="_blank" rel="noopener">Llenar contrato</a><div class="guardado" id="pGuardado" role="status"></div></div>
           </form>
         </div>
         <div class="card zona">
@@ -233,6 +263,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
       <div class="full"><label for="dNombre">Nombre completo</label><input id="dNombre" required></div>
       <div><label for="dEmail">Correo</label><input id="dEmail" type="email" required></div>
       <div><label for="dTel">Teléfono</label><input id="dTel" type="tel" placeholder="+52 3312345678" required></div>
+      <div><label for="dCiudad">Evento (ciudad)</label><select id="dCiudad"></select></div>
       <div><label for="dAcceso">Acceso</label><select id="dAcceso"></select></div>
       <div><label for="dOrigen">Origen</label><select id="dOrigen"><option>WhatsApp</option><option>Instagram DM</option><option>Llamada</option><option>En persona</option><option>Referido</option></select></div>
     </div>
@@ -268,6 +299,7 @@ const ICON={
  email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
  reunion:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M15 20a4 4 0 0 1 6-3.5"/></svg>'
 };
+const pesos=n=>"$"+Math.round(n).toLocaleString("es-MX");
 const TIPO={sistema:"Sistema",nota:"Nota",llamada:"Llamada",whatsapp:"WhatsApp",email:"Correo",reunion:"Reunión"};
 
 /* selects */
@@ -277,12 +309,19 @@ $("fEtapa").insertAdjacentHTML("beforeend",opts(HRL.ETAPAS));
 $("pfEtapa").innerHTML=opts(HRL.ETAPAS);
 $("pfAcceso").innerHTML=opts(HRL.ACCESOS);
 $("dAcceso").innerHTML=opts(HRL.ACCESOS);
+const sinCiudad=[{id:"",nombre:"Sin elegir"}].concat(HRL.CIUDADES);
+$("fCiudad").insertAdjacentHTML("beforeend",opts(HRL.CIUDADES));
+$("pfCiudad").innerHTML=opts(sinCiudad);$("dCiudad").innerHTML=opts(HRL.CIUDADES);
+$("pfVipTipo").innerHTML=HRL.VIPS.map(o=>`<option value="${o.id}">${esc(o.nombre)}${o.monto?" · "+pesos(o.monto):""}</option>`).join("");
+$("pfVipForma").innerHTML=opts(HRL.FORMAS_VIP);
+$("pfLegForma").innerHTML=HRL.FORMAS.map(o=>`<option value="${o.id}">${esc(o.nombre)}${o.monto?" · "+pesos(o.monto):""}</option>`).join("");
 try{$("nAutor").value=localStorage.getItem("hrl_autor")||""}catch(e){}
 
 /* lista */
-const filtro={texto:"",acceso:"",etapa:""};
+const filtro={texto:"",acceso:"",etapa:"",ciudad:""};
 const ultimo=l=>l.historial.filter(h=>h.tipo!=="sistema").slice(-1)[0];
 
+const compra=l=>{const t=HRL.montoLegado(l)+HRL.montoVip(l);return t?`<b class="nowrap">${pesos(t)}</b><small style="display:block;color:var(--gris);font-size:12.5px">${[l.legado.forma?"LEGADO · "+HRL.nombreForma(l.legado.forma):"",HRL.montoVip(l)?HRL.nombreVip(l.vip.tipo):""].filter(Boolean).join(" + ")}</small>`:'<span style="color:var(--gris)">—</span>'};
 function pintarLista(){
  const todos=HRL.todos();
  const hoy=hoyLocal();
@@ -290,11 +329,15 @@ function pintarLista(){
  const vi=todos.filter(l=>l.acceso==="vip_interes").length,vp=todos.filter(l=>l.acceso==="vip_pagado").length;
  const pend=todos.filter(l=>l.proxima&&l.proxima<=hoy&&!["legado","perdido"].includes(l.etapa)).length;
  const pct=todos.length?Math.round((vi+vp)/todos.length*100):0;
+ const leg=todos.filter(l=>l.legado.forma),vipP=todos.filter(l=>l.acceso==="vip_pagado");
+ const cobrado=todos.reduce((a,l)=>a+HRL.montoLegado(l)+HRL.montoVip(l),0),comis=todos.reduce((a,l)=>a+HRL.comision(l),0);
+ const dobles=vipP.filter(l=>l.vip.tipo==="doble").length;
  $("kpis").innerHTML=[
   ["Registrados",todos.length,creadosHoy+" hoy",""],
   ["Sin contactar",todos.filter(l=>l.etapa==="nuevo").length,"en etapa Nuevo",""],
-  ["VIP interesados",vi,"por cerrar","vip"],
-  ["VIP pagados",vp,pct+"% eligió VIP","vip"],
+  ["VIP pagados",vp,(dobles?dobles+" dobles · ":"")+vi+" interesados","vip"],
+  ["Inscritos en LEGADO",leg.length,pesos(leg.reduce((a,l)=>a+HRL.montoLegado(l),0))+" cobrados",""],
+  ["Total cobrado",pesos(cobrado),"comisiones "+pesos(comis),"din"],
   ["Seguimientos vencidos",pend,"para hoy o antes",""]
  ].map(k=>`<div class="kpi ${k[3]}"><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join("");
 
@@ -302,21 +345,22 @@ function pintarLista(){
  $("etapas").innerHTML=HRL.ETAPAS.map(e=>{const n=todos.filter(l=>l.etapa===e.id).length;return`<button type="button" class="et ${filtro.etapa===e.id?"on":""}" data-etapa="${e.id}" aria-pressed="${filtro.etapa===e.id}"><span>${esc(e.nombre)}</span><b>${n}</b><span class="bar"><i style="width:${Math.round(n/max*100)}%"></i></span></button>`}).join("");
 
  const t=filtro.texto.toLowerCase();
- const vista=todos.filter(l=>(!filtro.acceso||l.acceso===filtro.acceso)&&(!filtro.etapa||l.etapa===filtro.etapa)&&(!t||[l.nombre,l.email,l.tel,l.folio].join(" ").toLowerCase().includes(t)));
+ const vista=todos.filter(l=>(!filtro.ciudad||l.ciudad===filtro.ciudad)&&(!filtro.acceso||l.acceso===filtro.acceso)&&(!filtro.etapa||l.etapa===filtro.etapa)&&(!t||[l.nombre,l.email,l.tel,l.folio].join(" ").toLowerCase().includes(t)));
  $("cuenta").textContent=vista.length+" de "+todos.length;
 
  if(!todos.length){
   $("tabla").innerHTML=`<div class="vacio"><h3>Aún no hay registros</h3><p>Abre la landing y aparta un lugar para verlo llegar aquí, o carga registros de ejemplo para probar el panel.</p><div class="acc"><a class="b p" href="index.html">Abrir la landing</a><button class="b" type="button" id="ejemplos">Cargar registros de ejemplo</button></div></div>`;
   $("ejemplos").addEventListener("click",cargarEjemplos);return;
  }
- if(!vista.length){$("tabla").innerHTML=`<div class="vacio"><h3>Nada coincide</h3><p>Prueba con otro nombre o quita los filtros.</p><button class="b" type="button" id="limpiar">Quitar filtros</button></div>`;$("limpiar").addEventListener("click",()=>{filtro.texto=filtro.acceso=filtro.etapa="";$("buscar").value="";$("fAcceso").value="";$("fEtapa").value="";pintarLista()});return}
+ if(!vista.length){$("tabla").innerHTML=`<div class="vacio"><h3>Nada coincide</h3><p>Prueba con otro nombre o quita los filtros.</p><button class="b" type="button" id="limpiar">Quitar filtros</button></div>`;$("limpiar").addEventListener("click",()=>{filtro.texto=filtro.acceso=filtro.etapa=filtro.ciudad="";$("fCiudad").value="";$("buscar").value="";$("fAcceso").value="";$("fEtapa").value="";pintarLista()});return}
 
- $("tabla").innerHTML=`<table><thead><tr><th>Nombre</th><th>Contacto</th><th>Acceso</th><th>Etapa</th><th>Registro</th><th>Origen</th><th>Último seguimiento</th></tr></thead><tbody>${vista.map(l=>{const u=ultimo(l);return`<tr data-id="${esc(l.id)}" tabindex="0"><td class="nom"><b>${esc(l.nombre)}</b><small>${esc(l.folio)}${l.ejemplo?' · <span class="tag ej">ejemplo</span>':""}</small></td><td class="con c-con"><span class="nowrap">${esc(l.tel)}</span><small>${esc(l.email)}</small></td><td class="c-acc"><span class="tag ${esc(l.acceso)}">${esc(HRL.nombreAcceso(l.acceso))}</span></td><td class="c-eta"><span class="tag ${esc(l.etapa)}">${esc(HRL.nombreEtapa(l.etapa))}</span></td><td class="c-reg nowrap">${hace(l.creado)}</td><td class="c-ori">${esc((l.utm&&l.utm.utm_source)||l.origen||"Directo")}</td><td class="c-seg">${u?esc(TIPO[u.tipo]+": "+u.texto.slice(0,48)+(u.texto.length>48?"…":"")):'<span style="color:var(--gris)">Sin seguimiento</span>'}</td></tr>`}).join("")}</tbody></table>`;
+ $("tabla").innerHTML=`<table><thead><tr><th>Nombre</th><th>Contacto</th><th>Ciudad</th><th>Acceso</th><th>Etapa</th><th>Compra</th><th>Registro</th><th>Origen</th><th>Último seguimiento</th></tr></thead><tbody>${vista.map(l=>{const u=ultimo(l);return`<tr data-id="${esc(l.id)}" tabindex="0"><td class="nom"><b>${esc(l.nombre)}</b><small>${esc(l.folio)}${l.ejemplo?' · <span class="tag ej">ejemplo</span>':""}</small></td><td class="con c-con"><span class="nowrap">${esc(l.tel)}</span><small>${esc(l.email)}</small></td><td class="c-ciu nowrap">${esc(HRL.nombreCiudad(l.ciudad)||"—")}</td><td class="c-acc"><span class="tag ${esc(l.acceso)}">${esc(HRL.nombreAcceso(l.acceso))}${l.vip.tipo==="doble"?" · doble":""}</span></td><td class="c-eta"><span class="tag ${esc(l.etapa)}">${esc(HRL.nombreEtapa(l.etapa))}</span></td><td class="c-com">${compra(l)}</td><td class="c-reg nowrap">${hace(l.creado)}</td><td class="c-ori">${esc((l.utm&&l.utm.utm_source)||l.origen||"Directo")}</td><td class="c-seg">${u?esc(TIPO[u.tipo]+": "+u.texto.slice(0,48)+(u.texto.length>48?"…":"")):'<span style="color:var(--gris)">Sin seguimiento</span>'}</td></tr>`}).join("")}</tbody></table>`;
 }
 
 $("etapas").addEventListener("click",e=>{const b=e.target.closest(".et");if(!b)return;filtro.etapa=filtro.etapa===b.dataset.etapa?"":b.dataset.etapa;$("fEtapa").value=filtro.etapa;pintarLista()});
 $("buscar").addEventListener("input",e=>{filtro.texto=e.target.value;pintarLista()});
 $("fAcceso").addEventListener("change",e=>{filtro.acceso=e.target.value;pintarLista()});
+$("fCiudad").addEventListener("change",e=>{filtro.ciudad=e.target.value;pintarLista()});
 $("fEtapa").addEventListener("change",e=>{filtro.etapa=e.target.value;pintarLista()});
 $("tabla").addEventListener("click",e=>{const tr=e.target.closest("tr[data-id]");if(tr)location.hash="lead-"+tr.dataset.id});
 $("tabla").addEventListener("keydown",e=>{const tr=e.target.closest("tr[data-id]");if(tr&&(e.key==="Enter"||e.key===" ")){e.preventDefault();location.hash="lead-"+tr.dataset.id}});
@@ -329,16 +373,27 @@ function pintarPerfil(){
  if(!l){location.hash="";return}
  document.title=l.nombre+" · Panel HAZ RUI-DO LIVE";
  $("pNombre").textContent=l.nombre;
- $("pTags").innerHTML=`<span class="tag ${esc(l.acceso)}">${esc(HRL.nombreAcceso(l.acceso))}</span> <span class="tag ${esc(l.etapa)}">${esc(HRL.nombreEtapa(l.etapa))}</span>`;
- $("pMeta").textContent=l.folio+" · Registrado "+fecha(l.creado)+(l.vendedor?" · Vendedor: "+l.vendedor:"")+(l.proxima?" · Próximo seguimiento: "+new Date(l.proxima+"T12:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"}):"");
+ $("pTags").innerHTML=`<span class="tag ${esc(l.acceso)}">${esc(HRL.nombreAcceso(l.acceso))}${l.vip.tipo==="doble"?" · doble":""}</span> <span class="tag ${esc(l.etapa)}">${esc(HRL.nombreEtapa(l.etapa))}</span>`;
+ $("pMeta").textContent=l.folio+(l.ciudad?" · "+HRL.nombreCiudad(l.ciudad):"")+(l.legado.folio?" · Contrato "+l.legado.folio:"")+" · Registrado "+fecha(l.creado)+(l.vendedor?" · Vendedor: "+l.vendedor:"")+(l.proxima?" · Próximo seguimiento: "+new Date(l.proxima+"T12:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"}):"");
  $("pQuick").innerHTML=`<a class="b" href="${waLink(l.tel)}" target="_blank" rel="noopener">${ICON.whatsapp}WhatsApp</a><a class="b" href="tel:${esc(l.tel.replace(/\s/g,""))}">${ICON.llamada}${esc(l.tel)}</a><button class="b" type="button" id="copiarEmail">${ICON.email}Copiar correo</button>`;
  $("copiarEmail").addEventListener("click",()=>{navigator.clipboard?.writeText(l.email).then(()=>toast("Correo copiado"),()=>toast(l.email))});
- const f=$("pForm");f.nombre.value=l.nombre;f.email.value=l.email;f.tel.value=l.tel;f.etapa.value=l.etapa;f.acceso.value=l.acceso;f.vendedor.value=l.vendedor||"";f.proxima.value=l.proxima||"";
+ const f=$("pForm");f.nombre.value=l.nombre;f.email.value=l.email;f.tel.value=l.tel;f.ciudad.value=l.ciudad||"";f.etapa.value=l.etapa;f.acceso.value=l.acceso;f.vendedor.value=l.vendedor||"";f.proxima.value=l.proxima||"";
+ f.vipTipo.value=l.vip.tipo;f.vipForma.value=l.vip.forma;f.vipFecha.value=l.vip.fecha;f.vipRef.value=l.vip.ref;f.acomp.value=l.vip.acomp;f.acompTel.value=l.vip.acompTel;
+ f.legForma.value=l.legado.forma;f.legFolio.value=l.legado.folio;f.legFecha.value=l.legado.fecha;f.legRef.value=l.legado.ref;f.legRfc.value=l.legado.rfc;
+ resumen(l);
  $("pGuardado").textContent="";
  const u=l.utm||{};const partes=Object.entries(u).map(([k,v])=>k.replace("utm_","")+": "+v);
  $("pOrigen").textContent="Origen: "+(partes.length?partes.join(" · "):(l.origen||"Directo, sin UTM"));
  $("timeline").innerHTML=l.historial.slice().reverse().map(h=>`<li class="${esc(h.tipo)}"><span class="dot">${ICON[h.tipo]||ICON.sistema}</span><div class="txt"><p>${esc(h.texto)}</p><small>${esc(TIPO[h.tipo]||h.tipo)} · ${fecha(h.t)}${h.autor?" · "+esc(h.autor):""}</small></div></li>`).join("");
 }
+function resumen(l){
+ const ml=HRL.montoLegado(l),mv=HRL.montoVip(l),c=HRL.comision(l);
+ $("pResumen").innerHTML=`<span>LEGADO: <b>${ml?pesos(ml)+" · "+esc(HRL.nombreForma(l.legado.forma)):"sin pago"}</b> &nbsp;·&nbsp; VIP: <b>${mv?pesos(mv)+" · "+esc(HRL.nombreVip(l.vip.tipo)):"sin pago"}</b></span><span class="t">Total cobrado: ${pesos(ml+mv)}</span><span>Comisión${l.vendedor?" de "+esc(l.vendedor):""}: <b>${pesos(c)}</b> ($400 por LEGADO, $100 por VIP individual, $150 por pase doble)</span>`;
+ const forma={transferencia:"transferencia",tarjeta:"tarjeta",msi3:"msi3",msi6:"msi6"}[l.legado.forma]||"";
+ const q=new URLSearchParams({folio:l.legado.folio||"",nombre:l.nombre,email:l.email,tel:l.tel,forma,total:ml?String(ml):""});
+ $("pContrato").href="contrato?"+q.toString();
+}
+$("genFolio").addEventListener("click",()=>{if(!$("pfLegFolio").value)$("pfLegFolio").value=HRL.siguienteFolioContrato()});
 $("chips").innerHTML=["Le escribí por WhatsApp, sin respuesta","Confirmó que asiste","Le interesa el VIP","Pagó el VIP","Pidió que le llamen después"].map(c=>`<button type="button" class="chip">${c}</button>`).join("");
 $("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;const t=$("nTexto");t.value=(t.value?t.value+" ":"")+c.textContent;t.focus()});
 
@@ -350,7 +405,18 @@ $("pForm").addEventListener("submit",e=>{
   if(l.etapa!==f.etapa.value)l.historial.push({t:new Date().toISOString(),tipo:"sistema",texto:"Etapa: "+HRL.nombreEtapa(l.etapa)+" → "+HRL.nombreEtapa(f.etapa.value),autor});
   if(l.acceso!==f.acceso.value)l.historial.push({t:new Date().toISOString(),tipo:"sistema",texto:"Acceso: "+HRL.nombreAcceso(l.acceso)+" → "+HRL.nombreAcceso(f.acceso.value),autor});
   if((l.vendedor||"")!==f.vendedor.value.trim())l.historial.push({t:new Date().toISOString(),tipo:"sistema",texto:"Asignado a "+(f.vendedor.value.trim()||"nadie"),autor});
-  Object.assign(l,{nombre:f.nombre.value.trim(),email:f.email.value.trim(),tel:f.tel.value.trim(),etapa:f.etapa.value,acceso:f.acceso.value,vendedor:f.vendedor.value.trim(),proxima:f.proxima.value});
+  const T=()=>new Date().toISOString();
+  if((l.ciudad||"")!==f.ciudad.value)l.historial.push({t:T(),tipo:"sistema",texto:"Evento: "+(HRL.nombreCiudad(f.ciudad.value)||"sin elegir"),autor});
+  Object.assign(l,{nombre:f.nombre.value.trim(),email:f.email.value.trim(),tel:f.tel.value.trim(),ciudad:f.ciudad.value,etapa:f.etapa.value,acceso:f.acceso.value,vendedor:f.vendedor.value.trim(),proxima:f.proxima.value});
+  const vipAntes=l.vip.forma,legAntes=l.legado.forma;
+  l.vip=Object.assign(l.vip,{tipo:f.vipTipo.value,forma:f.vipForma.value,fecha:f.vipFecha.value,ref:f.vipRef.value.trim(),acomp:f.acomp.value.trim(),acompTel:f.acompTel.value.trim()});
+  l.legado=Object.assign(l.legado,{forma:f.legForma.value,folio:f.legFolio.value.trim().toUpperCase(),fecha:f.legFecha.value,ref:f.legRef.value.trim(),rfc:f.legRfc.value.trim().toUpperCase()});
+  /* si registraron el pago del VIP, queda como VIP pagado */
+  if(l.vip.forma){if(!l.vip.tipo)l.vip.tipo="individual";if(l.acceso!=="vip_pagado"){l.acceso="vip_pagado"}if(!l.vip.fecha)l.vip.fecha=hoyLocal()}
+  if(l.vip.forma&&!vipAntes)l.historial.push({t:T(),tipo:"sistema",texto:"Pagó "+HRL.nombreVip(l.vip.tipo)+" ("+pesos(HRL.montoVip(l))+") por "+HRL.nombreForma(l.vip.forma).toLowerCase(),autor});
+  /* si registraron el pago de LEGADO, queda inscrito y con folio de contrato */
+  if(l.legado.forma){if(!l.legado.folio)l.legado.folio=HRL.siguienteFolioContrato();if(!l.legado.fecha)l.legado.fecha=hoyLocal();if(l.etapa!=="legado"){l.historial.push({t:T(),tipo:"sistema",texto:"Etapa: "+HRL.nombreEtapa(l.etapa)+" → "+HRL.nombreEtapa("legado"),autor});l.etapa="legado"}}
+  if(l.legado.forma&&legAntes!==l.legado.forma)l.historial.push({t:T(),tipo:"sistema",texto:"Pagó LEGADO: "+HRL.nombreForma(l.legado.forma)+" ("+pesos(HRL.montoLegado(l))+") · contrato "+l.legado.folio,autor});
  });
  pintarPerfil();$("pGuardado").textContent="Cambios guardados.";toast("Cambios guardados");
 });
@@ -370,7 +436,7 @@ $("dOk").addEventListener("click",e=>{
  const n=$("dNombre").value.trim(),m=$("dEmail").value.trim().toLowerCase(),t=$("dTel").value.trim();
  if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)||t.replace(/\D/g,"").length<7){e.preventDefault();$("dErr").textContent="Completa nombre, un correo válido y un teléfono.";return}
  if(HRL.porEmail(m)){e.preventDefault();$("dErr").textContent="Ese correo ya está registrado.";return}
- const l=HRL.crear({nombre:n,email:m,tel:t,acceso:$("dAcceso").value},"Registro manual · origen: "+$("dOrigen").value);
+ const l=HRL.crear({nombre:n,email:m,tel:t,ciudad:$("dCiudad").value,acceso:$("dAcceso").value},"Registro manual · origen: "+$("dOrigen").value);
  HRL.actualizar(l.id,x=>{x.origen=$("dOrigen").value});
  toast("Registro creado");setTimeout(()=>location.hash="lead-"+l.id,50);
 });
@@ -379,7 +445,7 @@ $("dOk").addEventListener("click",e=>{
 $("exportar").addEventListener("click",()=>{
  const todos=HRL.todos();if(!todos.length){toast("No hay registros para exportar");return}
  const c=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
- const filas=[["Folio","Nombre","Correo","Teléfono","Acceso","Etapa","Vendedor","Próximo seguimiento","Registrado","utm_source","utm_campaign","Notas"]].concat(todos.map(l=>[l.folio,l.nombre,l.email,l.tel,HRL.nombreAcceso(l.acceso),HRL.nombreEtapa(l.etapa),l.vendedor,l.proxima,new Date(l.creado).toLocaleString("es-MX"),l.utm?.utm_source,l.utm?.utm_campaign,l.historial.filter(h=>h.tipo!=="sistema").map(h=>h.texto).join(" | ")]));
+ const filas=[["Folio","Nombre","Correo","Teléfono","Ciudad","Acceso","Tipo de VIP","Pago VIP","Fecha VIP","Referencia VIP","Monto VIP","Acompañante","Tel. acompañante","Etapa","LEGADO forma de pago","Monto LEGADO","Folio contrato","Fecha LEGADO","Referencia LEGADO","RFC","Total cobrado","Vendedor","Comisión","Próximo seguimiento","Registrado","utm_source","utm_campaign","Notas"]].concat(todos.map(l=>[l.folio,l.nombre,l.email,l.tel,HRL.nombreCiudad(l.ciudad),HRL.nombreAcceso(l.acceso),l.vip.tipo?HRL.nombreVip(l.vip.tipo):"",l.vip.forma?HRL.nombreForma(l.vip.forma):"",l.vip.fecha,l.vip.ref,HRL.montoVip(l)||"",l.vip.acomp,l.vip.acompTel,HRL.nombreEtapa(l.etapa),l.legado.forma?HRL.nombreForma(l.legado.forma):"",HRL.montoLegado(l)||"",l.legado.folio,l.legado.fecha,l.legado.ref,l.legado.rfc,HRL.montoLegado(l)+HRL.montoVip(l)||"",l.vendedor,HRL.comision(l)||"",l.proxima,new Date(l.creado).toLocaleString("es-MX"),l.utm?.utm_source,l.utm?.utm_campaign,l.historial.filter(h=>h.tipo!=="sistema").map(h=>h.texto).join(" | ")]));
  const blob=new Blob(["﻿"+filas.map(r=>r.map(c).join(",")).join("\n")],{type:"text/csv;charset=utf-8"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="registros-haz-ruido-live-"+hoyLocal()+".csv";document.body.appendChild(a);a.click();a.remove();
  toast("CSV descargado");
@@ -389,12 +455,12 @@ $("exportar").addEventListener("click",()=>{
 function cargarEjemplos(){
  const dia=864e5,now=Date.now();
  const ej=[
-  ["Mariana Gómez Ruiz","mariana.gomez@ejemplo.com","+52 3312345601","vip_pagado","confirmado","Laura",1.2,"ig_reels",[["whatsapp","Le escribí, confirmó y pagó el VIP por transferencia.","Laura"]]],
+  ["Mariana Gómez Ruiz","mariana.gomez@ejemplo.com","+52 3312345601","vip_pagado","legado","Laura",1.2,"ig_reels",[["whatsapp","Le escribí, confirmó y pagó el VIP por transferencia.","Laura"],["reunion","Al cierre del evento se inscribió a LEGADO a 3 meses.","Laura"]]],
   ["Jorge Ramírez Soto","jorge.rs@ejemplo.com","+52 3319876502","vip_interes","contactado","Laura",0.8,"facebook",[["llamada","Le interesa el VIP, pide que le marquemos el jueves.","Laura"]]],
   ["Lucía Fernández","lucia.f@ejemplo.com","+52 5512340003","general","nuevo","",0.1,"ig_reels",[]],
   ["Ricardo Peña Lara","ricardo.pena@ejemplo.com","+52 3318880004","general","contactado","Diego",2.5,"facebook",[["whatsapp","Mandé info del evento, sin respuesta todavía.","Diego"]]],
   ["Sofía Herrera","sofia.herrera@ejemplo.com","+57 3001234505","vip_interes","nuevo","",0.3,"tiktok",[]],
-  ["Daniel Ortiz Vega","daniel.ov@ejemplo.com","+52 3317770006","general","confirmado","Diego",3.1,"google",[["nota","Emprende en repostería, quiere vender cursos.","Diego"]]],
+  ["Daniel Ortiz Vega","daniel.ov@ejemplo.com","+52 3317770006","vip_pagado","legado","Diego",3.1,"google",[["nota","Emprende en repostería, quiere vender cursos. Pagó pase doble y entró a LEGADO.","Diego"]]],
   ["Ana Paula Castro","anapaula.c@ejemplo.com","+1 2135550107","general","perdido","Laura",5,"facebook",[["llamada","No podrá viajar a Guadalajara en esas fechas.","Laura"]]],
   ["Fernando Ibarra","fer.ibarra@ejemplo.com","+52 3315550008","general","nuevo","",0.05,"ig_reels",[]]
  ];
@@ -404,7 +470,10 @@ function cargarEjemplos(){
   const hist=[{t:creado,tipo:"sistema",texto:"Se registró desde la landing"}];
   if(e[3]!=="general")hist.push({t:new Date(now-e[6]*dia+60000).toISOString(),tipo:"sistema",texto:"Pidió mejorar a VIP desde la landing"});
   e[8].forEach((h,j)=>hist.push({t:new Date(now-e[6]*dia/2+j*60000).toISOString(),tipo:h[0],texto:h[1],autor:h[2]}));
-  lista.push({id:"ej"+i+now.toString(36),folio:"HRL-"+String(i+1).padStart(4,"0"),nombre:e[0],email:e[1],tel:e[2],acceso:e[3],etapa:e[4],vendedor:e[5],proxima:i===1?hoyLocal():"",utm:{utm_source:e[7],utm_campaign:"live_gdl"},ejemplo:true,creado,actualizado:creado,historial:hist});
+  const ciudad=i%3===2?"qro":"gdl",dd=new Date(now-e[6]*dia/2).toISOString().slice(0,10);
+  const vip=e[3]==="vip_pagado"?{tipo:i===5?"doble":"individual",forma:"transferencia",fecha:dd,ref:"SPEI 48213"+i,acomp:i===5?"Carla Ortiz":"",acompTel:i===5?"+52 3317770099":""}:{tipo:e[3]==="vip_interes"?"individual":""};
+  const legado=e[4]==="legado"?{forma:i===0?"msi3":"transferencia",folio:"LEG-"+String(i+1).padStart(4,"0"),fecha:dd,ref:i===0?"Tarjeta 4821":"SPEI 77310",rfc:""}:{};
+  lista.push({id:"ej"+i+now.toString(36),folio:"HRL-"+String(i+1).padStart(4,"0"),nombre:e[0],email:e[1],tel:e[2],ciudad,acceso:e[3],vip,legado,etapa:e[4],vendedor:e[5],proxima:i===1?hoyLocal():"",utm:{utm_source:e[7],utm_campaign:"live_"+ciudad},ejemplo:true,creado,actualizado:creado,historial:hist});
  });
  HRL.reemplazarTodo(lista.sort((a,b)=>b.creado.localeCompare(a.creado)));
  toast("Registros de ejemplo cargados");pintarLista();

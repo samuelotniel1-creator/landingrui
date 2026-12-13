@@ -43,7 +43,9 @@ h2{font:700 12px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:upperc
 .card span{display:block;font-size:11.5px;color:var(--gris);line-height:1.3;margin-top:2px}
 .pagos{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 .pago{border:1.6px solid var(--linea);border-radius:10px;padding:9px 10px;background:#fffaf0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:start}
-.pago i{width:18px;height:18px;border:2px solid var(--vino);border-radius:5px;background:#fff;margin-top:1px}
+.pago i{width:18px;height:18px;border:2px solid var(--vino);border-radius:5px;background:#fff;margin-top:1px;display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--vino);font-size:14px;line-height:1}
+.pago.si{border-color:var(--vino);box-shadow:inset 0 0 0 1px var(--vino)}
+.c b{display:block;font-size:15px;color:var(--tinta);font-weight:600;margin-top:1px}
 .pago b{font-size:12.5px;line-height:1.2}
 .pago .m{font-family:"Playfair Display",serif;font-size:18px;color:var(--vino);grid-column:2;line-height:1.1}
 .pago span{font-size:11px;color:var(--gris);grid-column:2;line-height:1.25}
@@ -104,21 +106,21 @@ ol.t li b{color:var(--vino)}
 
   <h2>Forma de pago (marca una)</h2>
   <div class="pagos">
-    <div class="pago"><i></i><b>Transferencia</b><div class="m">$8,997</div><span>SPEI. Se manda el comprobante por WhatsApp.</span></div>
-    <div class="pago"><i></i><b>Tarjeta, un pago</b><div class="m">$8,997</div><span>Contado o débito.</span></div>
-    <div class="pago"><i></i><b>3 meses sin intereses</b><div class="m">$10,437</div><span>Tarjeta de crédito. 3 pagos de $3,479.</span></div>
-    <div class="pago"><i></i><b>6 meses sin intereses</b><div class="m">$10,437</div><span>Tarjeta de crédito. 6 pagos de $1,739.50.</span></div>
+    <div class="pago" data-forma="transferencia"><i></i><b>Transferencia</b><div class="m">$8,997</div><span>SPEI. Se manda el comprobante por WhatsApp.</span></div>
+    <div class="pago" data-forma="tarjeta"><i></i><b>Tarjeta, un pago</b><div class="m">$8,997</div><span>Contado o débito.</span></div>
+    <div class="pago" data-forma="msi3"><i></i><b>3 meses sin intereses</b><div class="m">$10,437</div><span>Tarjeta de crédito. 3 pagos de $3,479.</span></div>
+    <div class="pago" data-forma="msi6"><i></i><b>6 meses sin intereses</b><div class="m">$10,437</div><span>Tarjeta de crédito. 6 pagos de $1,739.50.</span></div>
   </div>
 
-  <div class="total"><span>Total cobrado (IVA incluido)</span><b>&nbsp;</b></div>
+  <div class="total"><span>Total cobrado (IVA incluido)</span><b id="total">&nbsp;</b></div>
 
   <div class="datos">
     <h2>Datos y firma de la persona</h2>
     <div class="grid">
       <div>
-        <div class="c">Nombre completo</div>
-        <div class="c">Correo electrónico</div>
-        <div class="c">Teléfono / WhatsApp</div>
+        <div class="c" data-k="nombre">Nombre completo</div>
+        <div class="c" data-k="email">Correo electrónico</div>
+        <div class="c" data-k="tel">Teléfono / WhatsApp</div>
       </div>
       <div class="rubrica">Firma</div>
     </div>
@@ -152,5 +154,15 @@ ol.t li b{color:var(--vino)}
   <div class="nota">Texto de prueba. Falta definir quién vende (nombre y RFC), el correo de contacto y la cuenta de transferencia.</div>
 </section>
 
+<script>
+/* Si se abre desde el panel (botón "Llenar contrato"), llena los datos de la persona */
+{
+ const q=new URLSearchParams(location.search),txt=(el,v)=>{const b=document.createElement("b");b.textContent=v;el.appendChild(b)};
+ if(q.get("folio"))document.querySelectorAll(".folio b").forEach(b=>b.textContent=q.get("folio"));
+ ["nombre","email","tel"].forEach(k=>{const v=q.get(k);if(v)document.querySelectorAll('.c[data-k="'+k+'"]').forEach(el=>txt(el,v))});
+ const f=q.get("forma");if(f){const p=document.querySelector('.pago[data-forma="'+f+'"]');if(p){p.classList.add("si");p.querySelector("i").textContent="✓"}}
+ const t=+q.get("total");if(t)document.getElementById("total").textContent="$"+t.toLocaleString("es-MX");
+}
+</script>
 </body>
 </html>
