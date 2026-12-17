@@ -3,7 +3,29 @@
    así el panel puede registrar su llegada aunque se haya registrado en otro
    dispositivo. Necesita lib/qrcode.js para dibujar el código. */
 (function () {
-  const PRE = "HRL1.";
+  const PRE = "HRL1.";   /* formato anterior (base64) */
+  const PRE2 = "HRL2";   /* actual: solo mayúsculas y números, para lectores que escriben como teclado */
+  const AB = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  const b32e = (s) => {
+    let bits = 0, val = 0, out = "";
+    new TextEncoder().encode(s).forEach((x) => {
+      val = (val << 8) | x; bits += 8;
+      while (bits >= 5) { out += AB[(val >>> (bits - 5)) & 31]; bits -= 5; }
+    });
+    if (bits > 0) out += AB[(val << (5 - bits)) & 31];
+    return out;
+  };
+  const b32d = (s) => {
+    let bits = 0, val = 0;
+    const out = [];
+    for (const ch of s) {
+      const i = AB.indexOf(ch);
+      if (i < 0) throw new Error("carácter inválido");
+      val = (val << 5) | i; bits += 5;
+      if (bits >= 8) { out.push((val >>> (bits - 8)) & 255); bits -= 8; }
+    }
+    return new TextDecoder().decode(new Uint8Array(out));
+  };
 
   const b64e = (s) => {
     let t = "";
@@ -20,14 +42,19 @@
   const clave = (l) => "PG-" + String(l.id || "").slice(-6).toUpperCase();
 
   const codigo = (l) =>
-    PRE + b64e(JSON.stringify({ i: l.id, n: l.nombre, e: l.email, t: l.tel, c: l.ciudad || "" }));
+    PRE2 + b32e(JSON.stringify({ i: l.id, n: l.nombre, e: l.email, t: l.tel, c: l.ciudad || "" }));
 
   const leer = (txt) => {
     try {
       txt = String(txt || "").trim();
-      const k = txt.indexOf(PRE);
-      if (k < 0) return null;
-      const o = JSON.parse(b64d(txt.slice(k + PRE.length)));
+      let o;
+      const up = txt.toUpperCase().replace(/\s+/g, ""), k2 = up.indexOf(PRE2);
+      if (k2 >= 0) o = JSON.parse(b32d(up.slice(k2 + PRE2.length)));
+      else {
+        const k = txt.indexOf(PRE);
+        if (k < 0) return null;
+        o = JSON.parse(b64d(txt.slice(k + PRE.length)));
+      }
       if (!o || !o.i || !o.n) return null;
       return { id: String(o.i), nombre: String(o.n), email: String(o.e || ""), tel: String(o.t || ""), ciudad: String(o.c || "") };
     } catch (e) {
@@ -127,7 +154,7 @@
 
     /* QR */
     const qr = window.qrcode(0, "M");
-    qr.addData(codigo(l));
+    qr.addData(codigo(l), "Alphanumeric");
     qr.make();
     const n = qr.getModuleCount(), caja = 600, pad = 44, cel = Math.floor((caja - 2 * pad) / n), lado = cel * n;
     const qx = (W - caja) / 2, qy = 830;

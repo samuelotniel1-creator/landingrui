@@ -315,7 +315,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
     <div><label for="sCiudad">Evento de hoy</label><select id="sCiudad"></select></div>
     <div class="cam" id="sCam"><video id="sVideo" playsinline muted></video><div class="mira" id="sMira" hidden></div><p id="sMsg">Toca «Encender cámara» y apunta al código QR del pasaporte.</p></div>
     <div class="sfila"><button class="b p" type="button" id="sCamara">Encender cámara</button><label class="b" for="sFoto" style="cursor:pointer;color:inherit;font-size:14px">Leer de una foto</label><input id="sFoto" type="file" accept="image/*" capture="environment" hidden></div>
-    <div class="res" id="sRes" role="status" aria-live="assertive"><b>Listo para escanear</b><span>Cada pasaporte se marca una sola vez.</span></div>
+    <div class="res" id="sRes" role="status" aria-live="assertive"><b>Listo para escanear</b><span>Con la cámara o con un lector de códigos 2D conectado: con el lector solo escanea, no hace falta encender la cámara.</span></div>
     <div class="cont" id="sCont"></div>
     <div class="manual"><label for="sBuscar">¿No trae su pasaporte? Búscalo</label><input id="sBuscar" type="search" placeholder="Nombre, correo, teléfono o PG-…" autocomplete="off"><ul id="sLista"></ul></div>
   </div>
@@ -593,6 +593,17 @@ $("sLista").addEventListener("click",e=>{const b=e.target.closest("[data-entra]"
 $("escanear").addEventListener("click",()=>{contarEntradas();$("dlgScan").showModal()});
 $("sCerrar").addEventListener("click",()=>$("dlgScan").close());
 $("dlgScan").addEventListener("close",apagar);
+/* lector de códigos 2D conectado por USB o Bluetooth: escribe el código como teclado y termina con Enter */
+let lect="",tLect=0;
+document.addEventListener("keydown",e=>{
+ if(!$("dlgScan").open||e.target===$("sBuscar"))return;
+ const t=performance.now();if(t-tLect>400)lect="";tLect=t;
+ if(e.key==="Enter"){if(/^HRL/i.test(lect)){e.preventDefault();e.stopPropagation();if(SCAN.stream)apagar(true);leido(lect)}lect="";return}
+ if(e.key.length===1){lect+=e.key;if(/^HRL/i.test(lect)){e.preventDefault();e.stopPropagation()}}
+},true);
+$("sBuscar").addEventListener("keydown",e=>{const v=$("sBuscar").value.trim();if(e.key==="Enter"&&/^HRL/i.test(v)){e.preventDefault();$("sBuscar").value="";$("sLista").innerHTML="";leido(v)}});
+$("sCiudad").addEventListener("change",()=>$("sCiudad").blur());
+
 
 /* rutas */
 function ruta(){
