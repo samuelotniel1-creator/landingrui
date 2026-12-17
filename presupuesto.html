@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Presupuesto de arranque · HAZ RUI-DO LIVE</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: hoja de cotización clara para decidir qué comprar antes del primer evento
+   IDEA la cotización de imprenta: renglones con cantidad, precio y total, sellada con el gran total
+   PICTURE barra ancha con el reparto del dinero por categoría, bajo el gran total
+   COLOUR fondo crema claro, tinta casi negra, burdeos de la marca dominante, dorado de apoyo
+   TYPE Playfair Display para cifras y títulos, DM Sans para el texto
+   LAYOUT laptop: título y total arriba, barra a todo lo ancho, tabla por categorías; teléfono: todo apilado
+   PRINT presupuesto oficial en hoja carta: encabezado con folio y fecha, solo lo que se compra, firmas */
+:root{--bg:#fbf6ee;--panel:#fff;--ink:#22100f;--gris:#6d5a55;--linea:#e6d9c4;--vino:#4A0E18;--vino2:#2b070e;--oro:#b38a2e;--oro2:#C9A24B;--tinte:#f6ecdc;--mag:#C2185B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;letter-spacing:-.02em;margin:0;color:var(--vino)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--oro2);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--vino2);color:#f3e7d3;padding:10px max(3vw,16px)}
+.top .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.logo{font-family:"Caveat Brush",cursive;font-size:26px;text-decoration:none;line-height:1;white-space:nowrap}
+.logo b{color:#e2334a;font-weight:400}
+.logo small{font:700 13px "DM Sans",sans-serif;color:var(--oro2);margin-left:6px}
+.top .sp{flex:1}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--linea);background:var(--panel);color:var(--ink);font:700 14px "DM Sans",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.b:hover{border-color:var(--vino)}
+.b.dark{background:transparent;color:#f3e7d3;border-color:#ffffff33}
+.b.p{background:var(--mag);border-color:var(--mag);color:#fff}
+.b.p:hover{background:#a3124b}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 40px;align-items:end}
+h1{font-size:clamp(32px,4.4vw,48px)}
+.lede{margin:10px 0 0;color:var(--gris);max-width:60ch}
+.gran{text-align:right}
+.gran span{display:block;color:var(--gris);font-size:14px}
+.gran b{display:block;font:800 clamp(40px,6vw,64px)/1 "Playfair Display",serif;color:var(--vino);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gran small{color:var(--gris);font-size:14px}
+.reparto{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:26px 0 10px;background:var(--tinte)}
+.reparto i{display:block;height:100%;transition:width .3s}
+.ley{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--gris);list-style:none;margin:0;padding:0}
+.ley li{display:flex;align-items:center;gap:7px}
+.ley i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.ley b{color:var(--ink);font-weight:700}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:22px}
+.cif{background:var(--panel);border:1px solid var(--linea);border-radius:12px;padding:14px 16px}
+.cif b{display:block;font:700 26px/1.1 "Playfair Display",serif;color:var(--vino);font-variant-numeric:tabular-nums}
+.cif span{font-size:14px;color:var(--gris)}
+.cat{margin-top:30px}
+.cat h2{font-size:24px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--vino)}
+.cat h2 span{font:700 20px "DM Sans",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cat p.nota{margin:8px 0 0;color:var(--gris);font-size:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:13px;color:var(--gris);text-align:left;font-weight:700;padding:10px 8px;border-bottom:1px solid var(--linea)}
+td{padding:9px 8px;border-bottom:1px solid var(--linea);vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.con b{display:block;font-weight:700}
+td.con small{display:block;color:var(--gris);font-size:13.5px;line-height:1.35}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--tinte);color:var(--gris);white-space:nowrap}
+.tag.pub{background:#b38a2e38;color:var(--ink)}
+.tag.eq{background:#c2185b1f;color:#8a1243}
+input,select{font:16px "DM Sans",sans-serif;color:var(--ink)}
+input[type=number]{width:6.2em;min-height:40px;border:1px solid var(--linea);border-radius:8px;background:var(--panel);text-align:right;padding:0 8px}
+input[type=number].p{width:7.4em}
+input[type=text]{width:100%;min-height:40px;border:1px solid var(--linea);border-radius:8px;background:var(--panel);padding:0 10px}
+input[type=text].d{min-height:34px;margin-top:4px;font-size:14px;color:var(--gris)}
+select{min-height:40px;border:1px solid var(--linea);border-radius:8px;background:var(--panel);padding:0 8px}
+input:focus,select:focus{outline:none;border-color:var(--vino);box-shadow:0 0 0 3px #C9A24B66}
+.tot{font-weight:700}
+.quita{min-height:40px;min-width:40px;border:1px solid var(--linea);border-radius:8px;background:var(--panel);color:#a3124b;font:700 20px/1 "DM Sans",sans-serif;cursor:pointer}
+.quita:hover{border-color:#a3124b}
+.vacio{color:var(--gris);font-size:15px;padding:14px 0 0;margin:0}
+.add{margin-top:12px}
+.resumen{margin-top:36px;background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:20px 22px}
+.resumen h2{font-size:24px;margin-bottom:10px}
+.resumen tr.fin td{border-bottom:0;border-top:2px solid var(--vino);font-weight:800;color:var(--vino);font-size:18px}
+.acc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.firmantes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.firmantes label{display:block;font-size:13px;font-weight:700;color:var(--gris);margin-bottom:4px}
+.pie{color:var(--gris);font-size:14px;margin-top:22px}
+.solo-print{display:none}
+tr.cero,.cat.vacia{display:none!important}
+body.ver tr.cz td{opacity:.5}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.gran{text-align:left}.top .sp{display:none}}
+@media(max-width:640px){.firmantes{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--linea)}.stack td{border:0;padding:0;display:flex;justify-content:space-between;align-items:center;gap:8px}.stack td.con{grid-column:1/-1;display:block}.stack td.tipo{grid-column:1/-1}.stack td::before{content:attr(data-l);font-size:13px;color:var(--gris)}.stack td.con::before,.stack td.x::before{content:none}.stack td.x:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.reparto i{transition:none}}
+
+/* ---------- presupuesto oficial (PDF) ---------- */
+@page{size:letter;margin:14mm 13mm 16mm}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;font-size:11pt}
+ .top,.acc,.lede,.cifras,.no-print,.quita,.add,.vacio,tr.cz,.cat.vacia,.cat.sinNada,body.ver tr.cz{display:none!important}
+ .solo-print{display:block}
+ .band{padding:0}
+ .band:first-of-type{background:#fff!important}
+ .oficial{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:3px solid var(--vino);padding-bottom:10px;margin-bottom:14px}
+ .oficial .marca{font-family:"Caveat Brush",cursive;font-size:30px;line-height:1;color:var(--vino)}
+ .oficial .marca b{color:#e2334a;font-weight:400}
+ .oficial .marca small{display:block;font:700 10pt "DM Sans",sans-serif;color:var(--oro);margin-top:4px}
+ .oficial dl{margin:0;display:grid;grid-template-columns:auto auto;gap:2px 12px;font-size:10pt;text-align:right}
+ .oficial dt{color:var(--gris)}
+ .oficial dd{margin:0;font-weight:700}
+ h1{font-size:24pt}
+ .gran b{font-size:28pt}
+ .reparto{height:14px;margin:12px 0 6px}
+ .ley{font-size:9pt}
+ .cat{margin-top:16px;break-inside:auto}
+ .cat h2{font-size:15pt;break-after:avoid}
+ .cat p.nota{font-size:9pt}
+ table{font-size:9.5pt}
+ th,td{padding:5px 6px}
+ tr{break-inside:avoid}
+ td.con small{font-size:8.5pt}
+ .tag{font-size:8pt;padding:1px 6px}
+ input,select{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:0!important;font-size:inherit!important;appearance:none;-webkit-appearance:none;color:var(--ink)}
+ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+ input[type=number]{-moz-appearance:textfield;width:5em}
+ input[type=text]{font-weight:700}
+ input[type=text].d{font-weight:400;font-size:8.5pt!important;color:var(--gris)}
+ .resumen{break-inside:avoid;border:0;padding:0;margin-top:20px}
+ .resumen h2{font-size:15pt}
+ .resumen tr.fin td{font-size:12pt}
+ .firmas{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:46px;break-inside:avoid}
+ .firmas div{border-top:1px solid var(--ink);padding-top:6px;font-size:10pt;text-align:center}
+ .firmas b{display:block}
+ .firmas span{color:var(--gris);font-size:9pt}
+ .firmantes{display:none}
+ .pie{font-size:8.5pt}
+ .scroll{overflow:visible}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="logo" href="crm">Haz <b>Rui-do</b><small>LIVE · Presupuesto</small></a>
+    <span class="sp"></span>
+    <a class="b dark" href="crm">Panel de registros</a>
+    <a class="b dark" href="viabilidad">Viabilidad</a>
+    <button class="b p" type="button" id="pdf">Descargar PDF oficial</button>
+  </div>
+</header>
+
+<main>
+  <section class="band" style="background:var(--tinte)">
+    <div class="wrap">
+      <div class="oficial solo-print">
+        <div class="marca">Haz <b>Rui-do</b> LIVE<small>Presupuesto oficial de arranque</small></div>
+        <dl><dt>Folio</dt><dd id="oFolio"></dd><dt>Fecha</dt><dd id="oFecha"></dd><dt>Eventos</dt><dd>Guadalajara, Querétaro y Puebla</dd></dl>
+      </div>
+      <div class="head">
+        <div>
+          <h1>Presupuesto de arranque</h1>
+          <p class="lede">Lo que hay que comprar antes del primer HAZ RUI-DO LIVE para cobrar, recibir a la gente, señalizar y vender LEGADO en Guadalajara, Querétaro y Puebla. Cambia cualquier cantidad o precio y todo se recalcula; lo que pongas en 0 se quita de la lista. Lo que se nos haya pasado va en «Otros».</p>
+        </div>
+        <div class="gran"><span>Total de arranque, IVA incluido</span><b id="gran">$0</b><small id="granSub"></small></div>
+      </div>
+      <div class="reparto" id="reparto" role="img" aria-label="Reparto del presupuesto por categoría"></div>
+      <ul class="ley" id="ley"></ul>
+      <div class="cifras" id="cifras"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div id="cats"></div>
+
+      <div class="resumen">
+        <h2>Cuánto dinero hace falta antes de cobrar</h2>
+        <div class="scroll"><table id="tRes"></table></div>
+        <p class="nota" style="color:var(--gris);font-size:14px;margin:10px 0 0">Los costos de los eventos vienen de la página de viabilidad: salón, audio, anuncios, traslados, hospedaje y comidas del equipo. La escenografía y los impresos se compran una sola vez y ya están en esta página, así que los eventos se cuentan sin esa partida para no pagarla dos veces.</p>
+        <div class="firmantes no-print">
+          <div><label for="fPrep">Preparó (sale en el PDF)</label><input type="text" id="fPrep" placeholder="Nombre y puesto"></div>
+          <div><label for="fAut">Autoriza (sale en el PDF)</label><input type="text" id="fAut" placeholder="Nombre y puesto"></div>
+        </div>
+        <div class="acc"><button class="b p" type="button" id="pdf2">Descargar PDF oficial</button><button class="b" type="button" id="ver" aria-pressed="false" hidden></button><button class="b" type="button" id="reset">Volver a los precios iniciales</button><span id="estado" role="status" style="color:var(--gris);font-size:14px"></span></div>
+        <div class="firmas solo-print"><div><b id="oPrep">&nbsp;</b><span>Preparó</span></div><div><b id="oAut">&nbsp;</b><span>Autoriza</span></div></div>
+      </div>
+
+      <p class="pie">Precios estimados en pesos, con IVA, a diciembre de 2026. “Precio publicado” es lo que muestra la página de quien lo vende; “cotizar” es una estimación nuestra que hay que confirmar con dos o tres proveedores; “agregado por el equipo” es lo que se sumó en «Otros». Las promociones cambian seguido.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+const CATS=[
+ {id:"cobro",nom:"Cobro y entrada",col:"#4A0E18",nota:"La Point Smart 2 trae pantalla, imprime ticket y un año de internet incluido; la Point Air se conecta al celular y sirve de respaldo. Los lectores 2D leen el QR del Pasaporte General en la pantalla del celular y marcan la asistencia en el CRM.",items:[
+  ["Terminal Point Smart 2","Para cobrar LEGADO y VIP con tarjeta; una por mesa de venta.",2,549,"pub","una"],
+  ["Terminal Point Air","Respaldo si una terminal falla o hay fila.",1,199,"pub","una"],
+  ["Batería portátil 20,000 mAh","Para terminales y celulares durante el evento.",2,450,"cot","una"],
+  ["Extensión y multicontacto","Para la mesa de venta y la de registro.",2,280,"cot","una"],
+  ["Lector 2D Vorago, Bluetooth y USB","Uno por fila de entrada; lee el QR del pasaporte en el celular. $1,379 más envío.",2,1430,"pub","una"]]},
+ {id:"venta",nom:"Material de venta de LEGADO",col:"#C2185B",nota:"Se calculan 45 contratos por evento: los 34, 25 y 28 miembros esperados en Guadalajara, Querétaro y Puebla, más margen.",items:[
+  ["Contrato LEGADO","Hoja carta a color, frente y reverso.",135,7,"cot","evento"],
+  ["Tabla con clip","Para firmar de pie o en las mesas.",8,55,"cot","una"],
+  ["Caja archivo","Para guardar los contratos firmados de cada evento.",3,120,"cot","una"]]},
+ {id:"senal",nom:"Carteles y señalización",col:"#C9A24B",nota:"Todo se reutiliza en los tres eventos y después en MIL VOCES.",items:[
+  ["Roll-up 85 × 200 cm con estructura","Uno en la entrada y otro en la mesa de LEGADO.",2,1300,"pub","una"],
+  ["Lona de fondo para la foto, 3 × 2 m","Para la foto de los VIP con Rui.",1,1500,"cot","una"],
+  ["Estructura para la lona de fondo","Tipo araña, plegable, con maleta.",1,1600,"cot","una"],
+  ["Lona para mesa de registro, 1.5 × 0.6 m","Con el logo y “Registro”.",2,350,"cot","una"],
+  ["Carteles tamaño tabloide","Flechas, horarios, “Sesión VIP” y baños.",20,35,"cot","una"],
+  ["Mantel negro para mesa","Para registro y venta.",2,320,"cot","una"]]},
+ {id:"papel",nom:"Papelería",col:"#7d5a0c",nota:"Lo básico para las mesas de registro y de venta.",items:[
+  ["Kit de mesa","Engrapadora, clips, cinta, plumones, ligas, tijeras y bolígrafos para firmar contratos.",2,350,"cot","una"],
+  ["Hojas blancas y tóner de respaldo","Por si hay que reimprimir contratos.",1,600,"cot","una"]]},
+ {id:"vip",nom:"Material VIP",col:"#9a8580",nota:"Se calculan unos 38 libros: 29 compras VIP esperadas en los tres eventos, con 3 de cada 10 en pase doble. El costo de $300 por VIP es el mismo de la página de viabilidad.",items:[
+  ["Libro Haz que suceda y extras","Libro, bolsa y detalle para cada persona VIP.",38,300,"cot","evento"]]},
+ {id:"ia",nom:"IA y base de datos",col:"#e8c97f",nota:"Claude Pro para preparar textos, anuncios, guiones, correos y páginas: 20 dólares al mes, unos $399 con IVA; si el límite se queda corto, el plan Max cuesta desde 100 dólares. Supabase guarda los registros de la landing y el CRM en un solo lugar para todo el equipo: el plan Pro cuesta 25 dólares al mes, unos $495 con IVA; el gratis pausa el proyecto tras una semana sin uso. Se calculan 6 meses: la preparación y los tres eventos.",items:[
+  ["Claude Pro","Suscripción mensual, una cuenta para el equipo.",6,399,"pub","mes"],
+  ["Supabase Pro (base de datos)","Registros, pasaportes y asistencia en línea para todo el equipo.",6,495,"pub","mes"]]},
+ {id:"equipo",nom:"Equipo",col:"#3a2420",nota:"Para que el equipo de 8 se identifique en el salón.",items:[
+  ["Playera con logo","Dos colores: equipo de registro y equipo de venta.",8,260,"cot","una"],
+  ["Gafete con porta gafete","Nombre y puesto de cada persona del equipo.",8,45,"cot","una"]]},
+ {id:"otros",nom:"Otros",col:"#e2334a",nota:"Lo que se nos haya pasado. Escribe el concepto, la cantidad y el precio con IVA; se suma al total y sale en el PDF.",otros:true,items:[]}
+];
+const IMPREV=8,EVENTOS=[["Guadalajara",135000],["Querétaro",151200],["Puebla",162000]];
+const TIPOS=[["una","Una vez, sirve para los tres"],["evento","Para los tres eventos"],["mes","Cada mes"]];
+const OTROS=CATS.length-1;
+const DEF=JSON.stringify(CATS.map(c=>c.items.map(i=>[i[2],i[3]])));
+const $=id=>document.getElementById(id);
+const m=n=>"$"+Math.round(n).toLocaleString("es-MX");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="presu_v3",KEY_O="presu_otros_v1",KEY_F="presu_firmas_v1";
+try{const g=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(g))g.forEach((c,i)=>{if(i<OTROS&&Array.isArray(c))c.forEach((v,j)=>{const it=CATS[i].items[j];if(it&&Array.isArray(v)){it[2]=+v[0]||0;it[3]=+v[1]||0}})})}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(KEY_O));if(Array.isArray(o))CATS[OTROS].items=o.filter(x=>Array.isArray(x)).map(x=>[String(x[0]||""),String(x[1]||""),+x[2]||0,+x[3]||0,"eq",TIPOS.some(t=>t[0]===x[5])?x[5]:"una"])}catch(e){}
+try{const f=JSON.parse(localStorage.getItem(KEY_F))||{};$("fPrep").value=f.prep||"";$("fAut").value=f.aut||""}catch(e){}
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(CATS.slice(0,OTROS).map(c=>c.items.map(i=>[i[2],i[3]]))));localStorage.setItem(KEY_O,JSON.stringify(CATS[OTROS].items))}catch(e){}};
+
+const etiqueta=it=>it[4]==="pub"?'<span class="tag pub">Precio publicado</span>':it[4]==="eq"?'<span class="tag eq">Agregado por el equipo</span>':'<span class="tag">Cotizar</span>';
+function fila(c,ci,it,ii){
+ const num=`<td class="n" data-l="Cantidad"><input type="number" min="0" step="1" id="q-${ci}-${ii}" value="${it[2]}" aria-label="Cantidad de ${esc(it[0]||"concepto nuevo")}"></td><td class="n" data-l="Precio unitario"><input class="p" type="number" min="0" step="0.5" id="p-${ci}-${ii}" value="${it[3]}" aria-label="Precio de ${esc(it[0]||"concepto nuevo")}"></td><td class="n tot" data-l="Total" id="t-${ci}-${ii}"></td>`;
+ if(!c.otros)return`<tr id="r-${ci}-${ii}"><td class="con"><b>${esc(it[0])}</b><small>${esc(it[1])}</small></td>${num}<td data-l="Precio">${etiqueta(it)}</td><td class="tipo" data-l="Se compra"><span class="tag">${esc(TIPOS.find(t=>t[0]===it[5])[1])}</span></td><td class="x"></td></tr>`;
+ return`<tr id="r-${ci}-${ii}"><td class="con"><input type="text" id="n-${ii}" value="${esc(it[0])}" placeholder="Concepto" aria-label="Concepto"><input type="text" class="d" id="d-${ii}" value="${esc(it[1])}" placeholder="Para qué sirve (opcional)" aria-label="Descripción"></td>${num}<td data-l="Precio">${etiqueta(it)}</td><td class="tipo" data-l="Se compra"><select id="s-${ii}" aria-label="Cuándo se compra">${TIPOS.map(t=>`<option value="${t[0]}"${t[0]===it[5]?" selected":""}>${t[1]}</option>`).join("")}</select></td><td class="x" data-l=""><button class="quita no-print" type="button" data-quita="${ii}" aria-label="Quitar ${esc(it[0]||"este concepto")}">×</button></td></tr>`;
+}
+function render(){
+ $("cats").innerHTML=CATS.map((c,ci)=>`<section class="cat" id="c-${c.id}"><h2>${esc(c.nom)}<span id="st-${ci}"></span></h2><p class="nota">${esc(c.nota)}</p><div class="scroll"><table class="stack"><thead><tr><th>Concepto</th><th class="n">Cantidad</th><th class="n">Precio unitario</th><th class="n">Total</th><th>Precio</th><th>Se compra</th><th></th></tr></thead><tbody>${c.items.map((it,ii)=>fila(c,ci,it,ii)).join("")}</tbody></table></div>${c.otros?`${c.items.length?"":'<p class="vacio">Todavía no hay nada aquí.</p>'}<button class="b add no-print" type="button" id="agregar">+ Agregar concepto</button>`:""}</section>`).join("");
+ pintar();quitar();
+}
+let ver=false;
+function quitar(){
+ let n=0;
+ CATS.forEach((c,ci)=>{let vivos=0;c.items.forEach((it,ii)=>{const z=it[2]*it[3]===0||!!(c.otros&&!it[0].trim()),r=$("r-"+ci+"-"+ii);if(z&&!c.otros)n++;if(!z)vivos++;r.classList.toggle("cz",z);r.classList.toggle("cero",!!(z&&!ver&&!c.otros))});$("c-"+c.id).classList.toggle("vacia",!!(!vivos&&!ver&&!c.otros));$("c-"+c.id).classList.toggle("sinNada",!vivos)});
+ document.body.classList.toggle("ver",ver);const b=$("ver");b.hidden=!n;b.textContent=ver?"Ocultar lo que quitaste":"Mostrar lo que quitaste ("+n+")";b.setAttribute("aria-pressed",String(ver));
+}
+function pintar(){
+ const sub=CATS.map((c,ci)=>c.items.reduce((a,it,ii)=>{const t=it[2]*it[3];$("t-"+ci+"-"+ii).textContent=m(t);return a+t},0));
+ sub.forEach((v,ci)=>$("st-"+ci).textContent=m(v));
+ const base=sub.reduce((a,b)=>a+b,0),imp=base*IMPREV/100,total=base+imp;
+ $("gran").textContent=m(total);
+ $("granSub").textContent=m(base)+" de compras + "+m(imp)+" de imprevistos ("+IMPREV+"%)";
+ $("reparto").innerHTML=CATS.map((c,ci)=>`<i style="width:${base?sub[ci]/base*100:0}%;background:${c.col}" title="${esc(c.nom)}: ${m(sub[ci])}"></i>`).join("");
+ $("ley").innerHTML=CATS.map((c,ci)=>sub[ci]<=0?"":`<li><i style="background:${c.col}"></i>${esc(c.nom)} <b>${m(sub[ci])}</b></li>`).join("");
+ const una=CATS.reduce((a,c)=>a+c.items.filter(i=>i[5]==="una").reduce((x,i)=>x+i[2]*i[3],0),0);
+ const grande=CATS.map((c,ci)=>[c.nom,sub[ci]]).sort((a,b)=>b[1]-a[1])[0];
+ $("cifras").innerHTML=[[m(una),"se compra una vez y sirve para los tres eventos y para MIL VOCES"],[m(base-una),"se consume en los eventos o se paga cada mes"],[grande[0],"es la categoría más grande: "+m(grande[1])]].map(x=>`<div class="cif"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("");
+ const ev=EVENTOS.reduce((a,e)=>a+e[1],0);
+ $("tRes").innerHTML=`<tbody><tr><td>Presupuesto de arranque, con ${IMPREV}% de imprevistos</td><td class="n">${m(total)}</td></tr>${EVENTOS.map(e=>`<tr><td>Costo del evento de ${e[0]}, sin escenografía ni impresos</td><td class="n">${m(e[1])}</td></tr>`).join("")}<tr class="fin"><td>Inversión total para los tres eventos</td><td class="n">${m(total+ev)}</td></tr></tbody>`;
+}
+const avisar=t=>{$("estado").textContent=t};
+$("cats").addEventListener("input",e=>{
+ const el=e.target,k=el.id.match(/^([qp])-(\d+)-(\d+)$/);
+ if(k){const v=parseFloat(el.value);CATS[+k[2]].items[+k[3]][k[1]==="q"?2:3]=isNaN(v)||v<0?0:v}
+ else{const o=el.id.match(/^([nds])-(\d+)$/);if(!o)return;CATS[OTROS].items[+o[2]][{n:0,d:1,s:5}[o[1]]]=el.value}
+ guardar();pintar();avisar("Cambios guardados en este navegador.");
+});
+$("cats").addEventListener("change",quitar);
+$("cats").addEventListener("click",e=>{
+ if(e.target.id==="agregar"){CATS[OTROS].items.push(["","",1,0,"eq","una"]);guardar();render();const i=CATS[OTROS].items.length-1;$("n-"+i).focus();return}
+ const b=e.target.closest("[data-quita]");if(!b)return;
+ CATS[OTROS].items.splice(+b.dataset.quita,1);guardar();render();avisar("Concepto quitado.");
+});
+$("ver").addEventListener("click",()=>{ver=!ver;quitar()});
+$("reset").addEventListener("click",()=>{
+ const d=JSON.parse(DEF);CATS.forEach((c,ci)=>{if(c.otros)return;c.items.forEach((it,ii)=>{it[2]=d[ci][ii][0];it[3]=d[ci][ii][1]})});
+ try{localStorage.removeItem(KEY)}catch(e){}render();avisar("Precios iniciales de vuelta. Lo de «Otros» se queda.");
+});
+["fPrep","fAut"].forEach(id=>$(id).addEventListener("input",()=>{try{localStorage.setItem(KEY_F,JSON.stringify({prep:$("fPrep").value,aut:$("fAut").value}))}catch(e){}}));
+
+/* PDF oficial: la hoja de impresión arma el documento; el navegador lo guarda como PDF */
+const dos=n=>String(n).padStart(2,"0");
+function preparar(){
+ const d=new Date(),f=d.getFullYear()+dos(d.getMonth()+1)+dos(d.getDate());
+ $("oFolio").textContent="PRE-"+f+"-"+dos(d.getHours())+dos(d.getMinutes());
+ $("oFecha").textContent=d.toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"});
+ $("oPrep").textContent=$("fPrep").value.trim()||" ";$("oAut").textContent=$("fAut").value.trim()||" ";
+ if(ver){ver=false;quitar()}
+ return d.getFullYear()+"-"+dos(d.getMonth()+1)+"-"+dos(d.getDate());
+}
+let tituloAntes=document.title;
+addEventListener("beforeprint",()=>{const f=preparar();tituloAntes=document.title;document.title="Presupuesto oficial HAZ RUI-DO LIVE "+f});
+addEventListener("afterprint",()=>{document.title=tituloAntes});
+const imprimir=()=>{const f=preparar();tituloAntes=document.title;document.title="Presupuesto oficial HAZ RUI-DO LIVE "+f;avisar("En la ventana que se abre, elige «Guardar como PDF».");window.print()};
+$("pdf").addEventListener("click",imprimir);$("pdf2").addEventListener("click",imprimir);
+
+render();
+}
+</script>
+</body>
+</html>
