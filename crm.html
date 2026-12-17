@@ -158,7 +158,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .cam .mira{position:absolute;inset:16% 22%;border:3px solid #e8c97f;border-radius:18px;box-shadow:0 0 0 999px #00000059;pointer-events:none}
 .cam p{position:absolute;color:#f3e7d3;text-align:center;padding:0 24px;margin:0;font-size:14.5px}
 .res{border-radius:14px;padding:14px 16px;min-height:76px;border:2px solid var(--linea);background:#fff}
-.res b{display:block;font:700 22px/1.2 "Playfair Display",serif}
+.res b{display:block;font:700 26px/1.15 "Playfair Display",serif}
 .res span{display:block;font-size:14.5px;color:var(--texto);margin-top:3px}
 .res.ok{border-color:var(--verde);background:var(--verde-s)}.res.ok b{color:var(--verde)}
 .res.ya{border-color:#b7791f;background:#fdf3dc}.res.ya b{color:#8a5a12}
@@ -544,13 +544,12 @@ function entrar(p,autor){
  const l=r.lead,hora=d=>new Date(d).toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
  const vip=l.acceso==="vip_pagado"?`<span class="vipt">VIP pagado${l.vip.tipo==="doble"?" · pase doble":""}: pasa a la sesión con Rui</span>`:l.acceso==="vip_interes"?`<span class="vipt">Pidió VIP, todavía sin pago</span>`:"";
  const otra=l.ciudad&&l.ciudad!==ciudad?" Se registró para "+HRL.nombreCiudad(l.ciudad)+".":"";
- if(r.ya){mostrar("ya","Ya había entrado",l.nombre+" · entró a las "+hora(r.ya.t)+(r.ya.ciudad&&r.ya.ciudad!==ciudad?" en "+HRL.nombreCiudad(r.ya.ciudad):"")+" · No lo marques otra vez."+otra,vip);bip(false)}
- else{mostrar(otra?"ya":"ok",(otra?"Entró, revisa su ciudad: ":"Bienvenido: ")+l.nombre,HRLPase.clave(l)+" · "+(HRL.nombreCiudad(l.ciudad)||"sin ciudad")+(r.nuevo?" · Se agregó al panel ahora.":"")+otra,vip);bip(true)}
+ if(r.ya){mostrar("ya","Pasaporte escaneado",l.nombre+" ya entró a las "+hora(r.ya.t)+(r.ya.ciudad&&r.ya.ciudad!==ciudad?" en "+HRL.nombreCiudad(r.ya.ciudad):""),vip);bip(false)}
+ else{mostrar("ok","Bienvenido, "+l.nombre,HRLPase.clave(l)+" · "+(HRL.nombreCiudad(l.ciudad)||"sin ciudad")+(r.nuevo?" · Se agregó al panel ahora.":"")+otra,vip);bip(true)}
  contarEntradas();if(!abierto)pintarLista();
 }
 function leido(txt){
- const now=Date.now();if(txt===SCAN.ultimo&&now-SCAN.tUlt<4000)return;SCAN.ultimo=txt;SCAN.tUlt=now;
- const p=HRLPase.leer(txt);
+  const p=HRLPase.leer(txt);
  if(!p){mostrar("mal","Este código no es un Pasaporte General","Pide a la persona que abra el pasaporte que descargó al registrarse, o búscala abajo.");bip(false);return}
  entrar(p);
 }
@@ -571,14 +570,14 @@ async function encender(){
  try{
   SCAN.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280}},audio:false});
   const v=$("sVideo");v.srcObject=SCAN.stream;await v.play();
-  $("sMsg").hidden=true;$("sMira").hidden=false;$("sCamara").textContent="Apagar cámara";
+  $("sMsg").hidden=true;$("sMira").hidden=false;$("sCamara").textContent="Apagar cámara";$("sRes").className="res";$("sRes").innerHTML="<b>Escaneando…</b><span>Apunta al código QR del pasaporte.</span>";
   await iniciarDetector();
   let ocupado=false,tPrev=0;
-  const ciclo=async t=>{SCAN.raf=requestAnimationFrame(ciclo);if(ocupado||t-tPrev<180||v.readyState<2)return;tPrev=t;ocupado=true;try{const txt=await detectar(v,v.videoWidth,v.videoHeight);if(txt)leido(txt)}catch(e){}ocupado=false};
+  const ciclo=async t=>{SCAN.raf=requestAnimationFrame(ciclo);if(ocupado||t-tPrev<180||v.readyState<2)return;tPrev=t;ocupado=true;try{const txt=await detectar(v,v.videoWidth,v.videoHeight);if(txt){apagar(true);leido(txt);return}}catch(e){}ocupado=false};
   SCAN.raf=requestAnimationFrame(ciclo);
  }catch(e){SCAN.stream=null;$("sMsg").hidden=false;$("sMsg").textContent="No se pudo abrir la cámara. Revisa el permiso del navegador o usa «Leer de una foto».";}
 }
-function apagar(){cancelAnimationFrame(SCAN.raf);if(SCAN.stream)SCAN.stream.getTracks().forEach(t=>t.stop());SCAN.stream=null;$("sVideo").srcObject=null;$("sMira").hidden=true;$("sMsg").hidden=false;$("sMsg").textContent="Cámara apagada.";$("sCamara").textContent="Encender cámara"}
+function apagar(leyo){cancelAnimationFrame(SCAN.raf);if(SCAN.stream)SCAN.stream.getTracks().forEach(t=>t.stop());SCAN.stream=null;$("sVideo").srcObject=null;$("sMira").hidden=true;$("sMsg").hidden=false;$("sMsg").textContent=leyo===true?"Código leído. Toca «Escanear siguiente» para la próxima persona.":"Cámara apagada.";$("sCamara").textContent=leyo===true?"Escanear siguiente":"Encender cámara"}
 $("sCamara").addEventListener("click",encender);
 $("sFoto").addEventListener("change",async e=>{
  const f=e.target.files[0];e.target.value="";if(!f)return;
