@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2b070e">
+<title>Landings · HAZ RUI-DO LIVE</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+/* Mismo sistema visual que crm.html: lista de espacios a la izquierda, editor a la derecha */
+:root{--bg:#f6efe3;--panel:#fffdf8;--linea:#e6d9c4;--vino:#4A0E18;--vino2:#2b070e;--oro:#C9A24B;--oro-s:#f6e8c9;--mag:#C2185B;--tinta:#22100f;--texto:#3a2420;--gris:#6d5a55;--verde:#1f7a4a;--azul:#2453a6;--rojo:#a3124b;--rojo-s:#fbe6ee}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tinta);font:15px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.01em;line-height:1.1;margin:0;color:var(--vino)}
+p{margin:0}a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.top{background:var(--vino2);color:#f3e7d3;padding:10px max(3vw,16px)}
+.top .in{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.logo{font-family:"Caveat Brush",cursive;font-size:26px;text-decoration:none;line-height:1;white-space:nowrap}
+.logo b{color:#e2334a;font-weight:400}
+.logo small{font:700 13px "DM Sans",sans-serif;color:var(--oro);margin-left:6px}
+.sp{flex:1}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--linea);background:var(--panel);font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.b:hover{border-color:var(--vino)}
+.b.p{background:var(--mag);border-color:var(--mag);color:#fff}.b.p:hover{background:#a3124b}
+.b.d{color:var(--rojo)}
+.b.dark{background:transparent;color:#f3e7d3;border-color:#ffffff33}.b.dark:hover{border-color:var(--oro)}
+main{max-width:1320px;margin:0 auto;padding:24px max(3vw,16px) 60px;display:grid;gap:18px}
+h1{font-size:34px}
+.intro{color:var(--gris);max-width:72ch;margin-top:6px}
+.nota{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--oro-s);border:1px solid #e2cb93;border-radius:14px;padding:12px 16px;font-size:14.5px;color:var(--texto)}
+.nota p{flex:1 1 420px}
+.dos{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:20px}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.esp{width:100%;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:12px 14px;border:1px solid var(--linea);border-radius:14px;background:var(--panel);cursor:pointer}
+.esp:hover{border-color:var(--vino)}
+.esp[aria-current=true]{border-color:var(--vino);box-shadow:inset 0 0 0 1px var(--vino);background:#fff7f0}
+.num{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--vino);color:#f3e7d3;font:700 20px "Playfair Display",serif}
+.libre .num{background:#fff;color:var(--gris);border:1.5px dashed #cdb894}
+.esp b{display:block;font-size:16px}
+.esp small{display:block;color:var(--gris);font-size:13.5px}
+.esp .cta{text-align:right}
+.esp .cta b{font:700 22px/1 "Playfair Display",serif;color:var(--vino);font-variant-numeric:tabular-nums}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;margin-top:3px}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.activa{color:var(--verde)}.st.pausada{color:#7a5b16}.st.lleno{color:var(--azul)}.st.termino{color:var(--rojo)}.st.libre{color:var(--gris)}
+.cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:14px}
+.cab h2{font-size:27px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cif{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 10px;padding:14px 0;border-block:1px solid var(--linea)}
+.cif span{display:block;font-size:13.5px;color:var(--gris)}
+.cif b{font:700 26px/1.1 "Playfair Display",serif;color:var(--vino);font-variant-numeric:tabular-nums}
+.cif small{display:block;color:var(--gris);font-size:13px}
+.fuentes{color:var(--gris);font-size:14px}
+.alerta{background:var(--rojo-s);color:var(--rojo);border-radius:10px;padding:10px 14px;margin-top:14px;font-weight:500}
+form{margin-top:20px}
+form h3,.card>h3,.sub h3{font-size:19px;margin:0 0 12px}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.g>div{grid-column:span 3}.g>.full{grid-column:1/-1}.g>.t{grid-column:span 2}
+label{display:block;font-size:13.5px;font-weight:700;color:var(--vino);margin-bottom:4px}
+label em{font-style:normal;font-weight:400;color:var(--gris)}
+input:not([type=checkbox]),textarea{width:100%;min-height:46px;border:1px solid #d6c5a8;border-radius:10px;background:#fff;padding:0 12px;font-size:16px}
+textarea{display:block;min-height:70px;padding:10px 12px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--vino);outline:none;box-shadow:0 0 0 3px #c9a24b55}
+.mapa{display:flex;flex-wrap:wrap;gap:8px}.mapa input:not([type=checkbox]){flex:1 1 240px;width:auto}
+.ayuda{font-size:13.5px;color:var(--gris);margin-top:5px}
+.sub .ayuda{margin:0 0 10px}
+.err{font-size:13.5px;color:var(--rojo);margin-top:5px;font-weight:500}.err:empty{display:none}
+[aria-invalid=true]{border-color:var(--rojo)!important}
+.sw{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;margin:0;padding:12px 14px;border:1px solid var(--linea);border-radius:12px;background:#fff;cursor:pointer;font-size:15px}
+.sw input{width:22px;height:22px;margin:0;accent-color:var(--vino)}
+.sw small{display:block;font-weight:400;color:var(--gris);font-size:13.5px}
+.guardar{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px -20px 0;padding:12px 20px;background:var(--panel);border-top:1px solid var(--linea);z-index:2}
+.guardar span{flex:1 1 200px;color:var(--gris);font-size:14px}
+.guardar span:empty{flex:0}
+.sub{border-top:1px solid var(--linea);padding-top:18px;margin:0 0 18px}
+.guardar+.sub,form+.sub{margin-top:0}
+.sub:last-child{margin-bottom:0}
+.tabla{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;color:var(--gris);text-align:left;padding:8px 12px;border-bottom:1px solid var(--linea);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #f0e6d6}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td .fila{justify-content:flex-end}
+dialog{border:0;border-radius:16px;padding:22px;width:min(540px,calc(100vw - 24px));background:var(--panel);color:var(--tinta);box-shadow:0 30px 80px -20px #00000080}
+dialog::backdrop{background:#12090b99}
+dialog h2{font-size:24px;margin-bottom:10px}
+dialog .fila{justify-content:flex-end;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);opacity:0;background:var(--vino2);color:#f3e7d3;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;transition:.25s;pointer-events:none;z-index:50;max-width:calc(100vw - 24px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:980px){.dos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.g>div,.g>.t{grid-column:1/-1}.cif{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:16px}.guardar{margin-inline:-16px;padding-inline:16px}.guardar .b{flex:1 0 auto}
+ thead{display:none}tr{display:grid;gap:2px;padding:12px 0;border-bottom:1px solid #f0e6d6}td,td.n{border:0;padding:0;text-align:left}td[data-l]::before{content:attr(data-l) ": ";color:var(--gris)}td .fila{justify-content:flex-start;margin-top:8px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="logo" href="crm">Haz <b>Rui-do</b><small>LIVE · Landings</small></a>
+    <span class="sp"></span>
+    <a class="b dark" href="crm">Panel de registros</a>
+    <a class="b dark" href="/" target="_blank" rel="noopener">Ver landing principal</a>
+  </div>
+</header>
+
+<main>
+  <div>
+    <h1>Landings</h1>
+    <p class="intro">Seis espacios con su propia dirección. Cada uno lleva un evento; cuando pasa, lo terminas y usas el mismo espacio para el siguiente. La landing principal muestra juntas las ciudades que están recibiendo registros.</p>
+  </div>
+
+  <div class="nota">
+    <p><b>Todavía sin base de datos:</b> lo que guardes aquí solo se ve en este navegador. No lances anuncios con datos nuevos hasta conectarla o publicar la configuración.</p>
+    <button class="b" type="button" id="copiarConf">Copiar configuración</button>
+  </div>
+
+  <div class="dos">
+    <nav aria-label="Espacios"><ul class="lista" id="lista"></ul></nav>
+
+    <section class="card" id="editor" aria-labelledby="eTit">
+      <div class="cab"><h2 id="eTit"></h2><span class="st" id="eEst"></span></div>
+      <div class="fila">
+        <a class="b" id="ver" target="_blank" rel="noopener">Ver landing</a>
+        <button class="b" type="button" id="copiar">Copiar enlace</button>
+        <a class="b" id="verReg">Ver registrados</a>
+      </div>
+      <div id="datos">
+        <div class="cif" id="cif"></div>
+        <p class="fuentes" id="fuentes"></p>
+      </div>
+      <p class="alerta" id="alerta" hidden>Este evento ya pasó y la landing dejó de recibir registros. Termínalo para usar el espacio en otro.</p>
+
+      <form id="f" novalidate>
+        <h3>Datos del evento</h3>
+        <div class="g">
+          <div><label for="ciudad">Ciudad</label><input id="ciudad" name="ciudad" list="ciudades" autocomplete="off" maxlength="60" aria-describedby="e-ciudad"><datalist id="ciudades"><option value="Guadalajara"><option value="Querétaro"><option value="Puebla"><option value="Ciudad de México"><option value="Monterrey"><option value="León"></datalist><p class="err" id="e-ciudad"></p></div>
+          <div><label for="lugar">Lugar <em>(hotel, auditorio, salón)</em></label><input id="lugar" name="lugar" autocomplete="off" maxlength="80" placeholder="Por anunciar"></div>
+          <div class="full"><label for="direccion">Dirección <em>(opcional)</em></label><input id="direccion" name="direccion" autocomplete="off" maxlength="160"></div>
+          <div class="full"><label for="mapa">Enlace de Google Maps</label>
+            <div class="mapa"><input id="mapa" name="mapa" inputmode="url" autocomplete="off" placeholder="https://maps.app.goo.gl/…" aria-describedby="a-mapa e-mapa"><button class="b" type="button" id="buscarMapa">Buscar el lugar</button><button class="b" type="button" id="probarMapa">Probar enlace</button></div>
+            <p class="ayuda" id="a-mapa">En Google Maps abre el lugar, toca Compartir y luego Copiar enlace. Con esto aparece el botón «Ver ubicación».</p><p class="err" id="e-mapa"></p></div>
+          <div class="t"><label for="fecha">Fecha</label><input id="fecha" name="fecha" type="date" aria-describedby="e-fecha"><p class="err" id="e-fecha"></p></div>
+          <div class="t"><label for="hora">Hora de inicio</label><input id="hora" name="hora" type="time"></div>
+          <div class="t"><label for="cupo">Cupo <em>(vacío: sin límite)</em></label><input id="cupo" name="cupo" type="number" min="1" max="100000" inputmode="numeric"></div>
+          <div><label class="sw"><input type="checkbox" id="activa" name="activa"><span>Recibir registros<small>Apágalo para pausar esta landing</small></span></label></div>
+          <div><label class="sw"><input type="checkbox" id="vip" name="vip"><span>Ofrecer VIP<small>$1,000 individual, $1,600 doble</small></span></label></div>
+          <div class="full"><label for="mensaje">Mensaje cuando el registro esté cerrado <em>(opcional)</em></label><textarea id="mensaje" name="mensaje" maxlength="240" placeholder="Vacío: se usa un texto según el caso (en pausa, cupo lleno o evento terminado)."></textarea></div>
+        </div>
+        <div class="guardar"><button class="b p" type="submit">Guardar cambios</button><button class="b" type="button" id="descartar" hidden>Descartar</button><span id="estadoF" role="status"></span></div>
+      </form>
+
+      <div class="sub" id="pauta">
+        <h3>Enlaces para anuncios</h3>
+        <p class="ayuda">Usa el enlace de cada red y el panel de registros te dice de qué landing y de qué anuncio llegó cada persona.</p>
+        <div class="fila" id="redes"></div>
+      </div>
+
+      <div class="sub" id="fin">
+        <h3 id="finT"></h3>
+        <p class="ayuda">El evento pasa a «Eventos terminados» con todos sus registrados y este espacio queda libre para otro.</p>
+        <button class="b d" type="button" id="terminar">Terminar evento y liberar espacio</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card"><h3>Eventos terminados</h3><div class="tabla" id="tHist"></div></section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dT"><h2 id="dT"></h2><p id="dP"></p><div class="fila" id="dB"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="datos.js"></script>
+<script src="landings.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),L=HRLLand,f=$("f");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=t=>{const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(()=>el.classList.remove("on"),3200)};
+const copiar=(t,ok)=>navigator.clipboard.writeText(t).then(()=>toast(ok),()=>toast("No se pudo copiar. Revisa el permiso del navegador"));
+const personas=c=>c===1?"1 persona registrada":c+" personas registradas";
+const REDES=[["Facebook","facebook","paid"],["Instagram","instagram","paid"],["TikTok","tiktok","paid"],["Google","google","cpc"],["WhatsApp","whatsapp","mensaje"],["Bio de Instagram","instagram","bio"]];
+const url=n=>location.origin+"/"+n;
+let n=Math.min(L.TOTAL,Math.max(1,parseInt(location.hash.slice(1),10)||1));
+
+/* ventana de confirmación: devuelve el valor del botón elegido, o "" */
+const preguntar=(titulo,texto,botones)=>new Promise(r=>{
+ $("dT").textContent=titulo;$("dP").textContent=texto;
+ $("dB").innerHTML=botones.map(b=>`<button class="b ${b[2]||""}" type="button" value="${b[0]}">${esc(b[1])}</button>`).join("");
+ const d=$("dlg");d.returnValue="";
+ $("dB").onclick=e=>{const b=e.target.closest("button");if(b)d.close(b.value)};
+ d.onclose=()=>r(d.returnValue);d.showModal();
+});
+
+function pintarLista(){
+ $("lista").innerHTML=L.todas().map(e=>{const s=L.estado(e),c=L.registrados(e.id).length;
+  return`<li><button class="esp ${s}" type="button" data-n="${e.n}" aria-current="${e.n===n}"><span class="num">/${e.n}</span><span><b>${esc(e.ciudad||"Sin evento")}</b>${e.ciudad?`<small>${esc([L.fechaCorta(e)||"Sin fecha",e.lugar||"sin lugar"].join(" · "))}</small>`:""}<span class="st ${s}">${L.ESTADOS[s]}</span></span>${e.ciudad?`<span class="cta"><b>${c}</b><small>${e.cupo?"de "+e.cupo:c===1?"registro":"registros"}</small></span>`:""}</button></li>`}).join("");
+ const h=L.historial();
+ $("tHist").innerHTML=h.length?`<table><thead><tr><th>Evento</th><th>Lugar</th><th>Espacio</th><th class="n">Registrados</th><th class="n">Asistieron</th><th class="n">LEGADO</th><th></th></tr></thead><tbody>${h.map(e=>{const r=L.registrados(e.id);return`<tr><td><b>${esc(L.nombre(e))}</b></td><td>${esc(e.lugar||"Sin lugar")}</td><td data-l="Espacio">/${esc(e.n)}</td><td class="n" data-l="Registrados">${r.length}</td><td class="n" data-l="Asistieron">${r.filter(l=>l.asistio).length}</td><td class="n" data-l="LEGADO">${r.filter(l=>l.legado.forma).length}</td><td><div class="fila"><a class="b" href="crm?evento=${encodeURIComponent(e.id)}">Ver registrados</a><button class="b" type="button" data-reabrir="${esc(e.id)}">Reabrir</button></div></td></tr>`}).join("")}</tbody></table>`:'<p class="ayuda">Aquí se guardan los eventos que vas terminando, con sus resultados.</p>';
+}
+function pintarCifras(){
+ const e=L.obtener(n),s=L.estado(e),r=L.registrados(e.id),hoy=r.filter(l=>new Date(l.creado).toDateString()===new Date().toDateString()).length;
+ $("eTit").textContent="/"+n+" "+(e.ciudad||"Espacio libre");
+ $("eEst").className="st "+s;$("eEst").textContent=L.ESTADOS[s];$("eEst").hidden=s==="libre";
+ $("ver").href="/"+n;$("verReg").href="crm?evento="+encodeURIComponent(e.id);
+ ["datos","pauta","fin","verReg"].forEach(i=>$(i).hidden=s==="libre");
+ const pag=r.filter(l=>l.acceso==="vip_pagado").length,int=r.filter(l=>l.acceso==="vip_interes").length;
+ $("cif").innerHTML=[["Registrados",r.length,e.cupo?"de "+e.cupo+" lugares":"sin límite"],["Hoy",hoy,"registros nuevos"],["VIP pagados",pag,int+" interesados"],["Asistieron",r.filter(l=>l.asistio).length,"escaneados"]].map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join("");
+ const de={};r.forEach(l=>{const k=(l.utm&&l.utm.utm_source)||l.origen||"directo";de[k]=(de[k]||0)+1});
+ const orden=Object.entries(de).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ $("fuentes").textContent=orden.length?"De dónde llegan: "+orden.map(x=>x[0]+" "+x[1]).join(", "):"Aún no hay registros para este evento.";
+ $("alerta").hidden=s!=="termino";
+ $("finT").textContent="¿Ya terminó "+(e.ciudad||"")+"?";
+ const camp=HRL.idCiudad(e.ciudad).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-")+(e.fecha?"-"+e.fecha:"");
+ $("redes").innerHTML=REDES.map(x=>`<button class="b" type="button" data-u="${esc(url(n)+"?"+new URLSearchParams({utm_source:x[1],utm_medium:x[2],utm_campaign:camp}))}">${x[0]}</button>`).join("");
+}
+const CAMPOS=["ciudad","lugar","direccion","mapa","fecha","hora","mensaje"];
+const leerF=()=>Object.assign(Object.fromEntries(CAMPOS.map(c=>[c,f[c].value.trim().replace(/[^\S\n]+/g," ")])),{cupo:Math.max(0,parseInt(f.cupo.value,10)||0),activa:f.activa.checked,vip:f.vip.checked});
+let limpio="";
+const sucio=()=>JSON.stringify(leerF())!==limpio;
+const error=(c,t)=>{$("e-"+c).textContent=t;f[c].setAttribute("aria-invalid",String(!!t))};
+const marcar=()=>{const s=sucio();$("descartar").hidden=!s;$("estadoF").textContent=s?"Hay cambios sin guardar":""};
+function cargarF(){
+ const e=L.obtener(n);CAMPOS.forEach(c=>f[c].value=e[c]);f.cupo.value=e.cupo||"";f.activa.checked=e.activa;f.vip.checked=e.vip;
+ ["ciudad","mapa","fecha"].forEach(c=>error(c,""));
+ limpio=JSON.stringify(leerF());marcar();
+}
+const pintar=()=>{pintarLista();pintarCifras();cargarF()};
+
+f.addEventListener("input",e=>{marcar();if(e.target.getAttribute("aria-invalid")==="true")error(e.target.name,"")});
+$("descartar").addEventListener("click",cargarF);
+$("lista").addEventListener("click",async ev=>{
+ const b=ev.target.closest("[data-n]");if(!b||+b.dataset.n===n)return;
+ const destino=+b.dataset.n;
+ if(sucio()&&await preguntar("Tienes cambios sin guardar","Si cambias de landing se pierden los cambios de /"+n+".",[["","Seguir editando"],["ok","Perder cambios","p"]])!=="ok")return;
+ n=destino;history.replaceState(null,"","#"+n);pintar();
+ if(matchMedia("(max-width:980px)").matches)$("editor").scrollIntoView({block:"start"});
+});
+
+f.addEventListener("submit",async ev=>{
+ ev.preventDefault();
+ const e=L.obtener(n),d=leerF(),mapa=L.limpiarMapa(d.mapa),reg=L.registrados(e.id).length;
+ error("ciudad",d.ciudad?"":"Escribe la ciudad del evento.");
+ error("mapa",d.mapa&&!mapa?"Ese enlace no es de Google Maps. Usa Compartir y Copiar enlace.":"");
+ error("fecha",d.fecha&&d.fecha!==e.fecha&&d.fecha<L.hoy()?"Esa fecha ya pasó.":"");
+ const mal=f.querySelector("[aria-invalid=true]");if(mal){mal.focus();return}
+ d.mapa=mapa;
+ /* si ya hay registrados, otra ciudad o revivir una fecha pasada suele ser otro evento */
+ if(reg&&(HRL.idCiudad(d.ciudad)!==HRL.idCiudad(e.ciudad)||(L.estado(e)==="termino"&&d.fecha!==e.fecha))){
+  const r=await preguntar("¿Es un evento nuevo?","/"+n+" tiene "+personas(reg)+" para "+L.nombre(e)+". Si es un evento nuevo, ese se archiva con su gente y /"+n+" empieza de cero.",[["","Cancelar"],["igual","Solo corrijo datos"],["nuevo","Es un evento nuevo","p"]]);
+  if(!r)return;
+  if(r==="nuevo"){if(!L.terminar(n)||!L.guardar(n,d)){toast("No se pudo guardar en este navegador");return}pintar();toast("/"+n+" lista para "+d.ciudad);return}
+ }
+ if(!L.guardar(n,d)){toast("No se pudo guardar en este navegador");return}
+ pintar();
+ toast("Cambios guardados en /"+n);
+ if(reg&&(d.fecha!==e.fecha||d.hora!==e.hora||d.lugar!==e.lugar))$("estadoF").textContent="Avísales del cambio: "+personas(reg)+" con los datos anteriores en su pasaporte.";
+});
+
+$("copiar").addEventListener("click",()=>copiar(url(n),"Enlace copiado: "+url(n)));
+$("redes").addEventListener("click",e=>{const b=e.target.closest("[data-u]");if(b)copiar(b.dataset.u,"Enlace de "+b.textContent+" copiado")});
+$("copiarConf").addEventListener("click",()=>copiar(L.configuracion(),"Configuración copiada. Pásala a quien publica el sitio"));
+$("buscarMapa").addEventListener("click",()=>{const q=[f.lugar.value,f.direccion.value,f.ciudad.value].filter(Boolean).join(", ");window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q||"México"),"_blank","noopener")});
+$("probarMapa").addEventListener("click",()=>{const m=L.limpiarMapa(f.mapa.value);if(m){error("mapa","");window.open(m,"_blank","noopener")}else{error("mapa",f.mapa.value?"Ese enlace no es de Google Maps. Usa Compartir y Copiar enlace.":"Pega primero el enlace.");f.mapa.focus()}});
+$("terminar").addEventListener("click",async()=>{
+ const e=L.obtener(n),falta=!e.fecha||e.fecha>=L.hoy();
+ if(await preguntar("¿Terminar "+e.ciudad+"?",(falta?"Este evento todavía no pasa. ":"")+"/"+n+" deja de recibir registros y queda libre. Sus registros ("+L.registrados(e.id).length+") se conservan en el panel.",[["","Cancelar"],["ok","Terminar evento","p"]])!=="ok")return;
+ L.terminar(n);pintar();toast("/"+n+" quedó libre");
+});
+$("tHist").addEventListener("click",e=>{
+ const b=e.target.closest("[data-reabrir]");if(!b)return;
+ if(sucio()){toast("Primero guarda o descarta los cambios de /"+n);return}
+ const m=L.reabrir(b.dataset.reabrir);if(!m){toast("No hay espacio libre. Termina un evento primero");return}
+ n=m;history.replaceState(null,"","#"+n);pintar();toast("Evento de vuelta en /"+m);
+});
+addEventListener("beforeunload",e=>{if(sucio())e.preventDefault()});
+addEventListener("storage",e=>{if(e.key===HRL.KEY||e.key===L.KEY){pintarLista();pintarCifras();if(e.key===L.KEY&&!sucio())cargarF()}});
+pintar();
+}
+</script>
+</body>
+</html>

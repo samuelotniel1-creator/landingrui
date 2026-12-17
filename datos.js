@@ -56,6 +56,11 @@
     if (l.acceso === "vip_pagado" && !l.vip.tipo) l.vip.tipo = "individual";
     l.historial = l.historial || [];
     l.asistio = l.asistio || null;
+    l.landing = l.landing || "";
+    /* registros anteriores a las landings numeradas: solo traían la ciudad */
+    const inicial = (c) => (CIUDADES.some((x) => x.id === c) ? "ini-" + c : "");
+    if (l.evento === undefined) l.evento = inicial(l.ciudad) ? { id: inicial(l.ciudad), ciudad: l.ciudad, lugar: "", fecha: "", hora: "" } : null;
+    if (l.asistio && l.asistio.evento === undefined) l.asistio.evento = inicial(l.asistio.ciudad);
     return l;
   };
 
@@ -76,6 +81,8 @@
     nombreEtapa: (id) => buscar(ETAPAS, id).nombre,
     nombreAcceso: (id) => buscar(ACCESOS, id).nombre,
     nombreCiudad: (id) => buscar(CIUDADES, id).nombre,
+    /* Las ciudades escritas en el panel se guardan con su id si lo tienen, o tal cual */
+    idCiudad: (nombre) => (CIUDADES.find((c) => c.nombre.toLowerCase() === String(nombre || "").trim().toLowerCase()) || { id: String(nombre || "").trim() }).id,
     nombreVip: (id) => buscar(VIPS, id).nombre,
     nombreForma: (id) => buscar(FORMAS, id).nombre,
     /* Lo cobrado: LEGADO solo si ya tiene forma de pago; VIP solo si está pagado */
@@ -85,7 +92,8 @@
     siguienteFolioContrato: () => "LEG-" + String(maxNum(leer(), (l) => l.legado && l.legado.folio) + 1).padStart(4, "0"),
     todos: leer,
     obtener: (id) => leer().find((l) => l.id === id) || null,
-    porEmail: (email) => leer().find((l) => l.email.toLowerCase() === String(email).trim().toLowerCase()) || null,
+    /* El mismo correo puede ir a varios eventos: se busca dentro de uno */
+    porEmail: (email, eventoId) => leer().find((l) => l.email.toLowerCase() === String(email).trim().toLowerCase() && ((l.evento && l.evento.id) || "") === (eventoId || "")) || null,
     crear(datos, origen) {
       const lista = leer();
       const lead = normalizar({
@@ -94,7 +102,9 @@
         nombre: datos.nombre,
         email: datos.email,
         tel: datos.tel,
-        ciudad: datos.ciudad || "",
+        ciudad: datos.evento ? HRL.idCiudad(datos.evento.ciudad) : datos.ciudad || "",
+        evento: datos.evento || undefined,
+        landing: datos.landing || "",
         acceso: datos.acceso || "general",
         vip: { tipo: datos.vipTipo || "" },
         etapa: datos.etapa || "nuevo",
@@ -123,19 +133,22 @@
       return HRL.actualizar(id, (l) => l.historial.push({ t: ahora(), tipo, texto, autor: autor || "" }));
     },
     /* Registra la llegada al evento. p viene del QR del Pasaporte General
-       ({id, nombre, email, tel, ciudad}) o es un registro que ya existe.
+       ({id, nombre, email, tel, ciudad, evento, landing}) o es un registro que ya existe.
+       evento es el de hoy; delPase, el del pasaporte con sus datos completos.
        Si la persona se registró en otro dispositivo, se da de alta aquí. */
-    entrada(p, ciudadEvento, autor) {
+    entrada(p, evento, autor, delPase) {
       const lista = leer();
       const correo = String(p.email || "").toLowerCase();
-      let l = lista.find((x) => x.id === p.id) || (correo && lista.find((x) => x.email.toLowerCase() === correo)) || null;
+      const suyo = delPase || evento;
+      const ciudadEvento = HRL.idCiudad(evento.ciudad);
+      let l = lista.find((x) => x.id === p.id) || (correo && lista.find((x) => x.email.toLowerCase() === correo && x.evento && x.evento.id === suyo.id)) || null;
       let nuevo = false;
       if (!l) {
         if (!p.nombre) return null;
         const t = ahora();
         l = normalizar({
           id: p.id, folio: siguienteFolio(lista), nombre: p.nombre, email: correo, tel: p.tel || "",
-          ciudad: p.ciudad || ciudadEvento || "", acceso: "general", vip: {}, etapa: "nuevo", vendedor: "", proxima: "",
+          ciudad: HRL.idCiudad(suyo.ciudad), evento: suyo, landing: p.landing || "", acceso: "general", vip: {}, etapa: "nuevo", vendedor: "", proxima: "",
           utm: {}, creado: t, actualizado: t,
           historial: [{ t, tipo: "sistema", texto: "Se dio de alta al escanear su Pasaporte General (se registró desde su celular)" }]
         });
@@ -144,8 +157,8 @@
       }
       const ya = l.asistio && l.asistio.t ? Object.assign({}, l.asistio) : null;
       if (!ya) {
-        const t = ahora(), dondeId = ciudadEvento || l.ciudad || "";
-        l.asistio = { t, ciudad: dondeId, por: autor || "" };
+        const t = ahora(), dondeId = ciudadEvento;
+        l.asistio = { t, ciudad: dondeId, evento: evento.id, por: autor || "" };
         l.historial.push({ t, tipo: "sistema", texto: "Llegó al evento" + (dondeId ? " de " + buscar(CIUDADES, dondeId).nombre : "") + " con su Pasaporte General", autor: autor || "" });
         if (["nuevo", "contactado", "confirmado"].includes(l.etapa)) l.etapa = "asistio";
       }

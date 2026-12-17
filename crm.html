@@ -27,7 +27,7 @@ a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--oro);outline-offset:2px}
 .top{background:var(--vino2);color:#f3e7d3;padding:10px max(3vw,16px)}
-.top .in{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.top .in{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .logo{font-family:"Caveat Brush",cursive;font-size:26px;text-decoration:none;line-height:1;white-space:nowrap}
 .logo b{color:#e2334a;font-weight:400}
 .logo small{font:700 13px "DM Sans",sans-serif;color:var(--oro);margin-left:6px}
@@ -93,6 +93,8 @@ tbody tr:last-child td{border-bottom:0}
 .tag.confirmado,.tag.asistio{background:var(--verde-s);color:var(--verde)}
 .tag.legado{background:var(--vino);color:#f3e7d3}
 .tag.perdido{background:var(--rojo-s);color:var(--rojo)}
+.tag.land{background:#fff;border:1px solid var(--oro);color:var(--vino);padding:1px 8px}
+.c-ciu small{display:block;color:var(--gris);font-size:13px}
 .tag.ej{background:#eee;color:#666;font-weight:500}
 .vacio{padding:48px 20px;text-align:center;color:var(--gris)}
 .vacio h3{font-size:22px;color:var(--vino);margin-bottom:8px}
@@ -196,7 +198,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
   <div class="in">
     <a class="logo" href="#">Haz <b>Rui-do</b><small>LIVE · Panel</small></a>
     <span class="sp"></span>
-    <a class="b dark" href="index.html">Ver landing</a>
+    <a class="b dark" href="landings">Landings</a>
     <a class="b dark" href="viabilidad">Viabilidad</a>
     <a class="b dark" href="presupuesto">Presupuesto</a>
     <a class="b dark" href="contrato">Contratos</a>
@@ -216,7 +218,8 @@ dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
     </div>
     <div class="tools">
       <input id="buscar" type="search" placeholder="Buscar por nombre, correo, teléfono o folio" aria-label="Buscar registros">
-      <select id="fCiudad" aria-label="Filtrar por ciudad"><option value="">Todas las ciudades</option></select>
+      <select id="fEvento" aria-label="Filtrar por evento"></select>
+      <select id="fLanding" aria-label="Filtrar por landing"></select>
       <select id="fAcceso" aria-label="Filtrar por acceso"><option value="">Todos los accesos</option></select>
       <select id="fEtapa" aria-label="Filtrar por etapa"><option value="">Todas las etapas</option></select>
       <span class="cuenta" id="cuenta"></span>
@@ -239,7 +242,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
             <div class="full"><label for="pfNombre">Nombre completo</label><input id="pfNombre" name="nombre" required></div>
             <div><label for="pfEmail">Correo</label><input id="pfEmail" name="email" type="email"></div>
             <div><label for="pfTel">Teléfono</label><input id="pfTel" name="tel" type="tel"></div>
-            <div><label for="pfCiudad">Evento (ciudad)</label><select id="pfCiudad" name="ciudad"></select></div>
+            <div><label for="pfEvento">Evento</label><select id="pfEvento" name="evento"></select></div>
             <div><label for="pfEtapa">Etapa</label><select id="pfEtapa" name="etapa"></select></div>
             <div><label for="pfVendedor">Vendedor asignado</label><input id="pfVendedor" name="vendedor" placeholder="Nombre del vendedor"></div>
             <div><label for="pfProxima">Próximo seguimiento</label><input id="pfProxima" name="proxima" type="date"></div>
@@ -293,7 +296,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
       <div class="full"><label for="dNombre">Nombre completo</label><input id="dNombre" required></div>
       <div><label for="dEmail">Correo</label><input id="dEmail" type="email" required></div>
       <div><label for="dTel">Teléfono</label><input id="dTel" type="tel" placeholder="+52 3312345678" required></div>
-      <div><label for="dCiudad">Evento (ciudad)</label><select id="dCiudad"></select></div>
+      <div><label for="dEvento">Evento</label><select id="dEvento"></select></div>
       <div><label for="dAcceso">Acceso</label><select id="dAcceso"></select></div>
       <div><label for="dOrigen">Origen</label><select id="dOrigen"><option>WhatsApp</option><option>Instagram DM</option><option>Llamada</option><option>En persona</option><option>Referido</option></select></div>
     </div>
@@ -313,7 +316,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 <dialog id="dlgScan" aria-labelledby="sT">
   <div class="in">
     <div class="hd"><h2 id="sT">Entrada al evento</h2><button class="b" type="button" id="sCerrar">Cerrar</button></div>
-    <div><label for="sCiudad">Evento de hoy</label><select id="sCiudad"></select></div>
+    <div><label for="sEvento">Evento de hoy</label><select id="sEvento"></select></div>
     <div class="cam" id="sCam"><video id="sVideo" playsinline muted></video><div class="mira" id="sMira" hidden></div><p id="sMsg">Toca «Encender cámara» y apunta al código QR del pasaporte.</p></div>
     <div class="sfila"><button class="b p" type="button" id="sCamara">Encender cámara</button><label class="b" for="sFoto" style="cursor:pointer;color:inherit;font-size:14px">Leer de una foto</label><input id="sFoto" type="file" accept="image/*" capture="environment" hidden></div>
     <div class="res" id="sRes" role="status" aria-live="assertive"><b>Listo para escanear</b><span>Con la cámara o con un lector de códigos 2D conectado: con el lector solo escanea, no hace falta encender la cámara.</span></div>
@@ -325,6 +328,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="datos.js"></script>
+<script src="landings.js"></script>
 <script src="lib/qrcode.js"></script>
 <script src="pasaporte.js"></script>
 <script>
@@ -353,21 +357,34 @@ $("fEtapa").insertAdjacentHTML("beforeend",opts(HRL.ETAPAS));
 $("pfEtapa").innerHTML=opts(HRL.ETAPAS);
 $("pfAcceso").innerHTML=opts(HRL.ACCESOS);
 $("dAcceso").innerHTML=opts(HRL.ACCESOS);
-const sinCiudad=[{id:"",nombre:"Sin elegir"}].concat(HRL.CIUDADES);
-$("fCiudad").insertAdjacentHTML("beforeend",opts(HRL.CIUDADES));
-$("pfCiudad").innerHTML=opts(sinCiudad);$("dCiudad").innerHTML=opts(HRL.CIUDADES);
+/* eventos y landings: salen de /landings y de lo que traen los registros */
+const nomEvento=l=>HRLLand.nombre(HRLLand.eventoDe(l));
+const SIN="-";
+const opEventos=arr=>opts(arr.map(e=>({id:esc(e.id),nombre:HRLLand.nombre(e)+(e.n&&!e.terminado?" · /"+e.n:e.terminado?" · terminado":"")})));
+const proximos=()=>HRLLand.todas().filter(e=>e.ciudad);
+$("fLanding").innerHTML='<option value="">Todas las landings</option><option value="0">Principal</option>'+HRLLand.todas().map(e=>`<option value="${e.n}">Landing /${e.n}</option>`).join("")+`<option value="${SIN}">Sin landing</option>`;
+function llenarEventos(){
+ const ev=HRLLand.eventos(),poner=(id,html,v)=>{$(id).innerHTML=html;$(id).value=v;if($(id).selectedIndex<0)$(id).selectedIndex=0};
+ poner("fEvento",'<option value="">Todos los eventos</option>'+opEventos(ev)+`<option value="${SIN}">Sin evento</option>`,filtro.evento);
+ filtro.evento=$("fEvento").value;
+ poner("pfEvento",'<option value="">Sin elegir</option>'+opEventos(ev),$("pfEvento").value);
+ poner("dEvento",opEventos(proximos())||'<option value="">Sin eventos activos</option>',$("dEvento").value);
+}
 $("pfVipTipo").innerHTML=HRL.VIPS.map(o=>`<option value="${o.id}">${esc(o.nombre)}${o.monto?" · "+pesos(o.monto):""}</option>`).join("");
 $("pfVipForma").innerHTML=opts(HRL.FORMAS_VIP);
 $("pfLegForma").innerHTML=HRL.FORMAS.map(o=>`<option value="${o.id}">${esc(o.nombre)}${o.monto?" · "+pesos(o.monto):""}</option>`).join("");
 try{$("nAutor").value=localStorage.getItem("hrl_autor")||""}catch(e){}
 
 /* lista */
-const filtro={texto:"",acceso:"",etapa:"",ciudad:""};
+const filtro={texto:"",acceso:"",etapa:"",evento:new URLSearchParams(location.search).get("evento")||"",landing:""};
 const ultimo=l=>l.historial.filter(h=>h.tipo!=="sistema").slice(-1)[0];
 
 const compra=l=>{const t=HRL.montoLegado(l)+HRL.montoVip(l);return t?`<b class="nowrap">${pesos(t)}</b><small style="display:block;color:var(--gris);font-size:12.5px">${[l.legado.forma?"LEGADO · "+HRL.nombreForma(l.legado.forma):"",HRL.montoVip(l)?HRL.nombreVip(l.vip.tipo):""].filter(Boolean).join(" + ")}</small>`:'<span style="color:var(--gris)">—</span>'};
 function pintarLista(){
- const todos=HRL.todos();
+ llenarEventos();
+ const registros=HRL.todos();
+ /* cifras, embudo y tabla responden al evento y a la landing elegidos */
+ const todos=registros.filter(l=>(!filtro.evento||((l.evento&&l.evento.id)||SIN)===filtro.evento)&&(!filtro.landing||(l.landing||SIN)===filtro.landing));
  const hoy=hoyLocal();
  const creadosHoy=todos.filter(l=>{const d=new Date(l.creado);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")===hoy}).length;
  const vi=todos.filter(l=>l.acceso==="vip_interes").length,vp=todos.filter(l=>l.acceso==="vip_pagado").length;
@@ -390,22 +407,23 @@ function pintarLista(){
  $("etapas").innerHTML=HRL.ETAPAS.map(e=>{const n=todos.filter(l=>l.etapa===e.id).length;return`<button type="button" class="et ${filtro.etapa===e.id?"on":""}" data-etapa="${e.id}" aria-pressed="${filtro.etapa===e.id}"><span>${esc(e.nombre)}</span><b>${n}</b><span class="bar"><i style="width:${Math.round(n/max*100)}%"></i></span></button>`}).join("");
 
  const t=filtro.texto.toLowerCase();
- const vista=todos.filter(l=>(!filtro.ciudad||l.ciudad===filtro.ciudad)&&(!filtro.acceso||l.acceso===filtro.acceso)&&(!filtro.etapa||l.etapa===filtro.etapa)&&(!t||[l.nombre,l.email,l.tel,l.folio].join(" ").toLowerCase().includes(t)));
- $("cuenta").textContent=vista.length+" de "+todos.length;
+ const vista=todos.filter(l=>(!filtro.acceso||l.acceso===filtro.acceso)&&(!filtro.etapa||l.etapa===filtro.etapa)&&(!t||[l.nombre,l.email,l.tel,l.folio].join(" ").toLowerCase().includes(t)));
+ $("cuenta").textContent=vista.length+" de "+registros.length;
 
- if(!todos.length){
+ if(!registros.length){
   $("tabla").innerHTML=`<div class="vacio"><h3>Aún no hay registros</h3><p>Abre la landing y aparta un lugar para verlo llegar aquí, o carga registros de ejemplo para probar el panel.</p><div class="acc"><a class="b p" href="index.html">Abrir la landing</a><button class="b" type="button" id="ejemplos">Cargar registros de ejemplo</button></div></div>`;
   $("ejemplos").addEventListener("click",cargarEjemplos);return;
  }
- if(!vista.length){$("tabla").innerHTML=`<div class="vacio"><h3>Nada coincide</h3><p>Prueba con otro nombre o quita los filtros.</p><button class="b" type="button" id="limpiar">Quitar filtros</button></div>`;$("limpiar").addEventListener("click",()=>{filtro.texto=filtro.acceso=filtro.etapa=filtro.ciudad="";$("fCiudad").value="";$("buscar").value="";$("fAcceso").value="";$("fEtapa").value="";pintarLista()});return}
+ if(!vista.length){$("tabla").innerHTML=`<div class="vacio"><h3>Nada coincide</h3><p>Prueba con otro nombre o quita los filtros.</p><button class="b" type="button" id="limpiar">Quitar filtros</button></div>`;$("limpiar").addEventListener("click",()=>{filtro.texto=filtro.acceso=filtro.etapa=filtro.evento=filtro.landing="";$("fLanding").value="";$("buscar").value="";$("fAcceso").value="";$("fEtapa").value="";pintarLista()});return}
 
- $("tabla").innerHTML=`<table><thead><tr><th>Nombre</th><th>Contacto</th><th>Ciudad</th><th>Acceso</th><th>Etapa</th><th>Compra</th><th>Registro</th><th>Origen</th><th>Último seguimiento</th></tr></thead><tbody>${vista.map(l=>{const u=ultimo(l);return`<tr data-id="${esc(l.id)}" tabindex="0"><td class="nom"><b>${esc(l.nombre)}</b><small>${esc(l.folio)}${l.ejemplo?' · <span class="tag ej">ejemplo</span>':""}</small></td><td class="con c-con"><span class="nowrap">${esc(l.tel)}</span><small>${esc(l.email)}</small></td><td class="c-ciu nowrap">${esc(HRL.nombreCiudad(l.ciudad)||"—")}</td><td class="c-acc"><span class="tag ${esc(l.acceso)}">${esc(HRL.nombreAcceso(l.acceso))}${l.vip.tipo==="doble"?" · doble":""}</span></td><td class="c-eta"><span class="tag ${esc(l.etapa)}">${esc(HRL.nombreEtapa(l.etapa))}</span></td><td class="c-com">${compra(l)}</td><td class="c-reg nowrap">${hace(l.creado)}</td><td class="c-ori">${esc((l.utm&&l.utm.utm_source)||l.origen||"Directo")}</td><td class="c-seg">${u?esc(TIPO[u.tipo]+": "+u.texto.slice(0,48)+(u.texto.length>48?"…":"")):'<span style="color:var(--gris)">Sin seguimiento</span>'}</td></tr>`}).join("")}</tbody></table>`;
+ $("tabla").innerHTML=`<table><thead><tr><th>Nombre</th><th>Contacto</th><th>Landing y evento</th><th>Acceso</th><th>Etapa</th><th>Compra</th><th>Registro</th><th>Origen</th><th>Último seguimiento</th></tr></thead><tbody>${vista.map(l=>{const u=ultimo(l);return`<tr data-id="${esc(l.id)}" tabindex="0"><td class="nom"><b>${esc(l.nombre)}</b><small>${esc(l.folio)}${l.ejemplo?' · <span class="tag ej">ejemplo</span>':""}</small></td><td class="con c-con"><span class="nowrap">${esc(l.tel)}</span><small>${esc(l.email)}</small></td><td class="c-ciu nowrap">${l.landing?`<span class="tag land">${esc(HRLLand.nombreLanding(l.landing))}</span> `:""}${esc(HRL.nombreCiudad(l.ciudad)||"—")}<small>${esc(HRLLand.fechaCorta(HRLLand.eventoDe(l))||(l.evento?"sin fecha":""))}</small></td><td class="c-acc"><span class="tag ${esc(l.acceso)}">${esc(HRL.nombreAcceso(l.acceso))}${l.vip.tipo==="doble"?" · doble":""}</span></td><td class="c-eta"><span class="tag ${esc(l.etapa)}">${esc(HRL.nombreEtapa(l.etapa))}</span></td><td class="c-com">${compra(l)}</td><td class="c-reg nowrap">${hace(l.creado)}</td><td class="c-ori">${esc((l.utm&&l.utm.utm_source)||l.origen||"Directo")}</td><td class="c-seg">${u?esc(TIPO[u.tipo]+": "+u.texto.slice(0,48)+(u.texto.length>48?"…":"")):'<span style="color:var(--gris)">Sin seguimiento</span>'}</td></tr>`}).join("")}</tbody></table>`;
 }
 
 $("etapas").addEventListener("click",e=>{const b=e.target.closest(".et");if(!b)return;filtro.etapa=filtro.etapa===b.dataset.etapa?"":b.dataset.etapa;$("fEtapa").value=filtro.etapa;pintarLista()});
 $("buscar").addEventListener("input",e=>{filtro.texto=e.target.value;pintarLista()});
 $("fAcceso").addEventListener("change",e=>{filtro.acceso=e.target.value;pintarLista()});
-$("fCiudad").addEventListener("change",e=>{filtro.ciudad=e.target.value;pintarLista()});
+$("fEvento").addEventListener("change",e=>{filtro.evento=e.target.value;pintarLista()});
+$("fLanding").addEventListener("change",e=>{filtro.landing=e.target.value;pintarLista()});
 $("fEtapa").addEventListener("change",e=>{filtro.etapa=e.target.value;pintarLista()});
 $("tabla").addEventListener("click",e=>{const tr=e.target.closest("tr[data-id]");if(tr)location.hash="lead-"+tr.dataset.id});
 $("tabla").addEventListener("keydown",e=>{const tr=e.target.closest("tr[data-id]");if(tr&&(e.key==="Enter"||e.key===" ")){e.preventDefault();location.hash="lead-"+tr.dataset.id}});
@@ -419,17 +437,17 @@ function pintarPerfil(){
  document.title=l.nombre+" · Panel HAZ RUI-DO LIVE";
  $("pNombre").textContent=l.nombre;
  $("pTags").innerHTML=`<span class="tag ${esc(l.acceso)}">${esc(HRL.nombreAcceso(l.acceso))}${l.vip.tipo==="doble"?" · doble":""}</span> <span class="tag ${esc(l.etapa)}">${esc(HRL.nombreEtapa(l.etapa))}</span>`;
- $("pMeta").textContent=l.folio+" · "+HRLPase.clave(l)+(l.asistio?" · Asistió "+fecha(l.asistio.t):"")+(l.ciudad?" · "+HRL.nombreCiudad(l.ciudad):"")+(l.legado.folio?" · Contrato "+l.legado.folio:"")+" · Registrado "+fecha(l.creado)+(l.vendedor?" · Vendedor: "+l.vendedor:"")+(l.proxima?" · Próximo seguimiento: "+new Date(l.proxima+"T12:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"}):"");
+ $("pMeta").textContent=l.folio+" · "+HRLPase.clave(l)+(l.asistio?" · Asistió "+fecha(l.asistio.t):"")+(l.evento?" · "+nomEvento(l):"")+(l.legado.folio?" · Contrato "+l.legado.folio:"")+" · Registrado "+fecha(l.creado)+(l.vendedor?" · Vendedor: "+l.vendedor:"")+(l.proxima?" · Próximo seguimiento: "+new Date(l.proxima+"T12:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"}):"");
  $("pQuick").innerHTML=`<a class="b" href="${waLink(l.tel)}" target="_blank" rel="noopener">${ICON.whatsapp}WhatsApp</a><a class="b" href="tel:${esc(l.tel.replace(/\s/g,""))}">${ICON.llamada}${esc(l.tel)}</a><button class="b" type="button" id="copiarEmail">${ICON.email}Copiar correo</button><button class="b" type="button" id="bajarPase">Pasaporte</button>`;
- $("bajarPase").addEventListener("click",async()=>{const cv=await HRLPase.dibujar(l,{fecha:"Fechas por anunciar"});cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="pasaporte-general-"+HRLPase.clave(l)+".png";document.body.appendChild(a);a.click();a.remove();toast("Pasaporte descargado: mándaselo por WhatsApp")},"image/png")});
+ $("bajarPase").addEventListener("click",async()=>{const cv=await (()=>{const e=HRLLand.eventoDe(l)||{};return HRLPase.dibujar(l,{ciudad:HRL.nombreCiudad(e.ciudad||l.ciudad),fecha:HRLLand.fechaLarga(e)||"Fecha por anunciar",lugar:e.lugar})})();cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="pasaporte-general-"+HRLPase.clave(l)+".png";document.body.appendChild(a);a.click();a.remove();toast("Pasaporte descargado: mándaselo por WhatsApp")},"image/png")});
  $("copiarEmail").addEventListener("click",()=>{navigator.clipboard?.writeText(l.email).then(()=>toast("Correo copiado"),()=>toast(l.email))});
- const f=$("pForm");f.nombre.value=l.nombre;f.email.value=l.email;f.tel.value=l.tel;f.ciudad.value=l.ciudad||"";f.etapa.value=l.etapa;f.acceso.value=l.acceso;f.vendedor.value=l.vendedor||"";f.proxima.value=l.proxima||"";
+ const f=$("pForm");f.nombre.value=l.nombre;f.email.value=l.email;f.tel.value=l.tel;llenarEventos();f.evento.value=(l.evento&&l.evento.id)||"";f.etapa.value=l.etapa;f.acceso.value=l.acceso;f.vendedor.value=l.vendedor||"";f.proxima.value=l.proxima||"";
  f.vipTipo.value=l.vip.tipo;f.vipForma.value=l.vip.forma;f.vipFecha.value=l.vip.fecha;f.vipRef.value=l.vip.ref;f.acomp.value=l.vip.acomp;f.acompTel.value=l.vip.acompTel;
  f.legForma.value=l.legado.forma;f.legFolio.value=l.legado.folio;f.legFecha.value=l.legado.fecha;f.legRef.value=l.legado.ref;f.legRfc.value=l.legado.rfc;
  resumen(l);
  $("pGuardado").textContent="";
  const u=l.utm||{};const partes=Object.entries(u).map(([k,v])=>k.replace("utm_","")+": "+v);
- $("pOrigen").textContent="Origen: "+(partes.length?partes.join(" · "):(l.origen||"Directo, sin UTM"));
+ $("pOrigen").textContent=(l.landing?"Landing: "+HRLLand.nombreLanding(l.landing)+" · ":"")+"Origen: "+(partes.length?partes.join(" · "):(l.origen||"Directo, sin UTM"));
  $("timeline").innerHTML=l.historial.slice().reverse().map(h=>`<li class="${esc(h.tipo)}"><span class="dot">${ICON[h.tipo]||ICON.sistema}</span><div class="txt"><p>${esc(h.texto)}</p><small>${esc(TIPO[h.tipo]||h.tipo)} · ${fecha(h.t)}${h.autor?" · "+esc(h.autor):""}</small></div></li>`).join("");
 }
 function resumen(l){
@@ -452,8 +470,12 @@ $("pForm").addEventListener("submit",e=>{
   if(l.acceso!==f.acceso.value)l.historial.push({t:new Date().toISOString(),tipo:"sistema",texto:"Acceso: "+HRL.nombreAcceso(l.acceso)+" → "+HRL.nombreAcceso(f.acceso.value),autor});
   if((l.vendedor||"")!==f.vendedor.value.trim())l.historial.push({t:new Date().toISOString(),tipo:"sistema",texto:"Asignado a "+(f.vendedor.value.trim()||"nadie"),autor});
   const T=()=>new Date().toISOString();
-  if((l.ciudad||"")!==f.ciudad.value)l.historial.push({t:T(),tipo:"sistema",texto:"Evento: "+(HRL.nombreCiudad(f.ciudad.value)||"sin elegir"),autor});
-  Object.assign(l,{nombre:f.nombre.value.trim(),email:f.email.value.trim(),tel:f.tel.value.trim(),ciudad:f.ciudad.value,etapa:f.etapa.value,acceso:f.acceso.value,vendedor:f.vendedor.value.trim(),proxima:f.proxima.value});
+  if(((l.evento&&l.evento.id)||"")!==f.evento.value){
+   const e=HRLLand.eventos().find(x=>x.id===f.evento.value);
+   l.evento=e?HRLLand.copia(e):null;l.ciudad=e?HRL.idCiudad(e.ciudad):"";
+   l.historial.push({t:T(),tipo:"sistema",texto:"Evento: "+(e?HRLLand.nombre(e):"sin elegir"),autor});
+  }
+  Object.assign(l,{nombre:f.nombre.value.trim(),email:f.email.value.trim(),tel:f.tel.value.trim(),etapa:f.etapa.value,acceso:f.acceso.value,vendedor:f.vendedor.value.trim(),proxima:f.proxima.value});
   const vipAntes=l.vip.forma,legAntes=l.legado.forma;
   l.vip=Object.assign(l.vip,{tipo:f.vipTipo.value,forma:f.vipForma.value,fecha:f.vipFecha.value,ref:f.vipRef.value.trim(),acomp:f.acomp.value.trim(),acompTel:f.acompTel.value.trim()});
   l.legado=Object.assign(l.legado,{forma:f.legForma.value,folio:f.legFolio.value.trim().toUpperCase(),fecha:f.legFecha.value,ref:f.legRef.value.trim(),rfc:f.legRfc.value.trim().toUpperCase()});
@@ -481,8 +503,9 @@ $("nuevo").addEventListener("click",()=>{$("dForm").reset();$("dErr").textConten
 $("dOk").addEventListener("click",e=>{
  const n=$("dNombre").value.trim(),m=$("dEmail").value.trim().toLowerCase(),t=$("dTel").value.trim();
  if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)||t.replace(/\D/g,"").length<7){e.preventDefault();$("dErr").textContent="Completa nombre, un correo válido y un teléfono.";return}
- if(HRL.porEmail(m)){e.preventDefault();$("dErr").textContent="Ese correo ya está registrado.";return}
- const l=HRL.crear({nombre:n,email:m,tel:t,ciudad:$("dCiudad").value,acceso:$("dAcceso").value},"Registro manual · origen: "+$("dOrigen").value);
+ const ev=HRLLand.porId($("dEvento").value);
+ if(HRL.porEmail(m,ev?ev.id:"")){e.preventDefault();$("dErr").textContent="Ese correo ya está registrado en este evento.";return}
+ const l=HRL.crear({nombre:n,email:m,tel:t,evento:ev?HRLLand.copia(ev):null,acceso:$("dAcceso").value},"Registro manual · origen: "+$("dOrigen").value);
  HRL.actualizar(l.id,x=>{x.origen=$("dOrigen").value});
  toast("Registro creado");setTimeout(()=>location.hash="lead-"+l.id,50);
 });
@@ -491,7 +514,7 @@ $("dOk").addEventListener("click",e=>{
 $("exportar").addEventListener("click",()=>{
  const todos=HRL.todos();if(!todos.length){toast("No hay registros para exportar");return}
  const c=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
- const filas=[["Folio","Nombre","Correo","Teléfono","Ciudad","Acceso","Tipo de VIP","Pago VIP","Fecha VIP","Referencia VIP","Monto VIP","Acompañante","Tel. acompañante","Etapa","Asistió","Pase","LEGADO forma de pago","Monto LEGADO","Folio contrato","Fecha LEGADO","Referencia LEGADO","RFC","Total cobrado","Vendedor","Comisión","Próximo seguimiento","Registrado","utm_source","utm_campaign","Notas"]].concat(todos.map(l=>[l.folio,l.nombre,l.email,l.tel,HRL.nombreCiudad(l.ciudad),HRL.nombreAcceso(l.acceso),l.vip.tipo?HRL.nombreVip(l.vip.tipo):"",l.vip.forma?HRL.nombreForma(l.vip.forma):"",l.vip.fecha,l.vip.ref,HRL.montoVip(l)||"",l.vip.acomp,l.vip.acompTel,HRL.nombreEtapa(l.etapa),l.asistio?new Date(l.asistio.t).toLocaleString("es-MX")+" · "+HRL.nombreCiudad(l.asistio.ciudad):"",HRLPase.clave(l),l.legado.forma?HRL.nombreForma(l.legado.forma):"",HRL.montoLegado(l)||"",l.legado.folio,l.legado.fecha,l.legado.ref,l.legado.rfc,HRL.montoLegado(l)+HRL.montoVip(l)||"",l.vendedor,HRL.comision(l)||"",l.proxima,new Date(l.creado).toLocaleString("es-MX"),l.utm?.utm_source,l.utm?.utm_campaign,l.historial.filter(h=>h.tipo!=="sistema").map(h=>h.texto).join(" | ")]));
+ const filas=[["Folio","Nombre","Correo","Teléfono","Landing","Ciudad","Lugar del evento","Fecha del evento","Acceso","Tipo de VIP","Pago VIP","Fecha VIP","Referencia VIP","Monto VIP","Acompañante","Tel. acompañante","Etapa","Asistió","Pase","LEGADO forma de pago","Monto LEGADO","Folio contrato","Fecha LEGADO","Referencia LEGADO","RFC","Total cobrado","Vendedor","Comisión","Próximo seguimiento","Registrado","utm_source","utm_campaign","Notas"]].concat(todos.map(l=>[l.folio,l.nombre,l.email,l.tel,HRLLand.nombreLanding(l.landing),HRL.nombreCiudad(l.ciudad),HRLLand.eventoDe(l)?.lugar,HRLLand.eventoDe(l)?.fecha,HRL.nombreAcceso(l.acceso),l.vip.tipo?HRL.nombreVip(l.vip.tipo):"",l.vip.forma?HRL.nombreForma(l.vip.forma):"",l.vip.fecha,l.vip.ref,HRL.montoVip(l)||"",l.vip.acomp,l.vip.acompTel,HRL.nombreEtapa(l.etapa),l.asistio?new Date(l.asistio.t).toLocaleString("es-MX")+" · "+HRL.nombreCiudad(l.asistio.ciudad):"",HRLPase.clave(l),l.legado.forma?HRL.nombreForma(l.legado.forma):"",HRL.montoLegado(l)||"",l.legado.folio,l.legado.fecha,l.legado.ref,l.legado.rfc,HRL.montoLegado(l)+HRL.montoVip(l)||"",l.vendedor,HRL.comision(l)||"",l.proxima,new Date(l.creado).toLocaleString("es-MX"),l.utm?.utm_source,l.utm?.utm_campaign,l.historial.filter(h=>h.tipo!=="sistema").map(h=>h.texto).join(" | ")]));
  const blob=new Blob(["﻿"+filas.map(r=>r.map(c).join(",")).join("\n")],{type:"text/csv;charset=utf-8"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="registros-haz-ruido-live-"+hoyLocal()+".csv";document.body.appendChild(a);a.click();a.remove();
  toast("CSV descargado");
@@ -516,10 +539,10 @@ function cargarEjemplos(){
   const hist=[{t:creado,tipo:"sistema",texto:"Se registró desde la landing"}];
   if(e[3]!=="general")hist.push({t:new Date(now-e[6]*dia+60000).toISOString(),tipo:"sistema",texto:"Pidió mejorar a VIP desde la landing"});
   e[8].forEach((h,j)=>hist.push({t:new Date(now-e[6]*dia/2+j*60000).toISOString(),tipo:h[0],texto:h[1],autor:h[2]}));
-  const ciudad=["gdl","qro","pue"][i%3],dd=new Date(now-e[6]*dia/2).toISOString().slice(0,10);
+  const evs=proximos(),ev=evs.length?evs[i%evs.length]:null,ciudad=ev?HRL.idCiudad(ev.ciudad):"",dd=new Date(now-e[6]*dia/2).toISOString().slice(0,10);
   const vip=e[3]==="vip_pagado"?{tipo:i===5?"doble":"individual",forma:"transferencia",fecha:dd,ref:"SPEI 48213"+i,acomp:i===5?"Carla Ortiz":"",acompTel:i===5?"+52 3317770099":""}:{tipo:e[3]==="vip_interes"?"individual":""};
   const legado=e[4]==="legado"?{forma:i===0?"msi3":"transferencia",folio:"LEG-"+String(i+1).padStart(4,"0"),fecha:dd,ref:i===0?"Tarjeta 4821":"SPEI 77310",rfc:""}:{};
-  lista.push({id:"ej"+i+now.toString(36),folio:"HRL-"+String(i+1).padStart(4,"0"),nombre:e[0],email:e[1],tel:e[2],ciudad,acceso:e[3],vip,legado,etapa:e[4],vendedor:e[5],proxima:i===1?hoyLocal():"",utm:{utm_source:e[7],utm_campaign:"live_"+ciudad},ejemplo:true,creado,actualizado:creado,historial:hist});
+  lista.push({id:"ej"+i+now.toString(36),folio:"HRL-"+String(i+1).padStart(4,"0"),nombre:e[0],email:e[1],tel:e[2],ciudad,evento:ev?HRLLand.copia(ev):null,landing:ev?String(ev.n):"",acceso:e[3],vip,legado,etapa:e[4],vendedor:e[5],proxima:i===1?hoyLocal():"",utm:{utm_source:e[7],utm_campaign:"live_"+ciudad},ejemplo:true,creado,actualizado:creado,historial:hist});
  });
  HRL.reemplazarTodo(lista.sort((a,b)=>b.creado.localeCompare(a.creado)));
  toast("Registros de ejemplo cargados");pintarLista();
@@ -528,11 +551,17 @@ function cargarEjemplos(){
 
 /* ---------- entrada al evento: escanear Pasaporte General ---------- */
 const SCAN={stream:null,det:null,jsqr:null,raf:0,ultimo:"",tUlt:0,cv:document.createElement("canvas")};
-try{$("sCiudad").innerHTML=opts(HRL.CIUDADES);$("sCiudad").value=localStorage.getItem("hrl_evento")||HRL.CIUDADES[0].id}catch(e){$("sCiudad").innerHTML=opts(HRL.CIUDADES)}
-$("sCiudad").addEventListener("change",()=>{try{localStorage.setItem("hrl_evento",$("sCiudad").value)}catch(e){};contarEntradas()});
+/* si hay un evento con fecha de hoy se elige solo; si no, el último que se usó */
+function prepararEntrada(){
+ const evs=proximos(),deHoy=evs.find(e=>e.fecha===HRLLand.hoy());let guardado="";try{guardado=localStorage.getItem("hrl_evento")||""}catch(e){}
+ $("sEvento").innerHTML=opEventos(evs)||'<option value="">No hay eventos: créalos en Landings</option>';
+ $("sEvento").value=deHoy?deHoy.id:guardado;if($("sEvento").selectedIndex<0)$("sEvento").selectedIndex=0;
+ contarEntradas();
+}
+$("sEvento").addEventListener("change",()=>{try{localStorage.setItem("hrl_evento",$("sEvento").value)}catch(e){};contarEntradas()});
 function contarEntradas(){
- const c=$("sCiudad").value,t=HRL.todos(),reg=t.filter(l=>l.ciudad===c).length,ent=t.filter(l=>l.asistio&&l.asistio.ciudad===c).length;
- $("sCont").innerHTML=`<span>Entraron en ${esc(HRL.nombreCiudad(c))}: <b>${ent}</b></span><span>Registrados para esta ciudad: <b>${reg}</b></span>`;
+ const id=$("sEvento").value,t=HRL.todos(),reg=t.filter(l=>l.evento&&l.evento.id===id).length,ent=t.filter(l=>l.asistio&&l.asistio.evento===id).length;
+ $("sCont").innerHTML=`<span>Entraron: <b>${ent}</b></span><span>Registrados para este evento: <b>${reg}</b></span>`;
 }
 const bip=ok=>{try{navigator.vibrate&&navigator.vibrate(ok?70:[60,60,60]);const A=new (window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain();o.frequency.value=ok?880:300;g.gain.value=.08;o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+(ok?.12:.3));o.onended=()=>A.close()}catch(e){}};
 function mostrar(clase,titulo,texto,extra){
@@ -540,13 +569,18 @@ function mostrar(clase,titulo,texto,extra){
  r.classList.remove("flash");void r.offsetWidth;r.classList.add("flash");
 }
 function entrar(p,autor){
- const ciudad=$("sCiudad").value,r=HRL.entrada(p,ciudad,autor||$("nAutor").value.trim());
+ const hoy=HRLLand.porId($("sEvento").value);
+ if(!hoy){mostrar("mal","Falta elegir el evento","Crea el evento en Landings y vuelve a escanear.");bip(false);return}
+ /* el pasaporte trae el id de su evento; los anteriores solo la ciudad */
+ const idPase=p.evento||(p.ciudad?"ini-"+p.ciudad:""),conocido=HRLLand.eventos().find(e=>e.id===idPase);
+ const delPase=conocido?HRLLand.copia(conocido):p.evento?{id:p.evento,ciudad:p.ciudad,lugar:"",fecha:"",hora:""}:null;
+ const r=HRL.entrada(p,HRLLand.copia(hoy),autor||$("nAutor").value.trim(),delPase);
  if(!r){mostrar("mal","No se pudo registrar","Al código le faltan datos.");bip(false);return}
  const l=r.lead,hora=d=>new Date(d).toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
  const vip=l.acceso==="vip_pagado"?`<span class="vipt">VIP pagado${l.vip.tipo==="doble"?" · pase doble":""}: pasa a la sesión con Rui</span>`:l.acceso==="vip_interes"?`<span class="vipt">Pidió VIP, todavía sin pago</span>`:"";
- const otra=l.ciudad&&l.ciudad!==ciudad?" Se registró para "+HRL.nombreCiudad(l.ciudad)+".":"";
- if(r.ya){mostrar("ya","Pasaporte escaneado",l.nombre+" ya entró a las "+hora(r.ya.t)+(r.ya.ciudad&&r.ya.ciudad!==ciudad?" en "+HRL.nombreCiudad(r.ya.ciudad):""),vip);bip(false)}
- else{mostrar("ok","Bienvenido, "+l.nombre,HRLPase.clave(l)+" · "+(HRL.nombreCiudad(l.ciudad)||"sin ciudad")+(r.nuevo?" · Se agregó al panel ahora.":"")+otra,vip);bip(true)}
+ const otra=l.evento&&l.evento.id!==hoy.id?" Ojo: se registró para otro evento ("+nomEvento(l)+").":"";
+ if(r.ya){mostrar("ya","Pasaporte escaneado",l.nombre+" ya entró a las "+hora(r.ya.t)+(r.ya.evento!==hoy.id?" en otro evento ("+(HRLLand.nombre(HRLLand.porId(r.ya.evento))||HRL.nombreCiudad(r.ya.ciudad))+")":""),vip);bip(false)}
+ else{mostrar("ok","Bienvenido, "+l.nombre,HRLPase.clave(l)+" · "+(nomEvento(l)||"sin evento")+(r.nuevo?" · Se agregó al panel ahora.":"")+otra,vip);bip(true)}
  contarEntradas();if(!abierto)pintarLista();
 }
 function leido(txt){
@@ -588,10 +622,10 @@ $("sFoto").addEventListener("change",async e=>{
 $("sBuscar").addEventListener("input",()=>{
  const q=$("sBuscar").value.trim().toLowerCase();if(q.length<2){$("sLista").innerHTML="";return}
  const r=HRL.todos().filter(l=>[l.nombre,l.email,l.tel,l.folio,HRLPase.clave(l)].join(" ").toLowerCase().includes(q)).slice(0,8);
- $("sLista").innerHTML=r.length?r.map(l=>`<li><div><b>${esc(l.nombre)}</b><small>${esc(HRLPase.clave(l))} · ${esc(HRL.nombreCiudad(l.ciudad)||"sin ciudad")}${l.asistio?" · ya entró":""}</small></div><button class="b" type="button" data-entra="${esc(l.id)}" ${l.asistio?"disabled":""}>${l.asistio?"Ya entró":"Marcar llegada"}</button></li>`).join(""):'<li><span>No está en este panel. Si se registró desde su celular, escanea su pasaporte o dale de alta con «Nuevo registro».</span></li>';
+ $("sLista").innerHTML=r.length?r.map(l=>`<li><div><b>${esc(l.nombre)}</b><small>${esc(HRLPase.clave(l))} · ${esc(nomEvento(l)||"sin evento")}${l.asistio?" · ya entró":""}</small></div><button class="b" type="button" data-entra="${esc(l.id)}" ${l.asistio?"disabled":""}>${l.asistio?"Ya entró":"Marcar llegada"}</button></li>`).join(""):'<li><span>No está en este panel. Si se registró desde su celular, escanea su pasaporte o dale de alta con «Nuevo registro».</span></li>';
 });
 $("sLista").addEventListener("click",e=>{const b=e.target.closest("[data-entra]");if(!b)return;const l=HRL.obtener(b.dataset.entra);if(l){entrar({id:l.id});$("sBuscar").dispatchEvent(new Event("input"))}});
-$("escanear").addEventListener("click",()=>{contarEntradas();$("dlgScan").showModal()});
+$("escanear").addEventListener("click",()=>{prepararEntrada();$("dlgScan").showModal()});
 $("sCerrar").addEventListener("click",()=>$("dlgScan").close());
 $("dlgScan").addEventListener("close",apagar);
 /* lector de códigos 2D conectado por USB o Bluetooth: escribe el código como teclado y termina con Enter */
@@ -603,7 +637,7 @@ document.addEventListener("keydown",e=>{
  if(e.key.length===1){lect+=e.key;if(/^HRL/i.test(lect)){e.preventDefault();e.stopPropagation()}}
 },true);
 $("sBuscar").addEventListener("keydown",e=>{const v=$("sBuscar").value.trim();if(e.key==="Enter"&&/^HRL/i.test(v)){e.preventDefault();$("sBuscar").value="";$("sLista").innerHTML="";leido(v)}});
-$("sCiudad").addEventListener("change",()=>$("sCiudad").blur());
+$("sEvento").addEventListener("change",()=>$("sEvento").blur());
 
 
 /* rutas */
@@ -614,7 +648,7 @@ function ruta(){
 }
 addEventListener("hashchange",ruta);
 /* registros nuevos desde la landing abierta en otra pestaña */
-addEventListener("storage",e=>{if(e.key===HRL.KEY){abierto?pintarPerfil():pintarLista();if(!abierto)toast("Llegó un registro nuevo")}});
+addEventListener("storage",e=>{if(e.key===HRLLand.KEY&&!abierto)pintarLista();if(e.key===HRL.KEY){abierto?pintarPerfil():pintarLista();if(!abierto)toast("Llegó un registro nuevo")}});
 ruta();
 }
 </script>

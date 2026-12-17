@@ -79,8 +79,20 @@ nav .btn{min-height:44px;padding:0 20px;font-size:15px;box-shadow:none}
 .hero h1 em{font-style:normal;color:var(--rojo)}
 .lede{font-size:clamp(18px,1.6vw,21px);max-width:36ch;color:#f3e7d3e6}
 .facts{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;color:var(--oro2);list-style:none;margin:0;padding:0}
-.facts li{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.facts li{display:inline-flex;align-items:center;gap:8px}
 .facts svg{width:18px;height:18px;flex:none}
+.ver-mapa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--oro);color:var(--oro2);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .15s}
+.ver-mapa:hover{background:#c9a24b26}
+.ver-mapa svg{width:18px;height:18px;flex:none}
+.pass .ver-mapa{color:var(--vino)}
+.donde{display:grid;gap:4px;justify-items:start;margin:0 0 16px;padding:12px 14px;border-radius:14px;background:#4a0e180d;font-size:15px;line-height:1.4;color:var(--texto)}
+.donde b{color:var(--vino)}
+.donde .ver-mapa{margin-top:6px}
+.donde:empty{display:none}
+.otras{display:grid;gap:8px;margin-top:16px}
+.otras p{font-weight:700;color:var(--vino);font-size:15px}
+.sin-vip #accesos .tier.v,.sin-vip #accesos .head p{display:none}
+.sin-vip .tiers{grid-template-columns:minmax(0,560px)}
 
 .pass{position:relative;background:var(--crema);color:var(--tinta);border-radius:22px;padding:26px clamp(20px,2.4vw,30px) 24px;box-shadow:0 30px 60px -20px #000000b3}
 .pass::before,.pass::after{content:"";position:absolute;top:66px;width:22px;height:22px;border-radius:50%;background:var(--vino2)}
@@ -286,9 +298,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     <div class="pass" id="registro">
       <div class="top"><b>Pasaporte General</b><span id="cupo">Acceso general gratis</span></div>
 
+      <div class="step" id="paso0">
+        <h3 id="cerTitulo"></h3>
+        <p class="sub" id="cerTexto"></p>
+        <div class="otras" id="cerOtras"></div>
+      </div>
+
       <div class="step on" id="paso1">
         <h3>Aparta tu lugar</h3>
-        <p class="sub">Tus datos y tu ciudad. Te confirmamos todo por WhatsApp.</p>
+        <p class="sub" id="sub1">Tus datos y tu ciudad. Te confirmamos todo por WhatsApp.</p>
         <form id="form" novalidate>
           <div class="field">
             <label for="nombre">Nombre completo</label>
@@ -310,15 +328,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
             </div>
             <div class="err" id="e-tel">Escribe tu número a 10 dígitos, sin espacios.</div>
           </div>
-          <div class="field">
+          <div class="field" id="campoCiudad">
             <fieldset class="ciudades" id="ciudad" aria-describedby="e-ciudad">
               <legend>¿A qué evento vas?</legend>
-              <label><input type="radio" name="ciudad" value="gdl"><span>Guadalajara</span></label>
-              <label><input type="radio" name="ciudad" value="qro"><span>Querétaro</span></label>
-              <label><input type="radio" name="ciudad" value="pue"><span>Puebla</span></label>
             </fieldset>
             <div class="err" id="e-ciudad">Elige la ciudad del evento.</div>
           </div>
+          <div class="donde" id="donde1" aria-live="polite"></div>
           <button class="btn" type="submit" id="enviar">Apartar mi lugar gratis</button>
           <p class="fine">Sin costo. Usamos tus datos solo para avisarte del evento.</p>
         </form>
@@ -332,7 +348,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
             <p class="folio">Pase <b id="okFolio">PG-000000</b> · Acceso general</p>
           </div>
         </div>
-        <p class="sub">Te escribimos por WhatsApp con fecha, sede y tu confirmación.</p>
+        <p class="sub" id="sub2"></p>
+        <div class="donde" id="donde2"></div>
         <div class="pdl"><img id="paseImg2" alt="Tu Pasaporte General con tu código QR" width="90" height="160"><div><p><b>Tu Pasaporte General</b>Con este código QR entras al evento. Guárdalo en tu celular o imprímelo.</p><button class="btn" type="button" data-bajar>Descargar mi pasaporte</button></div></div>
         <div class="vip">
           <p class="t">¿Quieres mejorar tu acceso a VIP?</p>
@@ -358,6 +375,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
           </div>
         </div>
         <p class="sub" id="finTexto"></p>
+        <div class="donde" id="donde3"></div>
         <div class="pdl"><img id="paseImg3" alt="Tu Pasaporte General con tu código QR" width="90" height="160"><div><p><b>Tu Pasaporte General</b>Con este código QR entras al evento. Guárdalo en tu celular o imprímelo.</p><button class="btn" type="button" data-bajar>Descargar mi pasaporte</button></div></div>
         <a class="btn" href="#agenda" style="width:100%">Ver qué pasará ese día</a>
       </div>
@@ -455,7 +473,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <footer>
   <div class="wrap">
     <img class="firma" src="img/rui-firma.png" alt="Rui Machalele" loading="lazy">
-    <span>HAZ RUI-DO LIVE · Instagram @rui_machalele_official<br>Prototipo: fechas y sedes por confirmar.</span>
+    <span>HAZ RUI-DO LIVE · Instagram @rui_machalele_official<span id="pieNota"><br>Fechas y sedes por confirmar.</span></span>
     <a class="panel-btn" href="crm.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Panel de registros</a>
   </div>
 </footer>
@@ -463,6 +481,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <div class="sticky" id="sticky"><span>Haz Rui-do Live<br>Acceso general gratis</span><a class="btn" href="#registro">Apartar mi lugar</a></div>
 
 <script src="datos.js"></script>
+<script src="landings.js"></script>
 <script src="lib/qrcode.js"></script>
 <script src="pasaporte.js"></script>
 <script src="fondo.js"></script>
@@ -476,8 +495,13 @@ if(window.HRLSeda){
   const el=document.querySelector(sel);if(el&&HRLSeda(el,op))el.classList.add("conseda");
  });
 }
-/* Edita aquí los datos del evento cuando estén confirmados */
-const EVENTO={ciudad:"Guadalajara, Querétaro y Puebla",fecha:"Fechas por anunciar",sede:"Sedes por anunciar"};
+/* Ciudad, lugar, fecha y mapa se editan en /landings, no aquí.
+   /1 … /6 muestran un solo evento; la dirección principal deja elegir entre los activos. */
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const N=HRLLand.desdeRuta(location.pathname);
+const activas=HRLLand.todas().filter(e=>HRLLand.estado(e)==="activa");
+let EV=N?HRLLand.obtener(N):activas.length===1?activas[0]:null;
+const enlista=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a[a.length-1];
 
 const ic={
  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
@@ -491,7 +515,22 @@ const ic={
 const $=id=>document.getElementById(id);
 const lista=(el,arr,icon)=>{$(el).innerHTML=arr.map(t=>`<li>${icon}<span>${t}</span></li>`).join("")};
 
-$("facts").innerHTML=[[ic.pin,EVENTO.ciudad],[ic.cal,EVENTO.fecha],[ic.sede,EVENTO.sede]].map(f=>`<li>${f[0]}${f[1]}</li>`).join("");
+const botonMapa=e=>{const u=e&&HRLLand.limpiarMapa(e.mapa);return u?`<a class="ver-mapa" href="${esc(u)}" target="_blank" rel="noopener">${ic.pin}Ver ubicación</a>`:""};
+function pintarEvento(){
+ const ciudades=enlista([...new Set(activas.map(e=>e.ciudad))]);
+ const d=EV?{ciudad:EV.ciudad||"Ciudad por anunciar",fecha:HRLLand.fechaLarga(EV)||"Fecha por anunciar",sede:EV.lugar||"Sede por anunciar"}
+  :{ciudad:ciudades||"Ciudades por anunciar",fecha:activas.some(e=>e.fecha)?"Elige tu ciudad para ver la fecha":"Fechas por anunciar",sede:activas.some(e=>e.lugar)?"":"Sedes por anunciar"};
+ const mapa=botonMapa(EV);
+ $("facts").innerHTML=[[ic.pin,d.ciudad],[ic.cal,d.fecha],[ic.sede,d.sede]].filter(f=>f[1]).map(f=>`<li>${f[0]}<span>${esc(f[1])}</span></li>`).join("")+(mapa?`<li>${mapa}</li>`:"");
+ const donde=EV&&(EV.fecha||EV.lugar)?`${EV.fecha?`<b>${esc(HRLLand.fechaLarga(EV))}</b>`:""}${EV.lugar?`<span>${esc(EV.lugar)}${EV.direccion?"<br>"+esc(EV.direccion):""}</span>`:""}${mapa}`:"";
+ /* en /1 … /6 los datos ya están arriba, junto al título */
+ $("donde1").innerHTML=N?"":donde;$("donde2").innerHTML=$("donde3").innerHTML=donde;
+ $("sub2").textContent=EV&&EV.fecha&&EV.lugar?"Te esperamos. También te mandamos tu confirmación por WhatsApp.":"Te escribimos por WhatsApp con fecha, sede y tu confirmación.";
+ $("pieNota").hidden=!!(EV&&EV.fecha&&EV.lugar);
+ document.documentElement.classList.toggle("sin-vip",!!EV&&!EV.vip);
+}
+pintarEvento();
+if(N&&EV.ciudad)document.title="HAZ RUI-DO LIVE "+EV.ciudad+" · Aparta tu lugar gratis";
 
 const letras=[
  ["R","Reconoce tu historia","Encuentra en lo que viviste el hilo que te hace único: origen, obstáculo y giro.","Mapa de tu historia"],
@@ -514,15 +553,23 @@ $("nums").innerHTML=[
  ["Synergy 2026","conferencista en Expo Guadalajara","Oct. 2026"]
 ].map(n=>`<div class="num"><b>${n[0]}</b><span>${n[1]}</span><small>${n[2]}</small></div>`).join("");
 
+const conVip=!EV||EV.vip;
+const cuandoDonde=()=>{
+ const pendiente=" Estamos cerrando fechas y sedes; quienes se registran aquí se enteran primero por WhatsApp.";
+ if(!EV)return activas.length?"En "+esc(enlista([...new Set(activas.map(e=>e.ciudad))]))+". Elige tu ciudad al registrarte."+(activas.every(e=>e.fecha&&e.lugar)?"":pendiente):"Muy pronto."+pendiente;
+ if(!EV.ciudad)return"Muy pronto."+pendiente;
+ const t="En "+esc(EV.ciudad)+(EV.fecha?": "+esc(HRLLand.fechaLarga(EV)):"")+(EV.lugar?", en "+esc(EV.lugar)+(EV.direccion?" ("+esc(EV.direccion)+")":""):"");
+ return t+(/\.$/.test(t)?"":".")+(EV.fecha&&EV.lugar?"":pendiente);
+};
 $("faqs").innerHTML=[
- ["¿De verdad es gratis?","Sí. El acceso general no tiene costo; solo aparta tu lugar con tus datos. El VIP es una mejora opcional."],
- ["¿Cuándo y dónde es?","En "+EVENTO.ciudad+". Elige tu ciudad al registrarte. Estamos cerrando fechas y sedes; quienes se registran aquí se enteran primero por WhatsApp."],
+ ["¿De verdad es gratis?","Sí. El acceso general no tiene costo; solo aparta tu lugar con tus datos."+(conVip?" El VIP es una mejora opcional.":"")],
+ ["¿Cuándo y dónde es?",cuandoDonde()],
  ["¿Cómo entro al evento?","Al registrarte descargas tu Pasaporte General, con un código QR solo tuyo. Muéstralo en la entrada desde tu celular o impreso. Si vas con alguien, cada persona necesita su propio registro."],
  ["¿Qué incluye el acceso VIP?","El libro Haz que suceda de regalo y una sesión grupal de preguntas y respuestas de 30 minutos con Rui, antes del evento, y una foto con Rui al final del evento. Es una reunión en grupo con los demás asistentes VIP, no una sesión individual. Cuesta $1,000, o $1,600 el pase doble para dos personas. Lo eliges al terminar tu registro."],
  ["¿Necesito tener un negocio o seguidores?","No. Necesitas una historia y ganas de contarla. También sirve si ya emprendes y quieres que te conozcan más."],
  ["¿Tendré que hablar en público?","No subirás al escenario. Los ejercicios son en tu lugar y en grupos pequeños."],
  ["¿Qué tengo que llevar?","Tu celular, algo para escribir y tu historia, aunque todavía no sepas cómo contarla."]
-].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+].filter(f=>conVip||!f[0].includes("VIP")).map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
 
 /* registro */
 const form=$("form");
@@ -533,9 +580,14 @@ const reglas={
  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
  tel:v=>{const d=v.replace(/\D/g,"");return $("lada").value==="+52"?d.length===10:d.length>=7&&d.length<=12}
 };
-const ciudadElegida=()=>(form.querySelector('input[name="ciudad"]:checked')||{}).value||"";
-const revisarCiudad=()=>{const ok=!!ciudadElegida();$("ciudad").closest(".field").classList.toggle("bad",!ok);return ok};
-form.querySelectorAll('input[name="ciudad"]').forEach(r=>r.addEventListener("change",revisarCiudad));
+/* en la principal se elige evento; en una landing numerada ya está definido */
+if(EV){$("campoCiudad").remove();$("sub1").textContent=EV.ciudad?"Evento en "+EV.ciudad+". Te confirmamos todo por WhatsApp.":""}
+else{
+ const repetida=e=>activas.filter(x=>x.ciudad===e.ciudad).length>1;
+ $("ciudad").insertAdjacentHTML("beforeend",activas.map(e=>`<label><input type="radio" name="ciudad" value="${e.n}"><span>${esc(e.ciudad)}${repetida(e)&&e.fecha?"<br><small>"+esc(HRLLand.fechaCorta(e))+"</small>":""}</span></label>`).join(""));
+}
+const revisarCiudad=()=>{const ok=!!EV;if(!$("ciudad"))return ok;$("ciudad").closest(".field").classList.toggle("bad",!ok);return ok};
+form.querySelectorAll('input[name="ciudad"]').forEach(r=>r.addEventListener("change",()=>{EV=HRLLand.obtener(r.value);pintarEvento();revisarCiudad()}));
 const revisar=id=>{const el=$(id),bien=reglas[id](el.value);el.closest(".field").classList.toggle("bad",!bien);el.setAttribute("aria-invalid",String(!bien));return bien};
 Object.keys(reglas).forEach(id=>{
  $(id).addEventListener("blur",()=>{if($(id).value)revisar(id)});
@@ -544,8 +596,26 @@ Object.keys(reglas).forEach(id=>{
 $("tel").addEventListener("input",e=>{e.target.value=e.target.value.replace(/[^\d ]/g,"")});
 
 let actual=null;
-const paso=n=>{["paso1","paso2","paso3"].forEach((p,i)=>$(p).classList.toggle("on",i===n-1));if(n>1)$("paso"+n).focus({preventScroll:true})};
+const paso=n=>{["paso0","paso1","paso2","paso3"].forEach((p,i)=>$(p).classList.toggle("on",i===n));if(n>1)$("paso"+n).focus({preventScroll:true})};
 const primerNombre=s=>s.trim().split(/\s+/)[0];
+
+/* registro cerrado: espacio libre, en pausa, lleno o con el evento ya pasado */
+function cerrar(estado){
+ const en=EV&&EV.ciudad?" en "+EV.ciudad:"",otras=activas.filter(e=>!EV||e.n!==EV.n);
+ const t={
+  pausada:["El registro está en pausa","Por ahora no estamos apartando lugares"+en+". Vuelve pronto."],
+  lleno:["Se llenó el cupo","Ya no quedan lugares para el evento"+en+"."],
+  termino:["Este evento ya pasó","Gracias a quienes hicieron ruido con nosotros"+en+"."],
+  libre:["Muy pronto, un nuevo evento","Estamos preparando la siguiente ciudad."]
+ }[estado];
+ $("cerTitulo").textContent=t[0];$("cerTexto").textContent=(EV&&EV.mensaje)||t[1];
+ $("cerOtras").innerHTML=otras.length?"<p>Aparta tu lugar en otra fecha</p>"+otras.map(e=>`<a class="btn" href="/${e.n}">${esc(e.ciudad)}${e.fecha?" · "+esc(HRLLand.fechaCorta(e)):""}</a>`).join(""):"";
+ $("cupo").textContent="Registro cerrado";document.querySelector(".pill").innerHTML="<i></i>Registro cerrado";
+ document.querySelectorAll('a.btn[href="#registro"]').forEach(a=>{a.textContent=otras.length?"Ver otras fechas":"Ver el registro"});
+ paso(0);
+}
+const estadoHoy=()=>EV?HRLLand.estado(HRLLand.obtener(EV.n)):activas.length?"activa":"libre";
+if(estadoHoy()!=="activa")cerrar(estadoHoy());
 
 form.addEventListener("submit",e=>{
  e.preventDefault();
@@ -553,15 +623,16 @@ form.addEventListener("submit",e=>{
  const okCiudad=revisarCiudad();
  if(malos.length){$(malos[0]).focus();return}
  if(!okCiudad){form.querySelector('input[name="ciudad"]').focus();return}
+ if(estadoHoy()!=="activa"){cerrar(estadoHoy());return}
  const btn=$("enviar");btn.disabled=true;btn.textContent="Apartando tu lugar…";
- const datos={nombre:form.nombre.value.trim().replace(/\s+/g," "),email:form.email.value.trim().toLowerCase(),tel:form.lada.value+" "+form.tel.value.replace(/\D/g,""),ciudad:ciudadElegida(),utm};
+ const datos={nombre:form.nombre.value.trim().replace(/\s+/g," "),email:form.email.value.trim().toLowerCase(),tel:form.lada.value+" "+form.tel.value.replace(/\D/g,""),evento:HRLLand.copia(EV),landing:String(N),utm};
  setTimeout(()=>{
-  const previo=HRL.porEmail(datos.email);
-  if(previo){HRL.actualizar(previo.id,l=>{if(!l.ciudad)l.ciudad=datos.ciudad;l.historial.push({t:new Date().toISOString(),tipo:"sistema",texto:"Intentó registrarse otra vez desde la landing"})});actual=HRL.obtener(previo.id);$("okNombre").textContent="¡"+primerNombre(previo.nombre)+", ya tenías tu lugar!"}
-  else{actual=HRL.crear(datos);$("okNombre").textContent="¡Listo, "+primerNombre(datos.nombre)+"! Tu lugar está apartado."}
+  const previo=HRL.porEmail(datos.email,datos.evento.id);
+  if(previo){HRL.actualizar(previo.id,l=>{l.historial.push({t:new Date().toISOString(),tipo:"sistema",texto:"Intentó registrarse otra vez desde la landing"})});actual=HRL.obtener(previo.id);$("okNombre").textContent="¡"+primerNombre(previo.nombre)+", ya tenías tu lugar!"}
+  else{actual=HRL.crear(datos,"Se registró desde la landing "+(N?"/"+N:"principal")+" para "+HRLLand.nombre(EV));$("okNombre").textContent="¡Listo, "+primerNombre(datos.nombre)+"! Tu lugar está apartado."}
   $("okFolio").textContent=HRLPase.clave(actual);$("finFolio").textContent=HRLPase.clave(actual);prepararPase(actual);
   btn.disabled=false;btn.textContent="Apartar mi lugar gratis";
-  if(actual.acceso!=="general"){fin(true,actual.vip&&actual.vip.tipo==="doble")}else paso(2);
+  if(actual.acceso!=="general"){fin(true,actual.vip&&actual.vip.tipo==="doble")}else if(!EV.vip)fin(false);else paso(2);
  },450);
 });
 
@@ -570,7 +641,7 @@ let paseUrl="",paseNombre="";
 async function prepararPase(l){
  paseUrl="";document.querySelectorAll("[data-bajar]").forEach(b=>{b.disabled=true;b.textContent="Preparando tu pasaporte…"});
  try{
-  const cv=await HRLPase.dibujar(l,{fecha:EVENTO.fecha});
+  const cv=await HRLPase.dibujar(l,{ciudad:EV.ciudad,fecha:HRLLand.fechaLarga(EV)||"Fecha por anunciar",lugar:EV.lugar});
   const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
   paseUrl=URL.createObjectURL(blob);
   paseNombre="pasaporte-general-"+l.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".png";
@@ -585,7 +656,7 @@ document.querySelectorAll("[data-bajar]").forEach(b=>b.addEventListener("click",
 }));
 const fin=(vip,doble)=>{
  $("finTitulo").textContent=vip?(doble?"¡Pediste tu pase doble VIP!":"¡Pediste tu acceso VIP!"):"¡Nos vemos en el evento!";
- $("finTexto").textContent=vip?"Te escribimos por WhatsApp para completar tu "+(doble?"pase doble ($1,600 para 2 personas)":"acceso VIP ($1,000)")+": "+(doble?"sus libros, su lugar":"tu libro, tu lugar")+" en la sesión grupal de preguntas y respuestas con Rui, antes del evento, y "+(doble?"su foto":"tu foto")+" con Rui al final.":"Tu acceso general está apartado. Te escribimos por WhatsApp con fecha y sede.";
+ $("finTexto").textContent=vip?"Te escribimos por WhatsApp para completar tu "+(doble?"pase doble ($1,600 para 2 personas)":"acceso VIP ($1,000)")+": "+(doble?"sus libros, su lugar":"tu libro, tu lugar")+" en la sesión grupal de preguntas y respuestas con Rui, antes del evento, y "+(doble?"su foto":"tu foto")+" con Rui al final.":"Tu acceso general está apartado. "+(EV.fecha&&EV.lugar?"También te mandamos tu confirmación por WhatsApp.":"Te escribimos por WhatsApp con fecha y sede.");
  if(vip)$("finTexto").textContent+=" Mientras, tu Pasaporte General ya te da la entrada.";
  $("cupo").textContent=vip?"Acceso VIP solicitado":"Acceso general apartado";
  paso(3);

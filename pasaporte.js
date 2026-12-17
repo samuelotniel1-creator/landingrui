@@ -42,7 +42,7 @@
   const clave = (l) => "PG-" + String(l.id || "").slice(-6).toUpperCase();
 
   const codigo = (l) =>
-    PRE2 + b32e(JSON.stringify({ i: l.id, n: l.nombre, e: l.email, t: l.tel, c: l.ciudad || "" }));
+    PRE2 + b32e(JSON.stringify({ i: l.id, n: l.nombre, e: l.email, t: l.tel, c: l.ciudad || "", v: (l.evento && l.evento.id) || "", l: l.landing || "" }));
 
   const leer = (txt) => {
     try {
@@ -56,13 +56,11 @@
         o = JSON.parse(b64d(txt.slice(k + PRE.length)));
       }
       if (!o || !o.i || !o.n) return null;
-      return { id: String(o.i), nombre: String(o.n), email: String(o.e || ""), tel: String(o.t || ""), ciudad: String(o.c || "") };
+      return { id: String(o.i), nombre: String(o.n), email: String(o.e || ""), tel: String(o.t || ""), ciudad: String(o.c || ""), evento: String(o.v || ""), landing: String(o.l || "") };
     } catch (e) {
       return null;
     }
   };
-
-  const CIUDAD = { gdl: "Guadalajara", qro: "Querétaro", pue: "Puebla" };
 
   /* Divide un texto en renglones que quepan en el ancho */
   const renglones = (ctx, texto, ancho, max) => {
@@ -88,7 +86,14 @@
     ctx.closePath();
   };
 
-  /* Dibuja el pasaporte en un canvas de 1080 × 1920 (pantalla de celular) */
+  /* Achica la letra hasta que el texto quepa en un renglón */
+  const ajustar = (ctx, texto, tam, peso, ancho) => {
+    do { ctx.font = `${peso} ${tam}px "DM Sans", sans-serif`; } while (ctx.measureText(texto).width > ancho && --tam > 24);
+    return renglones(ctx, texto, ancho, 1)[0] || "";
+  };
+
+  /* Dibuja el pasaporte en un canvas de 1080 × 1920 (pantalla de celular).
+     evento: { ciudad, fecha, lugar } ya escritos como se van a leer */
   async function dibujar(l, evento) {
     evento = evento || {};
     try {
@@ -149,8 +154,7 @@
     lin.forEach((t, i) => ctx.fillText(t, W / 2, 680 + i * (tam + 10)));
     const yDato = 680 + lin.length * (tam + 10) + 6;
     ctx.fillStyle = "#d9c3a8";
-    ctx.font = '400 40px "DM Sans", sans-serif';
-    ctx.fillText([CIUDAD[l.ciudad] || "", evento.fecha || ""].filter(Boolean).join(" · "), W / 2, yDato);
+    ctx.fillText(ajustar(ctx, [evento.ciudad, evento.fecha].filter(Boolean).join(" · "), 40, 400, W - 240), W / 2, yDato);
 
     /* QR */
     const qr = window.qrcode(0, "M");
@@ -169,9 +173,10 @@
     ctx.font = '700 48px "DM Sans", sans-serif';
     ctx.fillText(clave(l), W / 2, qy + caja + 80);
 
+    if (evento.lugar) ctx.fillText(ajustar(ctx, evento.lugar, 40, 700, W - 180), W / 2, 1586);
     ctx.fillStyle = "#F3E7D3";
     ctx.font = '400 38px "DM Sans", sans-serif';
-    ["Muestra este código en la entrada.", "Es personal: uno por persona.", "Acceso general sin costo."].forEach((t, i) => ctx.fillText(t, W / 2, 1640 + i * 54));
+    ["Muestra este código en la entrada.", "Es personal: uno por persona.", "Acceso general sin costo."].forEach((t, i) => ctx.fillText(t, W / 2, (evento.lugar ? 1656 : 1640) + i * 54));
     ctx.fillStyle = "#C9A24B";
     ctx.font = '400 30px "DM Sans", sans-serif';
     ctx.fillText(evento.web || "rui-do-live.vercel.app", W / 2, 1830);
