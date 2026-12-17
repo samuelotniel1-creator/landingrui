@@ -127,6 +127,11 @@ input:focus,select:focus{border-color:var(--vino);outline:none;box-shadow:0 0 0 
 .vip li svg{width:20px;height:20px;margin-top:2px}
 .vip .btn{min-height:50px;font-size:16px}
 .center{text-align:center}
+.pdl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:center;margin:4px 0 16px;padding:12px;border-radius:16px;background:#fff;border:1.5px solid #4a0e1826}
+.pdl img{width:90px;height:160px;border-radius:10px;object-fit:cover;background:var(--vino);display:block}
+.pdl p{margin:0 0 10px;font-size:14.5px;line-height:1.4;color:var(--gris)}
+.pdl p b{display:block;color:var(--vino);font-size:16px}
+.pdl .btn{width:100%;min-height:46px;font-size:15px}
 
 .story{background:var(--crema);color:var(--tinta);overflow-x:clip}
 .story .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:center}
@@ -279,7 +284,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     </div>
 
     <div class="pass" id="registro">
-      <div class="top"><b>Pasaporte Rui-do</b><span id="cupo">Acceso general gratis</span></div>
+      <div class="top"><b>Pasaporte General</b><span id="cupo">Acceso general gratis</span></div>
 
       <div class="step on" id="paso1">
         <h3>Aparta tu lugar</h3>
@@ -324,10 +329,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
           <svg class="seal" viewBox="0 0 120 120" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="60" cy="60" r="54" stroke-width="4"/><circle cx="60" cy="60" r="44" stroke-width="1.5" stroke-dasharray="4 5"/><path d="M38 61l15 15 30-32" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <div>
             <h3 id="okNombre">¡Tu lugar está apartado!</h3>
-            <p class="folio">Folio <b id="okFolio">HRL-0000</b> · Acceso general</p>
+            <p class="folio">Pase <b id="okFolio">PG-000000</b> · Acceso general</p>
           </div>
         </div>
         <p class="sub">Te escribimos por WhatsApp con fecha, sede y tu confirmación.</p>
+        <div class="pdl"><img id="paseImg2" alt="Tu Pasaporte General con tu código QR" width="90" height="160"><div><p><b>Tu Pasaporte General</b>Con este código QR entras al evento. Guárdalo en tu celular o imprímelo.</p><button class="btn" type="button" data-bajar>Descargar mi pasaporte</button></div></div>
         <div class="vip">
           <p class="t">¿Quieres mejorar tu acceso a VIP?</p>
           <ul>
@@ -348,10 +354,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
           <svg class="seal" viewBox="0 0 120 120" fill="none" stroke="#C9A24B" aria-hidden="true"><circle cx="60" cy="60" r="54" stroke-width="4"/><path d="M60 26l9 21 23 2-17 15 5 22-20-12-20 12 5-22-17-15 23-2z" stroke-width="4" stroke-linejoin="round"/></svg>
           <div>
             <h3 id="finTitulo">¡Listo!</h3>
-            <p class="folio">Folio <b id="finFolio">HRL-0000</b></p>
+            <p class="folio">Pase <b id="finFolio">PG-000000</b></p>
           </div>
         </div>
         <p class="sub" id="finTexto"></p>
+        <div class="pdl"><img id="paseImg3" alt="Tu Pasaporte General con tu código QR" width="90" height="160"><div><p><b>Tu Pasaporte General</b>Con este código QR entras al evento. Guárdalo en tu celular o imprímelo.</p><button class="btn" type="button" data-bajar>Descargar mi pasaporte</button></div></div>
         <a class="btn" href="#agenda" style="width:100%">Ver qué pasará ese día</a>
       </div>
     </div>
@@ -456,6 +463,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <div class="sticky" id="sticky"><span>Haz Rui-do Live<br>Acceso general gratis</span><a class="btn" href="#registro">Apartar mi lugar</a></div>
 
 <script src="datos.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="pasaporte.js"></script>
 <script src="fondo.js"></script>
 <script>
 {
@@ -495,7 +504,7 @@ $("letras").innerHTML=letras.map(l=>`<li><span class="L" aria-hidden="true">${l[
 
 lista("si",["Tienes una historia que puede ayudar a otros, pero sigue guardada en el cajón.","Emprendes o eres profesional y tu negocio crece lento porque nadie conoce a la persona detrás.","Te da miedo mostrarte, o crees que solo los famosos tienen micrófono."],ic.ok);
 lista("no",["Buscas dinero fácil sin mostrar la cara.","Quieres solo escuchar, sin hacer los ejercicios.","Crees que tu historia tiene que ser perfecta para contarse."],ic.no);
-lista("tGeneral",["El evento completo con el método R.U.I.-D.O.","Ejercicios para estructurar tu historia.","Tu Pasaporte Rui-do con los cinco sellos.","Comunidad de personas que decidieron hacer ruido."],ic.oro);
+lista("tGeneral",["El evento completo con el método R.U.I.-D.O.","Ejercicios para estructurar tu historia.","Tu Pasaporte General con código QR personal para entrar.","Comunidad de personas que decidieron hacer ruido."],ic.oro);
 lista("tVip",["El libro <i>Haz que suceda</i> de regalo.","Sesión grupal de preguntas y respuestas de 30 minutos con Rui, antes del evento.","Foto con Rui al final del evento, solo para asistentes VIP.","En la sesión solo participan asistentes VIP: grupo reducido para que puedas preguntar."],ic.star);
 
 $("nums").innerHTML=[
@@ -508,6 +517,7 @@ $("nums").innerHTML=[
 $("faqs").innerHTML=[
  ["¿De verdad es gratis?","Sí. El acceso general no tiene costo; solo aparta tu lugar con tus datos. El VIP es una mejora opcional."],
  ["¿Cuándo y dónde es?","En "+EVENTO.ciudad+". Elige tu ciudad al registrarte. Estamos cerrando fechas y sedes; quienes se registran aquí se enteran primero por WhatsApp."],
+ ["¿Cómo entro al evento?","Al registrarte descargas tu Pasaporte General, con un código QR solo tuyo. Muéstralo en la entrada desde tu celular o impreso. Si vas con alguien, cada persona necesita su propio registro."],
  ["¿Qué incluye el acceso VIP?","El libro Haz que suceda de regalo y una sesión grupal de preguntas y respuestas de 30 minutos con Rui, antes del evento, y una foto con Rui al final del evento. Es una reunión en grupo con los demás asistentes VIP, no una sesión individual. Cuesta $1,000, o $1,600 el pase doble para dos personas. Lo eliges al terminar tu registro."],
  ["¿Necesito tener un negocio o seguidores?","No. Necesitas una historia y ganas de contarla. También sirve si ya emprendes y quieres que te conozcan más."],
  ["¿Tendré que hablar en público?","No subirás al escenario. Los ejercicios son en tu lugar y en grupos pequeños."],
@@ -549,15 +559,34 @@ form.addEventListener("submit",e=>{
   const previo=HRL.porEmail(datos.email);
   if(previo){HRL.actualizar(previo.id,l=>{if(!l.ciudad)l.ciudad=datos.ciudad;l.historial.push({t:new Date().toISOString(),tipo:"sistema",texto:"Intentó registrarse otra vez desde la landing"})});actual=HRL.obtener(previo.id);$("okNombre").textContent="¡"+primerNombre(previo.nombre)+", ya tenías tu lugar!"}
   else{actual=HRL.crear(datos);$("okNombre").textContent="¡Listo, "+primerNombre(datos.nombre)+"! Tu lugar está apartado."}
-  $("okFolio").textContent=actual.folio;$("finFolio").textContent=actual.folio;
+  $("okFolio").textContent=HRLPase.clave(actual);$("finFolio").textContent=HRLPase.clave(actual);prepararPase(actual);
   btn.disabled=false;btn.textContent="Apartar mi lugar gratis";
   if(actual.acceso!=="general"){fin(true,actual.vip&&actual.vip.tipo==="doble")}else paso(2);
  },450);
 });
 
+/* Pasaporte General con QR */
+let paseUrl="",paseNombre="";
+async function prepararPase(l){
+ paseUrl="";document.querySelectorAll("[data-bajar]").forEach(b=>{b.disabled=true;b.textContent="Preparando tu pasaporte…"});
+ try{
+  const cv=await HRLPase.dibujar(l,{fecha:EVENTO.fecha});
+  const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
+  paseUrl=URL.createObjectURL(blob);
+  paseNombre="pasaporte-general-"+l.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".png";
+  ["paseImg2","paseImg3"].forEach(i=>$(i).src=paseUrl);
+  document.querySelectorAll("[data-bajar]").forEach(b=>{b.disabled=false;b.textContent="Descargar mi pasaporte"});
+ }catch(e){document.querySelectorAll("[data-bajar]").forEach(b=>{b.textContent="No se pudo crear, intenta de nuevo";b.disabled=false})}
+}
+document.querySelectorAll("[data-bajar]").forEach(b=>b.addEventListener("click",()=>{
+ if(!paseUrl){if(actual)prepararPase(actual);return}
+ const a=document.createElement("a");a.href=paseUrl;a.download=paseNombre;document.body.appendChild(a);a.click();a.remove();
+ HRL.actualizar(actual.id,l=>{if(!l.paseDescargado){l.paseDescargado=new Date().toISOString();l.historial.push({t:l.paseDescargado,tipo:"sistema",texto:"Descargó su Pasaporte General"})}});
+}));
 const fin=(vip,doble)=>{
  $("finTitulo").textContent=vip?(doble?"¡Pediste tu pase doble VIP!":"¡Pediste tu acceso VIP!"):"¡Nos vemos en el evento!";
  $("finTexto").textContent=vip?"Te escribimos por WhatsApp para completar tu "+(doble?"pase doble ($1,600 para 2 personas)":"acceso VIP ($1,000)")+": "+(doble?"sus libros, su lugar":"tu libro, tu lugar")+" en la sesión grupal de preguntas y respuestas con Rui, antes del evento, y "+(doble?"su foto":"tu foto")+" con Rui al final.":"Tu acceso general está apartado. Te escribimos por WhatsApp con fecha y sede.";
+ if(vip)$("finTexto").textContent+=" Mientras, tu Pasaporte General ya te da la entrada.";
  $("cupo").textContent=vip?"Acceso VIP solicitado":"Acceso general apartado";
  paso(3);
 };

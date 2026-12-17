@@ -55,6 +55,7 @@
     l.legado = Object.assign({ forma: "", folio: "", fecha: "", ref: "", rfc: "" }, l.legado || {});
     if (l.acceso === "vip_pagado" && !l.vip.tipo) l.vip.tipo = "individual";
     l.historial = l.historial || [];
+    l.asistio = l.asistio || null;
     return l;
   };
 
@@ -120,6 +121,37 @@
     },
     registrar(id, tipo, texto, autor) {
       return HRL.actualizar(id, (l) => l.historial.push({ t: ahora(), tipo, texto, autor: autor || "" }));
+    },
+    /* Registra la llegada al evento. p viene del QR del Pasaporte General
+       ({id, nombre, email, tel, ciudad}) o es un registro que ya existe.
+       Si la persona se registró en otro dispositivo, se da de alta aquí. */
+    entrada(p, ciudadEvento, autor) {
+      const lista = leer();
+      const correo = String(p.email || "").toLowerCase();
+      let l = lista.find((x) => x.id === p.id) || (correo && lista.find((x) => x.email.toLowerCase() === correo)) || null;
+      let nuevo = false;
+      if (!l) {
+        if (!p.nombre) return null;
+        const t = ahora();
+        l = normalizar({
+          id: p.id, folio: siguienteFolio(lista), nombre: p.nombre, email: correo, tel: p.tel || "",
+          ciudad: p.ciudad || ciudadEvento || "", acceso: "general", vip: {}, etapa: "nuevo", vendedor: "", proxima: "",
+          utm: {}, creado: t, actualizado: t,
+          historial: [{ t, tipo: "sistema", texto: "Se dio de alta al escanear su Pasaporte General (se registró desde su celular)" }]
+        });
+        lista.unshift(l);
+        nuevo = true;
+      }
+      const ya = l.asistio && l.asistio.t ? Object.assign({}, l.asistio) : null;
+      if (!ya) {
+        const t = ahora(), dondeId = ciudadEvento || l.ciudad || "";
+        l.asistio = { t, ciudad: dondeId, por: autor || "" };
+        l.historial.push({ t, tipo: "sistema", texto: "Llegó al evento" + (dondeId ? " de " + buscar(CIUDADES, dondeId).nombre : "") + " con su Pasaporte General", autor: autor || "" });
+        if (["nuevo", "contactado", "confirmado"].includes(l.etapa)) l.etapa = "asistio";
+      }
+      l.actualizado = ahora();
+      guardar(lista);
+      return { lead: l, nuevo, ya };
     },
     borrar(id) { guardar(leer().filter((l) => l.id !== id)); },
     reemplazarTodo: guardar,
