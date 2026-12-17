@@ -100,7 +100,7 @@ input:focus,select:focus{border-color:var(--vino);outline:none;box-shadow:0 0 0 
 .field.bad input{border-color:#a3124b}
 .field.bad .err{display:block}
 .pass .btn{width:100%;margin-top:4px}
-.ciudades{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;padding:0;margin:0}
+.ciudades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:0;padding:0;margin:0}
 .ciudades legend{font-weight:700;font-size:15px;margin:0 0 6px;color:var(--vino);padding:0}
 .ciudades label{margin:0;position:relative;display:flex;align-items:center;justify-content:center;min-height:50px;border:2px solid #4a0e1833;border-radius:12px;background:#fff;font-weight:700;font-size:15.5px;color:var(--tinta);cursor:pointer;text-align:center}
 .ciudades input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
@@ -310,6 +310,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
               <legend>¿A qué evento vas?</legend>
               <label><input type="radio" name="ciudad" value="gdl"><span>Guadalajara</span></label>
               <label><input type="radio" name="ciudad" value="qro"><span>Querétaro</span></label>
+              <label><input type="radio" name="ciudad" value="pue"><span>Puebla</span></label>
             </fieldset>
             <div class="err" id="e-ciudad">Elige la ciudad del evento.</div>
           </div>
@@ -467,7 +468,7 @@ if(window.HRLSeda){
  });
 }
 /* Edita aquí los datos del evento cuando estén confirmados */
-const EVENTO={ciudad:"Guadalajara y Querétaro",fecha:"Fechas por anunciar",sede:"Sedes por anunciar"};
+const EVENTO={ciudad:"Guadalajara, Querétaro y Puebla",fecha:"Fechas por anunciar",sede:"Sedes por anunciar"};
 
 const ic={
  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',

@@ -470,7 +470,7 @@ function cargarEjemplos(){
   const hist=[{t:creado,tipo:"sistema",texto:"Se registró desde la landing"}];
   if(e[3]!=="general")hist.push({t:new Date(now-e[6]*dia+60000).toISOString(),tipo:"sistema",texto:"Pidió mejorar a VIP desde la landing"});
   e[8].forEach((h,j)=>hist.push({t:new Date(now-e[6]*dia/2+j*60000).toISOString(),tipo:h[0],texto:h[1],autor:h[2]}));
-  const ciudad=i%3===2?"qro":"gdl",dd=new Date(now-e[6]*dia/2).toISOString().slice(0,10);
+  const ciudad=["gdl","qro","pue"][i%3],dd=new Date(now-e[6]*dia/2).toISOString().slice(0,10);
   const vip=e[3]==="vip_pagado"?{tipo:i===5?"doble":"individual",forma:"transferencia",fecha:dd,ref:"SPEI 48213"+i,acomp:i===5?"Carla Ortiz":"",acompTel:i===5?"+52 3317770099":""}:{tipo:e[3]==="vip_interes"?"individual":""};
   const legado=e[4]==="legado"?{forma:i===0?"msi3":"transferencia",folio:"LEG-"+String(i+1).padStart(4,"0"),fecha:dd,ref:i===0?"Tarjeta 4821":"SPEI 77310",rfc:""}:{};
   lista.push({id:"ej"+i+now.toString(36),folio:"HRL-"+String(i+1).padStart(4,"0"),nombre:e[0],email:e[1],tel:e[2],ciudad,acceso:e[3],vip,legado,etapa:e[4],vendedor:e[5],proxima:i===1?hoyLocal():"",utm:{utm_source:e[7],utm_campaign:"live_"+ciudad},ejemplo:true,creado,actualizado:creado,historial:hist});

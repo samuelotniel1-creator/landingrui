@@ -21,7 +21,8 @@
 
   const CIUDADES = [
     { id: "gdl", nombre: "Guadalajara" },
-    { id: "qro", nombre: "Querétaro" }
+    { id: "qro", nombre: "Querétaro" },
+    { id: "pue", nombre: "Puebla" }
   ];
 
   /* Precios y comisiones acordados (IVA incluido) */

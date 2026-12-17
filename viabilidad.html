@@ -60,7 +60,7 @@ nav .btn{min-height:42px;padding:0 16px;font-size:14px}
 .esc span{font-size:14px;color:var(--oro2);margin-right:4px}
 .esc button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #c9a24b66;background:#12090b80;color:var(--crema);font:700 14.5px "DM Sans",sans-serif;cursor:pointer}
 .esc button[aria-pressed=true]{background:var(--oro);color:var(--negro);border-color:var(--oro)}
-.resp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.resp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .rc{background:#12090bcc;border:1px solid #c9a24b59;border-radius:22px;padding:24px 26px}
 .rc h3{color:var(--oro2);font-size:21px}
 .rc .big{font:800 clamp(52px,7vw,84px)/1 "Playfair Display",serif;color:var(--crema);margin:10px 0 4px;font-variant-numeric:tabular-nums}
@@ -74,7 +74,8 @@ nav .btn{min-height:42px;padding:0 16px;font-size:14px}
 .pasos li{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:18px}
 .pasos b{display:block;font-family:"Playfair Display",serif;font-size:19px;color:var(--vino);margin-bottom:6px}
 .pasos span{font-size:15px}
-.embudos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.embudos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:30px;align-items:start}
 .card{background:#fff;border:1px solid var(--linea);border-radius:20px;padding:22px}
 .card h3{margin-bottom:14px}
 .fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;margin-bottom:14px}
@@ -152,7 +153,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
 .velo{position:fixed;inset:0;background:#12090b80;z-index:35;display:none}
 .velo.on{display:block}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#ajustes,.fila .bar i,.ag .t i{transition:none}}
-@media(max-width:980px){.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}.dos{grid-template-columns:minmax(0,1fr)}.escs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.tres{grid-template-columns:minmax(0,1fr)}.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}.dos{grid-template-columns:minmax(0,1fr)}.escs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){nav ul{display:none}nav .btn{margin-left:auto}.resp,.embudos,.extra{grid-template-columns:minmax(0,1fr)}.cifras{grid-template-columns:minmax(0,1fr)}.ag{grid-template-columns:minmax(0,1fr) auto}.ag .t{grid-column:1/-1;order:3;height:20px}.fig{height:340px}}
 @media(max-width:600px){.pasos{grid-template-columns:minmax(0,1fr)}.tabla.stack thead{display:none}.tabla.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--linea)}.tabla.stack td{border:0;padding:3px 0;display:flow-root;text-align:left}.tabla.stack td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:var(--gris)}.tabla.stack td.n{text-align:left}}
 .comi{margin-top:30px;background:#ffffff10;border:1px solid #c9a24b55;border-radius:14px;padding:20px 22px;max-width:860px}.comi h3{color:var(--oro2);margin-bottom:10px}.comi p{margin:0 0 10px;line-height:1.55}.comi .nota{color:#e9d9bd;margin:0}
@@ -175,7 +176,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
 <header class="hero" id="resumen">
   <div class="band wrap">
     <h1>¿Cuántas personas tienen que entrar a <span class="brush" style="color:var(--oro2);font-size:1.1em">LEGADO</span> para que cada evento deje ganancia?</h1>
-    <p class="lede">Dos eventos de un día, de 2 a 3 horas, con un equipo de 8 personas en un salón de hotel: uno en Guadalajara y otro en Querétaro. LEGADO cuesta $8,997 y se cobra con la terminal de Mercado Pago. Todo lo de abajo se recalcula si cambias un número.</p>
+    <p class="lede">Tres eventos de un día, de 2 a 3 horas, con un equipo de 8 personas en un salón de hotel: Guadalajara, Querétaro y Puebla. LEGADO cuesta $8,997 y se cobra con la terminal de Mercado Pago. Todo lo de abajo se recalcula si cambias un número.</p>
     <div class="esc" role="group" aria-label="Escenario"><span>Escenario:</span>
       <button type="button" data-esc="conservador" aria-pressed="false">Conservador</button>
       <button type="button" data-esc="base" aria-pressed="true">Base</button>
@@ -237,7 +238,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
   <div class="wrap">
     <h2>Punto de equilibrio: ¿cuántos miembros hacen falta?</h2>
     <p class="sub" id="subEq"></p>
-    <div class="fig" id="fig"><svg id="grafica" role="img" aria-label="Ganancia según los miembros que entran a LEGADO, en Guadalajara y Querétaro"></svg></div>
+    <div class="fig" id="fig"><svg id="grafica" role="img" aria-label="Ganancia según los miembros que entran a LEGADO, en Guadalajara, Querétaro y Puebla"></svg></div>
     <div class="cifras" id="cifras"></div>
   </div>
 </section>
@@ -246,7 +247,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
   <div class="wrap">
     <h2 id="metaTit"></h2>
     <p class="sub" id="metaSub"></p>
-    <div class="dos" id="metaDos"></div>
+    <div class="tres" id="metaDos"></div>
     <p class="nota" id="metaNota" style="margin-top:18px"></p>
   </div>
 </section>
@@ -304,12 +305,14 @@ const gn=n=>`<span class="${n>=0?"pos":"neg"}">${n>=0?"Ganas ":"Pierdes "}${m$(M
 const DEF={precio:8997,vip:1000,vip2:1600,pk:30,vipCosto:300,show:45,cpl:80,org:1.5,close:12,msi:65,trf:20,vipPct:4,comiV:400,comi1:100,comi2:150,rec:16,pase:600,cafe:0,av:38000,foto:0,staff:0,escen:10000,personas:8,dia:250,hab:1500,dias:2,imprev:8,meta:100000,
  mix:[.55,.45],
  gdl:{aud:17000,cap:300,salon:45000,viat:8000,noches:0,ads:30000},
- qro:{aud:5600,cap:250,salon:38000,viat:18000,noches:2,ads:30000}};
+ qro:{aud:5600,cap:250,salon:38000,viat:18000,noches:2,ads:30000},
+ pue:{aud:9800,cap:300,salon:38000,viat:28000,noches:2,ads:30000}};
 const ESC={conservador:{show:35,cpl:110,org:.8,close:6,msi:75,trf:15,vipPct:2.5},base:{show:45,cpl:80,org:1.5,close:12,msi:65,trf:20,vipPct:4},optimista:{show:55,cpl:55,org:2.5,close:18,msi:50,trf:25,vipPct:7}};
-const CIUDAD={gdl:"Guadalajara",qro:"Querétaro"};
+const CIUDAD={gdl:"Guadalajara",qro:"Querétaro",pue:"Puebla"},KS=Object.keys(CIUDAD),COLC={gdl:"#4A0E18",qro:"#a87a12",pue:"#C2185B"};
+const lista=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a[a.length-1];
 const copia=o=>JSON.parse(JSON.stringify(o));
 let s=copia(DEF),esc="base";
-try{const g=JSON.parse(localStorage.getItem("hrl_via_v2"));if(g&&g.s){s=Object.assign(copia(DEF),g.s);esc=g.esc||"base";if(!Array.isArray(s.mix)||s.mix.length!==2){s.mix=copia(DEF).mix}}}catch(e){}
+try{const g=JSON.parse(localStorage.getItem("hrl_via_v2"));if(g&&g.s){s=Object.assign(copia(DEF),g.s);esc=g.esc||"base";if(!Array.isArray(s.mix)||s.mix.length!==2){s.mix=copia(DEF).mix}KS.forEach(k=>{s[k]=Object.assign(copia(DEF[k]),s[k]||{})})}}catch(e){}
 const guardar=()=>{try{localStorage.setItem("hrl_via_v2",JSON.stringify({s,esc}))}catch(e){}};
 
 /* Mercado Pago Point: 3.5% + IVA al instante; recargos por meses sin intereses (+IVA) */
@@ -331,12 +334,13 @@ function calc(k,x){
  return{k,org,pag,reg,lleg,asis,vip,miem,neto,fee,vipN,vipN1,vipN2,L,imp,costo,ingVip,tope:lleg>c.cap,
   gan:miem*neto+ingVip-costo,be:neto>0?(costo-ingVip)/neto:Infinity,meta:neto>0?(costo-ingVip+x.meta)/neto:Infinity};
 }
-const dos=x=>({gdl:calc("gdl",x),qro:calc("qro",x)});
+const dos=x=>Object.fromEntries(KS.map(k=>[k,calc(k,x)]));
+const suma=(R,f)=>KS.reduce((a,k)=>a+f(R[k]),0);
 const conEsc=(n)=>Object.assign(copia(s),ESC[n]);
 
 /* ---------- pintar ---------- */
 function resp(R){
- $("resp").innerHTML=["gdl","qro"].map(k=>{const r=R[k];
+ $("resp").innerHTML=KS.map(k=>{const r=R[k];
   return`<article class="rc"><h3>${CIUDAD[k]}</h3><div class="big">${isFinite(r.be)?nn(Math.ceil(r.be)):"—"}<small>miembros para no perder</small></div>
   <p>Es el ${isFinite(r.be)?pc(Math.ceil(r.be)/r.asis*100):"—"} de los <b>${nn(r.asis)}</b> asistentes que esperamos${r.tope?" (el salón se llena)":""}.</p>
   <div class="est"><p>Con el cierre que tienes puesto (${pc(s.close)}): <b>${nn(r.miem)} miembros</b>. ${gn(r.gan)}.</p><p>Para ganar ${m$(s.meta)} harían falta <b>${isFinite(r.meta)?nn(Math.ceil(r.meta)):"—"}</b> miembros.</p></div></article>`}).join("");
@@ -344,12 +348,12 @@ function resp(R){
 function cuenta(R){
 
  $("pasos").innerHTML=[
-  ["1. La audiencia",`Rui suma unos 690 mil seguidores en redes. Calculamos ${nn(s.gdl.aud)} en Guadalajara y ${nn(s.qro.aud)} en Querétaro.`],
+  ["1. La audiencia",`Rui suma unos 690 mil seguidores en redes. Calculamos ${lista(KS.map(k=>nn(s[k].aud)+" en "+CIUDAD[k]))}.`],
   ["2. Se registran",`Una parte llega sola (${pc(s.org)} de la audiencia local) y el resto, con anuncios a ${m$(s.cpl)} por registro.`],
   ["3. Llegan",`En eventos gratis no llega todo el que se anota. Contamos ${pc(s.show)}; la referencia va de 50% a 75%.`],
   ["4. Entran a LEGADO",`De quienes llegan, ${pc(s.close)} entra a LEGADO en los 14 días siguientes al evento.`]
  ].map(p=>`<li><b>${p[0]}</b><span>${p[1]}</span></li>`).join("");
- $("embudos").innerHTML=["gdl","qro"].map(k=>{const r=R[k],mx=Math.max(r.reg,1);
+ $("embudos").innerHTML=KS.map(k=>{const r=R[k],mx=Math.max(r.reg,1);
   const f=(a,v,c)=>`<div class="fila ${c||""}"><span>${a}</span><b>${nn(v)}</b><div class="bar"><i style="width:${Math.min(100,v/mx*100)}%"></i></div></div>`;
   return`<div class="card"><h3>${CIUDAD[k]}</h3>${f("Se registran ("+nn(r.org)+" solos + "+nn(r.pag)+" por anuncios)",r.reg)}${f("Llegan al evento",r.asis)}${f("Piden el pase VIP",r.vip)}${f("Entran a LEGADO",r.miem,"oro")}
   <p class="nota">${r.tope?`Llegarían ${nn(r.lleg)}, pero el salón recibe ${nn(s[k].cap)}: conviene un salón más grande o lista de espera.`:`Cupo del salón: ${nn(s[k].cap)} personas.`}</p></div>`}).join("");
@@ -361,15 +365,15 @@ function miembro(R){
  $("agua").innerHTML=fila("Lo que paga la persona (promedio)",pago,"",pago)+fila("IVA que va al SAT",pago-pago/1.16,"sale",pago)+fila("Mercado Pago (con IVA)",pr.fee,"sale",pago)+fila("Comisión del equipo de ventas",comi,"sale",pago)+fila("Reserva del pase gratis a MIL VOCES",s.pase,"sale",pago)+fila("Nos queda por miembro",neto,"final",pago);
  const nm=["Transferencia","Tarjeta de contado o débito","A 3 meses","A 6 meses"],tt=[0,tasaContado(),tasaPlan(0),tasaPlan(1)];
  $("planes").innerHTML=`<thead><tr><th>Cómo paga</th><th class="n">La persona paga</th><th class="n">Mercado Pago cobra</th><th class="n">Nos queda</th><th class="n">Contra transferencia</th></tr></thead><tbody>${tt.map((r,i)=>{const n=netoPlan(s,r,i>1),p=i>1?pl:s.precio;return`<tr><td data-l="Cómo paga">${nm[i]}</td><td class="n" data-l="La persona paga">${m$(p)}</td><td class="n" data-l="Mercado Pago cobra">${m$(p*r)} (${pc(r*100)})</td><td class="n" data-l="Nos queda">${m$(n)}</td><td class="n" data-l="Contra transferencia">${i?m$(n-netoPlan(s,0,false)):"—"}</td></tr>`}).join("")}</tbody>`;
- $("comiBox").innerHTML=`<h3>¿Cómo funciona la comisión del equipo de ventas?</h3><p>Es una cantidad fija: <b>${m$(comi)}</b> por cada persona que compra LEGADO, sin importar si paga de contado o a meses. Equivale a ${pc(comi/baseV*100)} del precio sin IVA. Se paga solo cuando la venta se cobra, nunca por registro.</p><p>Por vender un VIP individual la comisión es de <b>${m$(s.comi1)}</b> y por un pase doble, <b>${m$(s.comi2)}</b>. Si la misma persona compra VIP y LEGADO, se suman las dos.</p><p>Con ${nn(R.gdl.miem)} miembros en Guadalajara serían ${m$(R.gdl.miem*comi)}; con ${nn(R.qro.miem)} en Querétaro, ${m$(R.qro.miem*comi)}. Como se paga por venta, si el evento no vende, esta partida no cuesta. Un monto fijo es fácil de explicar al equipo, y cada venta pesa lo mismo.</p><p class="nota">Falta definir cómo se reparte entre quien cierra y quien da seguimiento. Se toma como un costo más, sin IVA adicional; el contador debe confirmar cómo se factura o se paga.</p>`;
+ $("comiBox").innerHTML=`<h3>¿Cómo funciona la comisión del equipo de ventas?</h3><p>Es una cantidad fija: <b>${m$(comi)}</b> por cada persona que compra LEGADO, sin importar si paga de contado o a meses. Equivale a ${pc(comi/baseV*100)} del precio sin IVA. Se paga solo cuando la venta se cobra, nunca por registro.</p><p>Por vender un VIP individual la comisión es de <b>${m$(s.comi1)}</b> y por un pase doble, <b>${m$(s.comi2)}</b>. Si la misma persona compra VIP y LEGADO, se suman las dos.</p><p>Con los miembros que esperamos serían ${lista(KS.map(k=>m$(R[k].miem*comi)+" en "+CIUDAD[k]+" ("+nn(R[k].miem)+")"))}. Como se paga por venta, si el evento no vende, esta partida no cuesta. Un monto fijo es fácil de explicar al equipo, y cada venta pesa lo mismo.</p><p class="nota">Falta definir cómo se reparte entre quien cierra y quien da seguimiento. Se toma como un costo más, sin IVA adicional; el contador debe confirmar cómo se factura o se paga.</p>`;
 }
 function costos(R){
  const nom={salon:"Salón del hotel",cafe:"Café y snack (no se ofrece)",av:"Audio, pantalla y luz",foto:"Foto y video (lo hace el equipo)",staff:"Registro y seguridad (lo hace el equipo)",escen:"Escenografía e impresos",equipo:`Comidas del equipo (${s.personas} personas, ${s.dias} días)`,viat:"Traslados y viáticos",hosp:`Hospedaje (${Math.ceil(s.personas/2)} habitaciones dobles, 2 personas por cuarto)`,ads:"Anuncios"};
  const col={salon:"#4A0E18",cafe:"#8a2a3a",av:"#C2185B",foto:"#e2334a",staff:"#e08a5c",escen:"#C9A24B",equipo:"#7d5a0c",viat:"#9a8580",hosp:"#b9a79d",ads:"#3a2420",imp:"#d8c9b0"};
- const keys=Object.keys(nom).filter(k=>R.gdl.L[k]||R.qro.L[k]).concat("imp");nom.imp=`Imprevistos (${pc(s.imprev)})`;
- const v=(r,k)=>k==="imp"?r.imp:r.L[k],g=R.gdl,q=R.qro;
- $("tCostos").innerHTML=`<thead><tr><th>Concepto</th><th class="n">Guadalajara</th><th class="n">Querétaro</th></tr></thead><tbody>${keys.map(k=>`<tr><td>${nom[k]}</td><td class="n">${m$(v(g,k))}</td><td class="n">${m$(v(q,k))}</td></tr>`).join("")}<tr class="tot"><td>Total del evento</td><td class="n">${m$(g.costo)}</td><td class="n">${m$(q.costo)}</td></tr><tr><td>Costo por asistente</td><td class="n">${m$(g.costo/Math.max(g.asis,1))}</td><td class="n">${m$(q.costo/Math.max(q.asis,1))}</td></tr></tbody>`;
- $("apiladas").innerHTML=`<h3>¿En qué se va el dinero?</h3>`+["gdl","qro"].map(k=>{const r=R[k];return`<p><b>${CIUDAD[k]}</b> · ${m$(r.costo)}</p><div class="apilada" role="img" aria-label="Reparto de costos en ${CIUDAD[k]}">${keys.map(c=>`<i style="width:${v(r,c)/r.costo*100}%;background:${col[c]}" title="${nom[c]}"></i>`).join("")}</div>`}).join("")+`<div class="leyenda">${keys.map(c=>`<span style="--c:${col[c]}">${nom[c]}</span>`).join("")}</div><p class="nota">Querétaro cuesta más en traslados y hospedaje porque el equipo viaja. En Guadalajara se supone que el equipo vive ahí y no necesita hotel.</p>`;
+ const keys=Object.keys(nom).filter(k=>KS.some(c=>R[c].L[k])).concat("imp");nom.imp=`Imprevistos (${pc(s.imprev)})`;
+ const v=(r,k)=>k==="imp"?r.imp:r.L[k],td=f=>KS.map(c=>`<td class="n">${m$(f(R[c]))}</td>`).join("");
+ $("tCostos").innerHTML=`<thead><tr><th>Concepto</th>${KS.map(c=>`<th class="n">${CIUDAD[c]}</th>`).join("")}</tr></thead><tbody>${keys.map(k=>`<tr><td>${nom[k]}</td>${td(r=>v(r,k))}</tr>`).join("")}<tr class="tot"><td>Total del evento</td>${td(r=>r.costo)}</tr><tr><td>Costo por asistente</td>${td(r=>r.costo/Math.max(r.asis,1))}</tr></tbody>`;
+ $("apiladas").innerHTML=`<h3>¿En qué se va el dinero?</h3>`+KS.map(k=>{const r=R[k];return`<p><b>${CIUDAD[k]}</b> · ${m$(r.costo)}</p><div class="apilada" role="img" aria-label="Reparto de costos en ${CIUDAD[k]}">${keys.map(c=>`<i style="width:${v(r,c)/r.costo*100}%;background:${col[c]}" title="${nom[c]}"></i>`).join("")}</div>`}).join("")+`<div class="leyenda">${keys.map(c=>`<span style="--c:${col[c]}">${nom[c]}</span>`).join("")}</div><p class="nota">Querétaro y Puebla cuestan más en traslados y hospedaje porque el equipo viaja; Puebla es la más lejana. En Guadalajara se supone que el equipo vive ahí y no necesita hotel.</p>`;
 }
 function vip(R){
  const r=R.gdl,base=s.vip/1.16,fee=s.vip*tasaContado();
@@ -387,25 +391,25 @@ function vip(R){
  $("vipNota").innerHTML=`Esta tabla compara el pase individual; el doble ($1,600) no está incluido. Cuánta gente lo toma a cada precio es un <b>supuesto</b>: a mayor precio, menos personas. Con el libro y extras en ${m$(s.vipCosto)}, abajo de ${m$(Math.ceil((s.vipCosto+s.comi1)/(1/1.16-tasaContado())))} el VIP pierde dinero. Un precio bajo llena el grupo de preguntas y muestra más compradores potenciales; uno alto deja más dinero por pase pero lo toma menos gente. Conviene mirar los primeros días cuántos lo toman y ajustar el precio según cómo responda la gente.`
 }
 function equilibrio(R){
- const g=R.gdl,q=R.qro,per=g.neto;
+ const g=R.gdl,per=g.neto,cad=f=>KS.map(k=>f(R[k])).join(" · ");
  $("subEq").innerHTML=`Cada miembro de LEGADO deja ${m$(per)}. Mientras no se cubran los costos del evento, se pierde dinero; la línea cruza el cero cuando ya se cubrieron. Cada punto extra de cierre equivale a unos <b>${m$(g.asis*per/100)}</b> en Guadalajara.`;
- $("cifras").innerHTML=[[nn(Math.ceil(g.be))+" y "+nn(Math.ceil(q.be)),"miembros para no perder (Guadalajara y Querétaro)"],[isFinite(g.be)?pc(Math.ceil(g.be)/g.asis*100)+" y "+pc(Math.ceil(q.be)/q.asis*100):"—","de los asistentes que tendrían que entrar"],[m$(g.gan+q.gan),"resultado de los dos eventos con tus supuestos"]].map(c=>`<div class="cif"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("");
+ $("cifras").innerHTML=[[cad(r=>isFinite(r.be)?nn(Math.ceil(r.be)):"—"),"miembros para no perder ("+lista(KS.map(k=>CIUDAD[k]))+")"],[cad(r=>isFinite(r.be)?pc(Math.ceil(r.be)/r.asis*100):"—"),"de los asistentes que tendrían que entrar"],[m$(suma(R,r=>r.gan)),"resultado de los tres eventos con tus supuestos"]].map(c=>`<div class="cif"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("");
  dibujar(R);
 }
 function dibujar(R){
  const sv=$("grafica"),W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
- const g=R.gdl,q=R.qro,mx=Math.max(20,Math.ceil(Math.max(isFinite(g.be)?g.be:0,isFinite(q.be)?q.be:0,g.miem,q.miem)*1.5/10)*10);
+ const RS=KS.map(k=>R[k]),mx=Math.max(20,Math.ceil(Math.max(...RS.map(r=>Math.max(isFinite(r.be)?r.be:0,r.miem)))*1.5/10)*10);
  const mL=W<520?56:72,mR=W<520?16:26,mT=26,mB=40,pw=W-mL-mR,ph=H-mT-mB;
  const yf=(r,n)=>n*r.neto+r.ingVip-r.costo;
- const lo=Math.min(yf(g,0),yf(q,0)),hi=Math.max(yf(g,mx),yf(q,mx),0),paso=(()=>{const raw=(hi-lo)/4,p=10**Math.floor(Math.log10(raw));return[1,2,2.5,5,10].map(f=>f*p).find(v=>v>=raw)})();
+ const lo=Math.min(...RS.map(r=>yf(r,0))),hi=Math.max(...RS.map(r=>yf(r,mx)),0),paso=(()=>{const raw=(hi-lo)/4,p=10**Math.floor(Math.log10(raw));return[1,2,2.5,5,10].map(f=>f*p).find(v=>v>=raw)})();
  const y0=Math.floor(lo/paso)*paso,y1=Math.ceil(hi/paso)*paso,X=n=>mL+n/mx*pw,Y=v=>mT+(1-(v-y0)/(y1-y0))*ph;
  let o="";
  for(let v=y0;v<=y1+1;v+=paso)o+=`<line x1="${mL}" x2="${W-mR}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===0?"#4A0E18":"#e6d9c4"}" stroke-width="${v===0?1.6:1}"/><text x="${mL-8}" y="${Y(v)+4}" text-anchor="end" font-size="12.5" fill="#6d5a55">${W<520?(v/1000)+"k":m$(v)}</text>`;
  const tk=W<520?5:10;for(let n=0;n<=mx;n+=Math.max(tk,Math.round(mx/8/tk)*tk))o+=`<text x="${X(n)}" y="${H-18}" text-anchor="middle" font-size="12.5" fill="#6d5a55">${n}</text>`;
  o+=`<text x="${mL+pw/2}" y="${H-3}" text-anchor="middle" font-size="12.5" fill="#6d5a55">Miembros que entran a LEGADO</text>`;
- [[g,"#4A0E18","Guadalajara"],[q,"#a87a12","Querétaro"]].forEach(([r,c,nm],i)=>{
+ KS.map(k=>[R[k],COLC[k],CIUDAD[k]]).forEach(([r,c,nm],i)=>{
   o+=`<line x1="${X(0)}" y1="${Y(yf(r,0))}" x2="${X(mx)}" y2="${Y(yf(r,mx))}" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`;
-  if(isFinite(r.be)&&r.be<=mx)o+=`<circle cx="${X(r.be)}" cy="${Y(0)}" r="6" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${X(r.be)}" y="${Y(0)+(i?-14:24)}" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">${nm}: ${Math.ceil(r.be)}</text>`;
+  if(isFinite(r.be)&&r.be<=mx)o+=`<circle cx="${X(r.be)}" cy="${Y(0)}" r="6" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${X(r.be)}" y="${Y(0)+[24,-14,-32][i]}" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">${nm}: ${Math.ceil(r.be)}</text>`;
   const mxn=Math.min(r.miem,mx);o+=`<circle cx="${X(mxn)}" cy="${Y(yf(r,mxn))}" r="5" fill="#fff" stroke="${c}" stroke-width="2.6"/>`;
  });
  o+=`<text x="${W-mR}" y="${mT-8}" text-anchor="end" font-size="12.5" fill="#6d5a55">Círculo blanco: miembros que esperamos con tus supuestos</text>`;
@@ -413,15 +417,15 @@ function dibujar(R){
 }
 function escenarios(){
  const nm={conservador:"Conservador",base:"Base",optimista:"Optimista"};
- $("escs").innerHTML=Object.keys(ESC).map(n=>{const R=dos(conEsc(n)),t=R.gdl.gan+R.qro.gan,p=ESC[n];
+ $("escs").innerHTML=Object.keys(ESC).map(n=>{const R=dos(conEsc(n)),t=suma(R,r=>r.gan),p=ESC[n];
   const l=(a,b)=>`<div class="l"><span>${a}</span><b>${b}</b></div>`;
   return`<article class="ec ${n===esc?"on":""}"><h3>${nm[n]}</h3><p class="nota">Llega ${p.show}% · ${m$(p.cpl)} por registro · cierre ${p.close}%</p>
-  ${l("Guadalajara · asistentes",nn(R.gdl.asis))}${l("Guadalajara · miembros",nn(R.gdl.miem))}${l("Guadalajara · resultado",m$(R.gdl.gan))}${l("Querétaro · asistentes",nn(R.qro.asis))}${l("Querétaro · miembros",nn(R.qro.miem))}${l("Querétaro · resultado",m$(R.qro.gan))}
+  ${KS.map(k=>l(CIUDAD[k]+" · asistentes",nn(R[k].asis))+l(CIUDAD[k]+" · miembros",nn(R[k].miem))+l(CIUDAD[k]+" · resultado",m$(R[k].gan))).join("")}
   <div class="tot ${t>=0?"pos":"neg"}">${t>=0?"Ganan ":"Pierden "}${m$(Math.abs(t))}</div></article>`}).join("");
 }
 function palancas(R){
  const b=R.gdl.gan,L=[
-  ["Negociar el salón: $30,000 en Guadalajara y $25,000 en Querétaro","Pedir tres cotizaciones, ofrecer fecha entre semana o llevar más de un evento al mismo hotel.",x=>{x.gdl.salon=30000;x.qro.salon=25000}],
+  ["Negociar el salón: $30,000 en Guadalajara y $25,000 en Querétaro y Puebla","Pedir tres cotizaciones, ofrecer fecha entre semana o llevar más de un evento a la misma cadena de hoteles.",x=>{x.gdl.salon=30000;x.qro.salon=25000;x.pue.salon=25000}],
   ["Ofrecer solo contado y 3 meses sin intereses","Los pagos a 6 meses cuestan 13% de comisión; con el recargo de 16% todavía dejan casi lo mismo que de contado.",x=>x.mix=[1,0]],
   ["Subir el cierre 3 puntos con seguimiento a 14 días","Llamada o WhatsApp a quien dijo \"lo pienso\".",x=>x.close+=3],
   ["Subir el VIP a $1,200","Supone que lo toma menos gente (de 4% a 3.1% de los asistentes).",x=>{x.vip=1200;x.vipPct=3.1}]
@@ -432,11 +436,11 @@ function palancas(R){
 const FUENTES=[
  ["Mercado Pago Point: 3.5% + IVA, y recargo por meses (3: 4.69%, 6: 7.69%; el plan a 12 meses no se ofrece)","<a href=\"https://www.mercadopago.com.mx/ayuda/cuanto-cuesta-recibir-pagos-con-point_2609\" target=\"_blank\" rel=\"noopener\">Ayuda de Mercado Pago</a> y <a href=\"https://recursospracticos.org/herramientas/calculadora-comisiones-mercado-pago/\" target=\"_blank\" rel=\"noopener\">calculadora de comisiones</a>. La página oficial no se pudo abrir de forma automática: confirmar en la cuenta Point.",2],
  ["Seguidores de Rui: Instagram 155,284 · Facebook 400 mil+ · TikTok ~120 mil","ADN de marca, verificado el 4 dic 2026. No hay datos públicos de ciudades.",1],
- ["Población: zona metropolitana de Guadalajara 5.1 a 5.3 millones; Querétaro 1.59 millones","<a href=\"https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2021/EstSociodemo/ResultCenso2020_Jal.pdf\" target=\"_blank\" rel=\"noopener\">INEGI, Censo 2020</a>",1],
- ["Audiencia local: 17,000 en Guadalajara y 5,600 en Querétaro","Supuesto: unos 690 mil seguidores sumados, 45% de personas distintas, 90% en México, 6% en Guadalajara y 2% en Querétaro. Medir con las analíticas de Instagram y Facebook.",3],
+ ["Población: zona metropolitana de Guadalajara 5.1 a 5.3 millones; Querétaro 1.59 millones; Puebla-Tlaxcala 3.2 millones","<a href=\"https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2021/EstSociodemo/ResultCenso2020_Jal.pdf\" target=\"_blank\" rel=\"noopener\">INEGI, Censo 2020</a> · <a href=\"https://www.economia.gob.mx/datamexico/es/profile/geo/puebla-tlaxcala\" target=\"_blank\" rel=\"noopener\">DataMéxico, Puebla-Tlaxcala</a>",1],
+ ["Audiencia local: 17,000 en Guadalajara, 5,600 en Querétaro y 9,800 en Puebla","Supuesto: unos 690 mil seguidores sumados, 45% de personas distintas, 90% en México, 6% en Guadalajara, 2% en Querétaro y 3.5% en Puebla (según el tamaño de cada ciudad). Medir con las analíticas de Instagram y Facebook.",3],
  ["Renta de salón para 150 a 300 personas: $20,000 a $60,000 (solo salón)","<a href=\"https://www.salonify.mx/planea-tu-evento/cuanto-cuesta-rentar-un-salon-de-fiestas\" target=\"_blank\" rel=\"noopener\">Guía de precios 2026</a>. No es de hoteles.",2],
- ["Cupos de hoteles: Presidente InterContinental Guadalajara, 300 · HS Hotsson Querétaro, 250 en auditorio · Hyatt Centric Querétaro, 255","<a href=\"https://presidenteicguadalajara.com/en/groups-and-meetings/\" target=\"_blank\" rel=\"noopener\">Presidente</a> · <a href=\"https://www.hotsson.com/en/hotels/queretaro-centro/events&meetings\" target=\"_blank\" rel=\"noopener\">Hotsson</a>. Ninguno publica tarifa de salón.",1],
- ["Salón $45,000 (GDL) y $38,000 (QRO); sin café ni comida para asistentes","Estimación. La guía de salones dice que Guadalajara está en la parte alta del rango. Sin consumo de comida, el hotel puede cobrar la renta completa. Pedir tres cotizaciones.",3],
+ ["Cupos de hoteles: Presidente InterContinental Guadalajara, 300 · HS Hotsson Querétaro, 250 en auditorio · Hyatt Centric Querétaro, 255 · NH Puebla Centro Histórico, 300 en auditorio · Gran Hotel de Puebla, 480 en auditorio","<a href=\"https://presidenteicguadalajara.com/en/groups-and-meetings/\" target=\"_blank\" rel=\"noopener\">Presidente</a> · <a href=\"https://www.hotsson.com/en/hotels/queretaro-centro/events&meetings\" target=\"_blank\" rel=\"noopener\">Hotsson</a> · <a href=\"https://www.nh-hotels.com/es/hotel/nh-puebla-centro-historico/reuniones-eventos\" target=\"_blank\" rel=\"noopener\">NH Puebla</a> · <a href=\"https://www.marriott.com/es/hotels/pbcde-gran-hotel-de-puebla-by-hnf/events/\" target=\"_blank\" rel=\"noopener\">Gran Hotel de Puebla</a>. Ninguno publica tarifa de salón.",1],
+ ["Salón $45,000 (GDL), $38,000 (QRO) y $38,000 (Puebla); traslados a Puebla $28,000 con 2 noches; sin café ni comida para asistentes","Estimación. La guía de salones dice que Guadalajara está en la parte alta del rango. Sin consumo de comida, el hotel puede cobrar la renta completa. Pedir tres cotizaciones.",3],
  ["Audio, pantalla y luz: $38,000","Solo el sonido va de $6,450 a $10,751 por día y un equipo profesional puede pasar de $22,000 (<a href=\"https://www.cronoshare.com.mx/cuanto-cuesta/rentar-equipo-sonido\" target=\"_blank\" rel=\"noopener\">Cronoshare</a>). El total es estimación.",3],
  ["Anuncios: $80 por registro","Costo por mil impresiones en México de 2 a 3.5 dólares (<a href=\"https://adligator.com/es/blog/cpm-facebook-por-pais-2026\" target=\"_blank\" rel=\"noopener\">Adligator</a>). No hay cifra pública de costo por registro de eventos en México: estimación.",3],
  ["Asistencia: 45% de los registrados","Eventbrite: hasta 50% de ausencias en eventos gratis, cerca de 10% en eventos de pago (<a href=\"https://www.eventbrite.com/e/tom-matzen-how-to-triple-your-show-up-rates-double-your-conversions-tickets-1977459188665\" target=\"_blank\" rel=\"noopener\">fuente</a>); <a href=\"https://www.tickpick.com/blog/organizer/reduce-no-shows-free-events\" target=\"_blank\" rel=\"noopener\">TickPick</a> recomienda contar 25% a 40% de ausencias.",2],
@@ -445,12 +449,12 @@ const FUENTES=[
 ];
 $("tFuentes").innerHTML=`<thead><tr><th>Dato que usamos</th><th>De dónde sale</th><th>Qué tan firme</th></tr></thead><tbody>${FUENTES.map(f=>`<tr><td data-l="Dato">${f[0]}</td><td data-l="Fuente">${f[1]}</td><td data-l="Firmeza"><span class="firme f${f[2]}">${["","Dato publicado","Referencia","Supuesto nuestro"][f[2]]}</span></td></tr>`).join("")}</tbody>`;
 const ic2='<svg viewBox="0 0 24 24" fill="none" stroke="#C2185B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
-$("sigue").innerHTML=["Pedir cotización por escrito a tres hoteles en cada ciudad: salón, audio básico, IVA y servicio.","Cotizar audio, pantalla y luz con dos proveedores locales, con y sin personal técnico.","Confirmar en la cuenta de Mercado Pago las comisiones vigentes de la terminal y si hay una opción más barata con liberación diferida.","Revisar con el contador el IVA de los cursos y el régimen fiscal antes de fijar el precio.","Sacar de las analíticas de Instagram y Facebook cuánta de la audiencia está en Guadalajara y Querétaro, y reemplazar el supuesto.","Medir el primer evento: registros, asistencia y cierre, para sustituir los supuestos por datos."].map(t=>`<li>${ic2}<span>${t}</span></li>`).join("");
+$("sigue").innerHTML=["Pedir cotización por escrito a tres hoteles en cada ciudad: salón, audio básico, IVA y servicio.","Cotizar audio, pantalla y luz con dos proveedores locales, con y sin personal técnico.","Confirmar en la cuenta de Mercado Pago las comisiones vigentes de la terminal y si hay una opción más barata con liberación diferida.","Revisar con el contador el IVA de los cursos y el régimen fiscal antes de fijar el precio.","Sacar de las analíticas de Instagram y Facebook cuánta de la audiencia está en Guadalajara, Querétaro y Puebla, y reemplazar el supuesto.","Medir el primer evento: registros, asistencia y cierre, para sustituir los supuestos por datos."].map(t=>`<li>${ic2}<span>${t}</span></li>`).join("");
 
 /* ---------- panel de supuestos ---------- */
-const GR=[["Gente",[["show","Asistencia de los registrados","%",20,80,1,1],["cpl","Costo por registro con anuncios","$",30,200,5,1],["org","Registro solo por la audiencia local","%",.3,4,.1,1],["gdl.aud","Audiencia local en Guadalajara","",0,40000,500],["qro.aud","Audiencia local en Querétaro","",0,15000,250],["gdl.ads","Anuncios en Guadalajara","$",0,100000,2500],["qro.ads","Anuncios en Querétaro","$",0,100000,2500],["gdl.cap","Cupo del salón en Guadalajara","",100,600,10],["qro.cap","Cupo del salón en Querétaro","",100,600,10]]],
+const GR=[["Gente",[["show","Asistencia de los registrados","%",20,80,1,1],["cpl","Costo por registro con anuncios","$",30,200,5,1],["org","Registro solo por la audiencia local","%",.3,4,.1,1],["gdl.aud","Audiencia local en Guadalajara","",0,40000,500],["qro.aud","Audiencia local en Querétaro","",0,15000,250],["pue.aud","Audiencia local en Puebla","",0,30000,250],["gdl.ads","Anuncios en Guadalajara","$",0,100000,2500],["qro.ads","Anuncios en Querétaro","$",0,100000,2500],["pue.ads","Anuncios en Puebla","$",0,100000,2500],["gdl.cap","Cupo del salón en Guadalajara","",100,600,10],["qro.cap","Cupo del salón en Querétaro","",100,600,10],["pue.cap","Cupo del salón en Puebla","",100,600,10]]],
  ["Ventas",[["close","Entran a LEGADO, de los asistentes","%",2,30,.5,1],["trf","Pagan por transferencia","%",0,100,5,1],["msi","Pagan a 3 o 6 meses con tarjeta","%",0,100,5,1],["precio","Precio de LEGADO (con IVA)","$",3000,20000,100],["vip","Precio del pase VIP","$",0,2000,50],["vipPct","Asistentes que toman el VIP","%",0,40,1,1],["vip2","Pase doble VIP (2 personas)","$",0,4000,50],["pk","De los VIP, quienes toman el pase doble","%",0,100,5,1],["comiV","Comisión por cada venta de LEGADO","$",0,1500,50],["comi1","Comisión por cada VIP individual","$",0,500,10],["comi2","Comisión por cada pase doble","$",0,800,10],["rec","Recargo si paga a meses","%",0,30,1],["pase","Reserva del pase a MIL VOCES","$",0,3000,50]]],
- ["Costos",[["gdl.salon","Salón en Guadalajara","$",0,150000,1000],["qro.salon","Salón en Querétaro","$",0,150000,1000],["gdl.viat","Traslados en Guadalajara","$",0,100000,1000],["gdl.noches","Noches de hotel en Guadalajara","",0,4,1],["qro.viat","Traslados en Querétaro","$",0,100000,1000],["qro.noches","Noches de hotel en Querétaro","",0,4,1],["hab","Habitación por noche","$",500,5000,100],["av","Audio, pantalla y luz","$",0,150000,1000],["foto","Foto y video","$",0,60000,1000],["staff","Registro y seguridad","$",0,40000,500],["escen","Escenografía e impresos","$",0,60000,500],["personas","Personas del equipo","",1,20,1],["dia","Comida del equipo, por persona por día","$",0,6000,100],["dias","Días de trabajo","",1,4,1],["cafe","Café por persona","$",0,800,10],["vipCosto","Libro y extras por VIP","$",0,1000,10],["imprev","Imprevistos","%",0,25,1],["meta","Ganancia que quieres por evento","$",0,500000,5000]]]];
+ ["Costos",[["gdl.salon","Salón en Guadalajara","$",0,150000,1000],["qro.salon","Salón en Querétaro","$",0,150000,1000],["pue.salon","Salón en Puebla","$",0,150000,1000],["gdl.viat","Traslados en Guadalajara","$",0,100000,1000],["gdl.noches","Noches de hotel en Guadalajara","",0,4,1],["qro.viat","Traslados en Querétaro","$",0,100000,1000],["qro.noches","Noches de hotel en Querétaro","",0,4,1],["pue.viat","Traslados en Puebla","$",0,100000,1000],["pue.noches","Noches de hotel en Puebla","",0,4,1],["hab","Habitación por noche","$",500,5000,100],["av","Audio, pantalla y luz","$",0,150000,1000],["foto","Foto y video","$",0,60000,1000],["staff","Registro y seguridad","$",0,40000,500],["escen","Escenografía e impresos","$",0,60000,500],["personas","Personas del equipo","",1,20,1],["dia","Comida del equipo, por persona por día","$",0,6000,100],["dias","Días de trabajo","",1,4,1],["cafe","Café por persona","$",0,800,10],["vipCosto","Libro y extras por VIP","$",0,1000,10],["imprev","Imprevistos","%",0,25,1],["meta","Ganancia que quieres por evento","$",0,500000,5000]]]];
 const lee=(o,p)=>p.split(".").reduce((a,k)=>a[k],o),pon=(o,p,v)=>{const a=p.split("."),l=a.pop();a.reduce((x,k)=>x[k],o)[l]=v};
 $("campos").innerHTML=GR.map(([t,c])=>`<h3>${t}</h3>`+c.map(([k,n,u,mn,mx,st,r])=>`<div class="cp"><label for="n_${k}">${n}${u?" ("+u+")":""}</label><input type="number" id="n_${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" inputmode="decimal">${r?`<input type="range" id="r_${k}" data-k="${k}" min="${mn}" max="${mx}" step="${st}" aria-label="${n}">`:""}</div>`).join("")).join("");
 const campos=()=>document.querySelectorAll("#campos input").forEach(i=>{i.value=lee(s,i.dataset.k)});
@@ -465,11 +469,11 @@ document.querySelectorAll("[data-esc]").forEach(b=>b.addEventListener("click",()
 function metaSec(R){
  const M=s.meta;$("metaTit").textContent="Para ganar "+m$(M)+" libres por evento";
  $("metaSub").innerHTML=`“Libres” es lo que sobra después de pagar todo el evento, el IVA, Mercado Pago, las comisiones y el pase a MIL VOCES. Cada compra VIP deja en promedio <b>${m$(R.gdl.vipN)}</b> (<b>${m$(R.gdl.vipN1)}</b> el pase individual y <b>${m$(R.gdl.vipN2)}</b> el doble) y cada miembro de LEGADO deja <b>${m$(R.gdl.neto)}</b>. Entre más compras VIP haya, menos miembros hacen falta.`;
- $("metaDos").innerHTML=["gdl","qro"].map(k=>{const r=R[k],lista=[0,10,20,30];const e=Math.round(r.vip);if(!lista.includes(e))lista.push(e);lista.sort((a,b)=>a-b);
+ $("metaDos").innerHTML=KS.map(k=>{const r=R[k],lista=[0,10,20,30];const e=Math.round(r.vip);if(!lista.includes(e))lista.push(e);lista.sort((a,b)=>a-b);
   const filas=lista.filter(v=>v<=r.asis).map(v=>{const ing=v*r.vipN,mi=r.neto>0?Math.max(0,Math.ceil((r.costo-ing+M)/r.neto)):Infinity;const ok=mi<=r.asis;
    return`<tr><td>${nn(v)} compras${v===e?" (esperadas)":""}</td><td class="n">${m$(ing)}</td><td class="n"><b>${nn(mi)}</b></td><td class="n">${ok?pc(mi/r.asis*100):"No caben"}</td></tr>`}).join("");
   return`<div class="scroll"><h3 style="color:var(--oro2);margin-bottom:10px">${CIUDAD[k]} · ${nn(r.asis)} asistentes esperados</h3><table class="tabla"><thead><tr><th>Compras VIP</th><th class="n">Dejan</th><th class="n">Miembros</th><th class="n">% de asistentes</th></tr></thead><tbody>${filas}</tbody></table></div>`}).join("");
- $("metaNota").innerHTML=`Con el cierre que tienes puesto (${pc(s.close)}) entrarían ${nn(R.gdl.miem)} miembros en Guadalajara y ${nn(R.qro.miem)} en Querétaro. Lo que sale de las ventas de los VIP se suma una sola vez: quien compra VIP y luego entra a LEGADO paga las dos cosas. No incluye ISR, el pago a Rui ni ventas futuras.`;
+ $("metaNota").innerHTML=`Con el cierre que tienes puesto (${pc(s.close)}) entrarían ${lista(KS.map(k=>nn(R[k].miem)+" miembros en "+CIUDAD[k]))}. Lo que sale de las ventas de los VIP se suma una sola vez: quien compra VIP y luego entra a LEGADO paga las dos cosas. No incluye ISR, el pago a Rui ni ventas futuras.`;
 }
 function pintar(){const R=dos(s);resp(R);cuenta(R);miembro(R);costos(R);vip(R);equilibrio(R);metaSec(R);escenarios();palancas(R)}
 campos();marcar();pintar();
